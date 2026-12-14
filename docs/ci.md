@@ -5,7 +5,7 @@ There are two required checks. Each one is an aggregator job, so gates can be ad
 | Required check | Workflow | Fails when |
 |---|---|---|
 | `ci-ok` | `.github/workflows/ci.yml` | any of the gates below fails or is cancelled (skipped counts as passing) |
-| `hygiene-ok` | `.github/workflows/pr-hygiene.yml` | PR title, branch name, issue link or AI-attribution check fails |
+| `hygiene-ok` | `.github/workflows/pr-hygiene.yml` | PR title, branch name, issue link, spec link or AI-attribution check fails |
 
 ## Gates in `ci-ok`
 
@@ -27,6 +27,7 @@ There are two required checks. Each one is an aggregator job, so gates can be ad
 | `pr-title` | Conventional commit title: `feat\|fix\|docs\|test\|chore\|refactor\|perf\|ci\|build: lowercase subject`. |
 | `pr-links` | Branch is `type/<issue#>-slug` and the body has `Closes #N`. A maintainer can add the `no-issue` label for repo chores; the branch then only needs to be `type/slug`. Dependabot is exempt. |
 | `no-ai-coauthor` | No AI co-author trailers or "generated with" lines in any commit, or in the PR body. |
+| `spec-link` | `specs/check.sh` passes (front matter, unique spec numbers, requirement IDs). On `feat/` branches the body cites `Spec: specs/features/NNNN-slug.md`, the file exists and is `Approved`, `In Progress` or `Implemented`. A maintainer can add the `no-spec` label for trivial feature PRs. |
 
 `codeql.yml` (java-kotlin, security-and-quality) runs on PRs that touch Kotlin, on master and weekly. Its findings show up under Security → Code scanning. An admin can make high-severity alerts block merges through the ruleset's code scanning rule.
 
