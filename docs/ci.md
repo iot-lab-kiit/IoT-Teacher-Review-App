@@ -17,7 +17,7 @@ There are two required checks. Each one is an aggregator job, so gates can be ad
 | `test` | `./gradlew testDebugUnitTest` for all modules. |
 | `build` | `assembleDebug` + `assembleRelease` (R8). Fails if the release APK is over the `APK_BUDGET_MB` budget (10 MB, about 2x the current 4.6 MB). The size is printed in the job summary. |
 | `secrets` | gitleaks (pinned, SHA-256 verified) over the commits the PR or push adds. |
-| `dependency-submission` | Sends the Gradle dependency graph to GitHub. Skipped on fork PRs. |
+| `dependency-submission` | Sends the Gradle dependency graph of the release runtime classpaths (what ships in the APK) to GitHub. Skipped on fork PRs. Build tooling is covered by dependabot. |
 | `dependency-review` | Fails a PR that adds a dependency with a known high or critical vulnerability. |
 
 ## Gates in `hygiene-ok`
