@@ -90,10 +90,37 @@ jobs:
           if [ -n "$bad" ]; then echo "::error::AI attribution in commit messages:"; echo "$bad"; exit 1; fi
           if printf '%s' "$BODY" | grep -Eiq "$pattern"; then echo "::error::AI attribution in the PR description."; exit 1; fi
 
+  spec-link:
+    name: specs valid + feat PRs cite a spec
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate specs/
+        run: bash specs/check.sh
+      # Spec-driven development: feature code lands only against an approved spec (specs/README.md).
+      - name: feat/ PR cites an approved spec
+        if: >-
+          github.event_name == 'pull_request' && startsWith(github.head_ref, 'feat/') &&
+          !contains(github.event.pull_request.labels.*.name, 'no-spec')
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          spec=$(printf '%s' "$BODY" | grep -oE 'specs/features/[0-9]{4}-[a-z0-9-]+\.md' | head -1 || true)
+          if [ -z "$spec" ]; then
+            echo "::error::feat/ PRs must cite their spec: add 'Spec: specs/features/NNNN-slug.md' to the description (or a maintainer adds the 'no-spec' label)."; exit 1
+          fi
+          if [ ! -f "$spec" ]; then echo "::error::$spec doesn't exist on this branch."; exit 1; fi
+          status=$(sed -n 's/^status: *//p' "$spec" | head -1)
+          case "$status" in
+            Approved*|"In Progress"*|Implemented*) echo "$spec: $status" ;;
+            *) echo "::error::$spec is '$status'. Get the spec Approved before landing feature code."; exit 1 ;;
+          esac
+
   hygiene-ok:
     name: hygiene-ok
     if: always()
-    needs: [pr-title, pr-links, no-ai-coauthor]
+    needs: [pr-title, pr-links, no-ai-coauthor, spec-link]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
