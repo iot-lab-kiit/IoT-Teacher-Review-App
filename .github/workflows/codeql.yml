@@ -1,0 +1,43 @@
+name: codeql
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    paths: ['**/*.kt', '**/*.kts', 'gradle/**', '.github/workflows/codeql.yml']
+  schedule:
+    - cron: "23 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: codeql (java-kotlin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      security-events: write
+    env:
+      GRADLE_OPTS: -Dorg.gradle.daemon=false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-android
+        with:
+          base-url: ${{ secrets.BASE_URL }}
+          google-services-json: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: java-kotlin
+          build-mode: manual
+          queries: security-and-quality
+      # No build cache: CodeQL must watch the Kotlin compiler run.
+      - run: ./gradlew assembleDebug --no-build-cache --rerun-tasks
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:java-kotlin

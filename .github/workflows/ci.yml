@@ -1,0 +1,231 @@
+name: ci
+
+# The only required check is `ci-ok` (see docs/ci.md). Add or remove gates by editing its
+# `needs:` list; branch protection never has to change.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
+jobs:
+  changes:
+    name: detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      android: ${{ steps.filter.outputs.android }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            android:
+              - '**/*.kt'
+              - '**/*.kts'
+              - '**/src/**'
+              - '**/*.pro'
+              - 'gradle/**'
+              - 'gradlew*'
+              - 'gradle.properties'
+              - 'config/**'
+              - 'ci/**'
+              - 'app/lint-baseline.xml'
+              - '.editorconfig'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
+
+  wrapper:
+    name: gradle wrapper validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+  static:
+    name: detekt + android lint
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-android
+        with:
+          base-url: ${{ secrets.BASE_URL }}
+          google-services-json: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      # Both tools use committed baselines: existing findings are tolerated, new ones fail.
+      - run: ./gradlew detekt :app:lintDebug --continue
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: static-reports
+          path: |
+            build/reports/detekt/
+            app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
+
+  test:
+    name: unit tests
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-android
+        with:
+          base-url: ${{ secrets.BASE_URL }}
+          google-services-json: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      - run: ./gradlew testDebugUnitTest --continue
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: '**/build/reports/tests/'
+          if-no-files-found: ignore
+
+  build:
+    name: build debug + release (R8)
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Release APK size budget. Raise it deliberately in a PR, never silently.
+      APK_BUDGET_MB: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-android
+        with:
+          base-url: ${{ secrets.BASE_URL }}
+          google-services-json: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      - run: ./gradlew assembleDebug assembleRelease
+      - name: APK size budget
+        run: |
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          bytes=$(stat -c %s "$apk")
+          mb=$(awk "BEGIN { printf \"%.2f\", $bytes / 1048576 }")
+          echo "### Release APK: ${mb} MB (budget ${APK_BUDGET_MB} MB)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$bytes" -gt $((APK_BUDGET_MB * 1048576)) ]; then
+            echo "::error::Release APK is ${mb} MB, over the ${APK_BUDGET_MB} MB budget."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apks
+          path: app/build/outputs/apk/
+          retention-days: 14
+          if-no-files-found: error
+
+  secrets:
+    name: gitleaks (new commits)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # Pinned binary verified by SHA-256 rather than gitleaks-action (flaky release downloads).
+      - name: Cache gitleaks
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/gitleaks-bin
+          key: gitleaks-8.30.1-linux-x64
+      - name: Install gitleaks
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/gitleaks-bin
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 5 --max-time 60 \
+            -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C ~/.cache/gitleaks-bin gitleaks
+      - name: Scan the commits this run introduces
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then range="$PR_BASE..$PR_HEAD"
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then range="$BEFORE..$AFTER"
+          else range="$AFTER~1..$AFTER"; fi
+          echo "range: $range"
+          ~/.cache/gitleaks-bin/gitleaks git --no-banner --redact -v --log-opts="$range" .
+
+  dependency-submission:
+    name: submit gradle dependency graph
+    needs: changes
+    # Needs a write token: skipped on fork PRs.
+    if: >-
+      needs.changes.outputs.android == 'true' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-android
+        with:
+          base-url: ${{ secrets.BASE_URL }}
+          google-services-json: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      # Only what ships in the APK. Build-tool classpaths (AGP, plugins) are tracked by dependabot.
+      - uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          dependency-graph-include-configurations: '.*[rR]eleaseRuntimeClasspath'
+
+  dependency-review:
+    name: dependency review
+    needs: dependency-submission
+    if: >-
+      always() && github.event_name == 'pull_request' &&
+      needs.dependency-submission.result != 'failure' && needs.dependency-submission.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          retry-on-snapshot-warnings: true
+          comment-summary-in-pr: on-failure
+
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [changes, wrapper, static, test, build, secrets, dependency-submission, dependency-review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # Skipped jobs (docs-only change, fork PR) count as passing; failed or cancelled ones do not.
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "*|*" cancelled "*) echo "::error::A required gate failed."; exit 1 ;;
+          esac

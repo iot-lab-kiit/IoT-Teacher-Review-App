@@ -1,0 +1,42 @@
+name: Task / feature
+description: A scoped piece of work one person can pick up
+labels: ["status:ready"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in, and explicitly what is out.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: textarea
+    id: backend
+    attributes:
+      label: Backend requirements
+      description: Linked Kritique-Backend issue(s), or "none".
+  - type: input
+    id: touches
+    attributes:
+      label: Touches
+      description: Modules/paths this changes. Two open issues should not touch the same files.
+    validations:
+      required: true
+  - type: input
+    id: blocked
+    attributes:
+      label: Blocked by
+      description: "Issue numbers, or 'none'."

@@ -1,91 +1,56 @@
-# 🤝 Contributing to IoT Teacher Review App
+# Contributing to Kritique (IoT Teacher Review App)
 
-Thank you for considering contributing to the **IoT Teacher Review App**!
+Several people work on this repo at once. These rules exist so two people never build the same thing or edit the same files in parallel. CI enforces most of them. See [docs/ci.md](docs/ci.md) for every gate.
 
-We welcome contributions from developers, designers, and enthusiasts eager to enhance this application.
+## 1. Pick an issue
 
----
+- Browse [open issues](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/issues) and filter by label:
+  - **`status:ready`**: free to pick. Avoid `status:blocked`; its "Blocked by" issues aren't done yet.
+  - **`area:*`**: the part of the codebase (`area:android`, `area:shared`, `area:ios`, `area:design-system`, `area:firebase`, `area:ci`, `area:legal`).
+  - **`P0`/`P1`/`P2`**: priority. `P0` blocks a launch.
+  - **`size:S`/`M`/`L`**: roughly ≤1 day, 2–4 days, or a week or more.
+  - **`good first issue`**: a good starting point.
+- **Claim it:** assign yourself and comment "taking this". Unassigned means free. If you stop, unassign yourself.
+- Each issue lists **Touches** (the files and modules it changes). Don't edit files outside that list. If you need to, comment on the issue first.
+- Backend work happens in [Kritique-Backend](https://github.com/iot-lab-kiit/Kritique-Backend). API changes go into its OpenAPI spec first.
 
-## 🧭 How to Contribute
+## 2. Branch, commit, PR
 
-Follow these steps to contribute effectively:
-
-### 1. Fork the repository
- Navigate to the [IoT Teacher Review App GitHub page](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App) and click the **Fork** button at the top-right corner to create your own copy.
-
-### 2. Clone your fork locally
-```bash
-git clone https://github.com/<your-username>/IoT-Teacher-Review-App.git
-cd IoT-Teacher-Review-App
-```
-Replace **your-username** with your GitHub username.
-
-### 3. Set Upstream Remote
-To keep your fork up to date with the original repository:
+We work trunk-based: short-lived branches off `master`, merged back by squash.
 
 ```bash
-git remote add upstream https://github.com/iot-lab-kiit/IoT-Teacher-Review-App.git
+git switch master && git pull
+git switch -c feat/123-short-slug        # type/<issue#>-slug
+git config core.hooksPath .githooks      # once per clone: local no-AI-attribution check
 ```
 
-### 4. Install Dependencies
+- **Branch:** `feat|fix|docs|test|chore|refactor|perf|ci|build/<issue#>-slug`.
+- **PR title:** a conventional commit, e.g. `feat: add upvote button to review card`. Start the subject in lowercase, with no trailing period. The squash commit takes this title.
+- **PR description:** must include `Closes #123`.
+- **Commits:** no AI co-author trailers or "generated with" lines.
+- **Scope:** one issue per PR. Keep PRs small. A PR touching 40 files will sit unreviewed.
 
-Ensure you have Android Studio
- installed. Open the project in Android Studio and sync the project to download all necessary dependencies.
+## 3. Run the gates locally before pushing
 
-### 5. Create a new branch for your changes
-Always create a descriptive branch name for each feature or bug fix:
+You need JDK 21, a `local.properties` with `BASE_URL="https://.../"`, and `app/google-services.json`. Ask a maintainer for both, or copy `ci/google-services.json` for a build that compiles but can't log in.
 
 ```bash
-git checkout -b feature/your-feature-name
-```
-### 6. Make your changes
-- Follow the existing project structure (MVVM + Clean Architecture)
-- Stick to the code style used in the project
-- Add comments and documentation for new code
-
-### 7. Stage and commit your changes
-```bash
-git add .
-git commit -m "Add: Short description of your change"
+./gradlew detekt :app:lintDebug testDebugUnitTest assembleDebug
 ```
 
-### 8. Push your branch to your fork
-```bash
-git push origin feature/your-feature-name
-```
+- **detekt** (including ktlint formatting rules, Android Studio style via `.editorconfig`) and **Android Lint** run against committed baselines. Old findings are tolerated; anything new fails. Fix new findings. Don't regenerate the baselines to make them go away.
+- Add a unit test for any new logic.
 
-### 9. Submit a Pull Request (PR)
-- Go to your fork on GitHub
-- Click Compare & Pull Request
-- Provide a clear description of your changes
-- Reference any related issues (e.g., Fixes #12)
+## 4. Review and merge
 
-## 🧱 Code Guidelines
-- Language: Kotlin
-- UI: Jetpack Compose
-- Architecture: MVVM + Clean Architecture
-- Follow Kotlin style conventions: Kotlin Coding Conventions
-- Keep commits clean and descriptive
-- Run lint and ensure the app builds successfully before submitting
+- `ci-ok` and `hygiene-ok` must be green, with one approving review. CODEOWNERS routes reviews.
+- Merges are squash only. Delete the branch after merging.
+- Merges to `master` will ship to the Play internal track once CD lands. Keep `master` releasable.
 
-## 🧪 Testing Your Changes
-- Test new features on both emulator and real devices if possible
-- Ensure no crashes or major UI issues occur
-- Add unit tests for critical business logic where applicable
+## Code guidelines
 
-## 🗣️ Reporting Issues
-- If you find a bug or want to request a feature:
-- Go to the Issues tab in this repository
-- Click New Issue
-- Provide a descriptive title and detailed steps to reproduce (if applicable)
-- Include screenshots or logs if necessary
+- Kotlin, Jetpack Compose (Android), SwiftUI (iOS). Shared logic goes in the KMP `shared` module once it exists.
+- Follow the existing module boundaries: `auth`, `review`, `history`, `profile`, `core:design`, `core:network`, `data`.
+- Never commit secrets, `local.properties` or `google-services.json`. CI runs gitleaks on every commit.
 
-## 📚 Additional Guidelines
-- Keep pull requests focused on a single feature/fix
-- Be respectful and professional in discussions
-- Avoid making unrelated formatting changes
-- Maintain backward compatibility whenever possible
-
-
-> We appreciate your interest in contributing to the IoT Teacher Review App!
-> Thank you for helping us improve this project! 💙
+Be kind in reviews. Thanks for contributing!

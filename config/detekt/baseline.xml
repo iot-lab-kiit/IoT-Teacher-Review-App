@@ -1,0 +1,503 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ArgumentListWrapping:BookmarkScreen.kt$("No Bookmarks Yet", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface )</ID>
+    <ID>ArgumentListWrapping:BookmarkScreen.kt$("Save your favorite faculties here for quick access later", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center )</ID>
+    <ID>ArgumentListWrapping:BookmarkScreen.kt$(Icons.Outlined.BookmarkBorder, null, modifier = Modifier.size(80.dp), tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f) )</ID>
+    <ID>ArgumentListWrapping:BookmarkScreen.kt$(onClick = onExploreClick, colors = ButtonDefaults.outlinedButtonColors( contentColor = MaterialTheme.colorScheme.primary ) )</ID>
+    <ID>ArgumentListWrapping:Cyberpunkcardeffect.kt$( initialValue = 0f, targetValue = 1f, animationSpec = infiniteRepeatable( animation = tween(4000, easing = LinearEasing), repeatMode = RepeatMode.Restart ), label = "scanLine" )</ID>
+    <ID>ArgumentListWrapping:Cyberpunkcardeffect.kt$( initialValue = glowAlphaMin, targetValue = glowAlphaMax, animationSpec = infiniteRepeatable( animation = tween(2200, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse ), label = "borderAlpha" )</ID>
+    <ID>ArgumentListWrapping:FacultyDataUI.kt$( Icons.Default.BookmarkRemove, null, tint = secondaryColor, modifier = Modifier.size(14.dp) )</ID>
+    <ID>ArgumentListWrapping:FacultyDataUI.kt$( Icons.Default.Star, null, tint = Color.Black.copy(alpha = 0.75f), modifier = Modifier.size(12.dp) )</ID>
+    <ID>ArgumentListWrapping:FacultyDataUI.kt$( Icons.Outlined.School, null, tint = tier.accent.copy(alpha = 0.45f), modifier = Modifier.size(12.dp).padding(top = 1.dp) )</ID>
+    <ID>ArgumentListWrapping:cyberpunkbg.kt$( initialValue = -100f, targetValue = 400f, animationSpec = infiniteRepeatable( animation = tween(19000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o4y" )</ID>
+    <ID>ArgumentListWrapping:cyberpunkbg.kt$( initialValue = -200f, targetValue = 300f, animationSpec = infiniteRepeatable( animation = tween(18000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o1x" )</ID>
+    <ID>ArgumentListWrapping:cyberpunkbg.kt$( initialValue = -300f, targetValue = 200f, animationSpec = infiniteRepeatable( animation = tween(22000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o1y" )</ID>
+    <ID>ArgumentListWrapping:cyberpunkbg.kt$( initialValue = 2000f, targetValue = 1400f, animationSpec = infiniteRepeatable( animation = tween(25000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o2y" )</ID>
+    <ID>ArgumentListWrapping:cyberpunkbg.kt$( initialValue = 600f, targetValue = 1200f, animationSpec = infiniteRepeatable( animation = tween(27000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o3y" )</ID>
+    <ID>ArgumentListWrapping:cyberpunkbg.kt$( initialValue = 700f, targetValue = 200f, animationSpec = infiniteRepeatable( animation = tween(30000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o3x" )</ID>
+    <ID>ArgumentListWrapping:cyberpunkbg.kt$( initialValue = 800f, targetValue = 400f, animationSpec = infiniteRepeatable( animation = tween(15000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o4x" )</ID>
+    <ID>ArgumentListWrapping:cyberpunkbg.kt$( initialValue = 900f, targetValue = 500f, animationSpec = infiniteRepeatable( animation = tween(20000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o2x" )</ID>
+    <ID>ArgumentListWrapping:facultyreviewdataui.kt$( Icons.Default.KeyboardArrowDown, null, modifier = Modifier.rotate(rotation), tint = MaterialTheme.colorScheme.onSurfaceVariant )</ID>
+    <ID>Filename:Cyberpunktransitions.kt$in.iot.lab.design.transitions.Cyberpunktransitions.kt</ID>
+    <ID>Filename:cyberpunkbg.kt$in.iot.lab.design.components.cyberpunkbg.kt</ID>
+    <ID>Filename:facultyreviewdataui.kt$in.iot.lab.review.view.components.facultyreviewdataui.kt</ID>
+    <ID>Filename:findSemester.kt$in.iot.lab.profile.view.util.findSemester.kt</ID>
+    <ID>FinalNewline:AccessTokenBody.kt$in.iot.lab.kritique.domain.models.common.AccessTokenBody.kt</ID>
+    <ID>FinalNewline:AmongUsAnimation.kt$in.iot.lab.design.animations.AmongUsAnimation.kt</ID>
+    <ID>FinalNewline:AnimationDialog.kt$in.iot.lab.design.animations.AnimationDialog.kt</ID>
+    <ID>FinalNewline:App.kt$in.iot.lab.kritique.App.kt</ID>
+    <ID>FinalNewline:AppFailureScreen.kt$in.iot.lab.design.components.AppFailureScreen.kt</ID>
+    <ID>FinalNewline:AppNetworkImage.kt$in.iot.lab.design.components.AppNetworkImage.kt</ID>
+    <ID>FinalNewline:AppPagingSource.kt$in.iot.lab.network.paging.AppPagingSource.kt</ID>
+    <ID>FinalNewline:AppRatingBar.kt$in.iot.lab.review.view.components.AppRatingBar.kt</ID>
+    <ID>FinalNewline:AppScaffold.kt$in.iot.lab.design.components.AppScaffold.kt</ID>
+    <ID>FinalNewline:AppScreen.kt$in.iot.lab.design.components.AppScreen.kt</ID>
+    <ID>FinalNewline:AuthEvent.kt$in.iot.lab.auth.view.events.AuthEvent.kt</ID>
+    <ID>FinalNewline:AuthNavGraph.kt$in.iot.lab.auth.view.navigation.AuthNavGraph.kt</ID>
+    <ID>FinalNewline:AuthOnBoarding.kt$in.iot.lab.auth.view.components.AuthOnBoarding.kt</ID>
+    <ID>FinalNewline:AuthScreen.kt$in.iot.lab.auth.view.screens.AuthScreen.kt</ID>
+    <ID>FinalNewline:AuthViewModel.kt$in.iot.lab.auth.vm.AuthViewModel.kt</ID>
+    <ID>FinalNewline:BookmarkNavGraph.kt$in.iot.lab.kritique.view.navigation.BookmarkNavGraph.kt</ID>
+    <ID>FinalNewline:BookmarkScreen.kt$in.iot.lab.kritique.view.screens.BookmarkScreen.kt</ID>
+    <ID>FinalNewline:BottomNavBar.kt$in.iot.lab.kritique.view.components.BottomNavBar.kt</ID>
+    <ID>FinalNewline:BottomNavOptions.kt$in.iot.lab.kritique.view.navigation.BottomNavOptions.kt</ID>
+    <ID>FinalNewline:Buttons.kt$in.iot.lab.design.components.Buttons.kt</ID>
+    <ID>FinalNewline:Constants.kt$in.iot.lab.kritique.utils.Constants.kt</ID>
+    <ID>FinalNewline:CustomDeleteDialog.kt$in.iot.lab.history.view.component.CustomDeleteDialog.kt</ID>
+    <ID>FinalNewline:CustomDeleteDialog.kt$in.iot.lab.profile.view.components.CustomDeleteDialog.kt</ID>
+    <ID>FinalNewline:CustomResponse.kt$in.iot.lab.network.data.CustomResponse.kt</ID>
+    <ID>FinalNewline:Cyberpunkcardeffect.kt$in.iot.lab.design.components.Cyberpunkcardeffect.kt</ID>
+    <ID>FinalNewline:Cyberpunktransitions.kt$in.iot.lab.design.transitions.Cyberpunktransitions.kt</ID>
+    <ID>FinalNewline:DeleteAnimation.kt$in.iot.lab.design.animations.DeleteAnimation.kt</ID>
+    <ID>FinalNewline:EmptyListAnimation.kt$in.iot.lab.design.animations.EmptyListAnimation.kt</ID>
+    <ID>FinalNewline:ExampleInstrumentedTest.kt$in.iot.lab.auth.ExampleInstrumentedTest.kt</ID>
+    <ID>FinalNewline:ExampleInstrumentedTest.kt$in.iot.lab.design.ExampleInstrumentedTest.kt</ID>
+    <ID>FinalNewline:ExampleInstrumentedTest.kt$in.iot.lab.history.ExampleInstrumentedTest.kt</ID>
+    <ID>FinalNewline:ExampleInstrumentedTest.kt$in.iot.lab.kritique.ExampleInstrumentedTest.kt</ID>
+    <ID>FinalNewline:ExampleInstrumentedTest.kt$in.iot.lab.network.ExampleInstrumentedTest.kt</ID>
+    <ID>FinalNewline:ExampleInstrumentedTest.kt$in.iot.lab.profile.ExampleInstrumentedTest.kt</ID>
+    <ID>FinalNewline:ExampleInstrumentedTest.kt$in.iot.lab.review.ExampleInstrumentedTest.kt</ID>
+    <ID>FinalNewline:ExampleUnitTest.kt$in.iot.lab.auth.ExampleUnitTest.kt</ID>
+    <ID>FinalNewline:ExampleUnitTest.kt$in.iot.lab.design.ExampleUnitTest.kt</ID>
+    <ID>FinalNewline:ExampleUnitTest.kt$in.iot.lab.history.ExampleUnitTest.kt</ID>
+    <ID>FinalNewline:ExampleUnitTest.kt$in.iot.lab.kritique.ExampleUnitTest.kt</ID>
+    <ID>FinalNewline:ExampleUnitTest.kt$in.iot.lab.network.ExampleUnitTest.kt</ID>
+    <ID>FinalNewline:ExampleUnitTest.kt$in.iot.lab.profile.ExampleUnitTest.kt</ID>
+    <ID>FinalNewline:ExampleUnitTest.kt$in.iot.lab.review.ExampleUnitTest.kt</ID>
+    <ID>FinalNewline:FacultyApiService.kt$in.iot.lab.kritique.data.remote.FacultyApiService.kt</ID>
+    <ID>FinalNewline:FacultyDataUI.kt$in.iot.lab.review.view.components.FacultyDataUI.kt</ID>
+    <ID>FinalNewline:FacultyEvent.kt$in.iot.lab.review.view.events.FacultyEvent.kt</ID>
+    <ID>FinalNewline:FacultyModule.kt$in.iot.lab.kritique.di.FacultyModule.kt</ID>
+    <ID>FinalNewline:FacultyNavGraph.kt$in.iot.lab.review.view.navigation.FacultyNavGraph.kt</ID>
+    <ID>FinalNewline:FacultyRepo.kt$in.iot.lab.kritique.domain.repository.FacultyRepo.kt</ID>
+    <ID>FinalNewline:FacultyRepoImpl.kt$in.iot.lab.kritique.data.repository.FacultyRepoImpl.kt</ID>
+    <ID>FinalNewline:FacultyViewModel.kt$in.iot.lab.review.vm.FacultyViewModel.kt</ID>
+    <ID>FinalNewline:FeedbackTextField.kt$in.iot.lab.review.view.components.FeedbackTextField.kt</ID>
+    <ID>FinalNewline:GoogleLoginButton.kt$in.iot.lab.auth.view.components.GoogleLoginButton.kt</ID>
+    <ID>FinalNewline:HandlePagingData.kt$in.iot.lab.design.state.HandlePagingData.kt</ID>
+    <ID>FinalNewline:HandleUiState.kt$in.iot.lab.design.state.HandleUiState.kt</ID>
+    <ID>FinalNewline:HistoryEvent.kt$in.iot.lab.history.view.event.HistoryEvent.kt</ID>
+    <ID>FinalNewline:HistoryNavGraph.kt$in.iot.lab.history.view.navigation.HistoryNavGraph.kt</ID>
+    <ID>FinalNewline:HistoryScreen.kt$in.iot.lab.history.view.screens.HistoryScreen.kt</ID>
+    <ID>FinalNewline:HistoryViewModel.kt$in.iot.lab.history.vm.HistoryViewModel.kt</ID>
+    <ID>FinalNewline:HomeNavGraph.kt$in.iot.lab.kritique.view.navigation.HomeNavGraph.kt</ID>
+    <ID>FinalNewline:IsScrollingUp.kt$in.iot.lab.review.view.components.IsScrollingUp.kt</ID>
+    <ID>FinalNewline:LetterAvatar.kt$in.iot.lab.design.components.LetterAvatar.kt</ID>
+    <ID>FinalNewline:MainNavGraph.kt$in.iot.lab.kritique.view.navigation.MainNavGraph.kt</ID>
+    <ID>FinalNewline:NetworkModule.kt$in.iot.lab.network.di.NetworkModule.kt</ID>
+    <ID>FinalNewline:NetworkStatusCodes.kt$in.iot.lab.network.utils.NetworkStatusCodes.kt</ID>
+    <ID>FinalNewline:NetworkUtil.kt$in.iot.lab.network.utils.NetworkUtil.kt</ID>
+    <ID>FinalNewline:OnBoardingAnimation.kt$in.iot.lab.design.animations.OnBoardingAnimation.kt</ID>
+    <ID>FinalNewline:PostAnimation.kt$in.iot.lab.design.animations.PostAnimation.kt</ID>
+    <ID>FinalNewline:PostReviewBody.kt$in.iot.lab.kritique.domain.models.review.PostReviewBody.kt</ID>
+    <ID>FinalNewline:PostReviewScreen.kt$in.iot.lab.review.view.screens.PostReviewScreen.kt</ID>
+    <ID>FinalNewline:ProfileEvents.kt$in.iot.lab.profile.view.event.ProfileEvents.kt</ID>
+    <ID>FinalNewline:ProfileItemUI.kt$in.iot.lab.profile.view.components.ProfileItemUI.kt</ID>
+    <ID>FinalNewline:ProfileNavGraph.kt$in.iot.lab.profile.view.navigation.ProfileNavGraph.kt</ID>
+    <ID>FinalNewline:ProfileScreen.kt$in.iot.lab.profile.view.screens.ProfileScreen.kt</ID>
+    <ID>FinalNewline:ProfileViewModel.kt$in.iot.lab.profile.vm.ProfileViewModel.kt</ID>
+    <ID>FinalNewline:PullToRefresh.kt$in.iot.lab.design.components.PullToRefresh.kt</ID>
+    <ID>FinalNewline:RemoteFaculty.kt$in.iot.lab.kritique.domain.models.faculty.RemoteFaculty.kt</ID>
+    <ID>FinalNewline:RemoteFacultyReview.kt$in.iot.lab.kritique.domain.models.review.RemoteFacultyReview.kt</ID>
+    <ID>FinalNewline:RemoteUser.kt$in.iot.lab.kritique.domain.models.user.RemoteUser.kt</ID>
+    <ID>FinalNewline:ResponseState.kt$in.iot.lab.network.state.ResponseState.kt</ID>
+    <ID>FinalNewline:ReviewDataUI.kt$in.iot.lab.design.components.ReviewDataUI.kt</ID>
+    <ID>FinalNewline:ReviewDetailScreen.kt$in.iot.lab.review.view.screens.ReviewDetailScreen.kt</ID>
+    <ID>FinalNewline:ReviewSkeleton.kt$in.iot.lab.design.animations.ReviewSkeleton.kt</ID>
+    <ID>FinalNewline:SearchBar.kt$in.iot.lab.design.components.SearchBar.kt</ID>
+    <ID>FinalNewline:Shape.kt$in.iot.lab.design.theme.Shape.kt</ID>
+    <ID>FinalNewline:Shimmer.kt$in.iot.lab.design.animations.Shimmer.kt</ID>
+    <ID>FinalNewline:ShimmerAnimation.kt$in.iot.lab.design.modifier.ShimmerAnimation.kt</ID>
+    <ID>FinalNewline:StarUI.kt$in.iot.lab.design.components.StarUI.kt</ID>
+    <ID>FinalNewline:Theme.kt$in.iot.lab.design.theme.Theme.kt</ID>
+    <ID>FinalNewline:Type.kt$in.iot.lab.design.theme.Type.kt</ID>
+    <ID>FinalNewline:UiState.kt$in.iot.lab.network.state.UiState.kt</ID>
+    <ID>FinalNewline:UserApiService.kt$in.iot.lab.kritique.data.remote.UserApiService.kt</ID>
+    <ID>FinalNewline:UserRepo.kt$in.iot.lab.kritique.domain.repository.UserRepo.kt</ID>
+    <ID>FinalNewline:UserRepoImpl.kt$in.iot.lab.kritique.data.repository.UserRepoImpl.kt</ID>
+    <ID>FinalNewline:cyberpunkbg.kt$in.iot.lab.design.components.cyberpunkbg.kt</ID>
+    <ID>FinalNewline:facultyreviewdataui.kt$in.iot.lab.review.view.components.facultyreviewdataui.kt</ID>
+    <ID>FinalNewline:findSemester.kt$in.iot.lab.profile.view.util.findSemester.kt</ID>
+    <ID>ImportOrdering:AuthOnBoarding.kt$import android.content.res.Configuration import androidx.compose.foundation.layout.Arrangement import androidx.compose.foundation.layout.Column import androidx.compose.material3.MaterialTheme import androidx.compose.material3.Text import androidx.compose.runtime.Composable import androidx.compose.ui.Alignment import androidx.compose.ui.Modifier import androidx.compose.ui.text.style.TextAlign import androidx.compose.ui.tooling.preview.Preview import androidx.compose.ui.unit.dp import `in`.iot.lab.design.components.AppScreen import `in`.iot.lab.design.animations.OnBoardingAnimation import `in`.iot.lab.design.theme.CustomAppTheme</ID>
+    <ID>ImportOrdering:AuthViewModel.kt$import androidx.lifecycle.ViewModel import androidx.lifecycle.viewModelScope import com.google.firebase.auth.AuthCredential import dagger.hilt.android.lifecycle.HiltViewModel import `in`.iot.lab.auth.view.events.AuthEvent import `in`.iot.lab.network.state.UiState import `in`.iot.lab.network.utils.NetworkUtil.toUiState import `in`.iot.lab.kritique.domain.repository.UserRepo import kotlinx.coroutines.flow.MutableStateFlow import kotlinx.coroutines.flow.asStateFlow import kotlinx.coroutines.launch import javax.inject.Inject</ID>
+    <ID>ImportOrdering:ExampleInstrumentedTest.kt$import androidx.test.platform.app.InstrumentationRegistry import androidx.test.ext.junit.runners.AndroidJUnit4 import org.junit.Test import org.junit.runner.RunWith import org.junit.Assert.*</ID>
+    <ID>ImportOrdering:ExampleUnitTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
+    <ID>ImportOrdering:FacultyApiService.kt$import `in`.iot.lab.network.data.CustomResponse import `in`.iot.lab.kritique.utils.Constants import `in`.iot.lab.kritique.domain.models.faculty.RemoteFaculty import `in`.iot.lab.kritique.domain.models.review.RemoteFacultyReview import retrofit2.http.GET import retrofit2.http.Header import retrofit2.http.Path import retrofit2.http.Query</ID>
+    <ID>ImportOrdering:FacultyModule.kt$import dagger.Module import dagger.Provides import dagger.hilt.InstallIn import dagger.hilt.components.SingletonComponent import `in`.iot.lab.kritique.data.remote.FacultyApiService import `in`.iot.lab.kritique.domain.repository.FacultyRepo import `in`.iot.lab.kritique.data.repository.FacultyRepoImpl import `in`.iot.lab.kritique.domain.repository.UserRepo import retrofit2.Retrofit import javax.inject.Singleton</ID>
+    <ID>ImportOrdering:FacultyRepo.kt$import androidx.paging.PagingData import `in`.iot.lab.network.state.ResponseState import `in`.iot.lab.kritique.domain.models.faculty.RemoteFaculty import `in`.iot.lab.kritique.domain.models.review.RemoteFacultyReview import kotlinx.coroutines.flow.Flow</ID>
+    <ID>ImportOrdering:FacultyRepoImpl.kt$import androidx.paging.Pager import androidx.paging.PagingConfig import androidx.paging.PagingData import `in`.iot.lab.network.paging.AppPagingSource import `in`.iot.lab.network.state.ResponseState import `in`.iot.lab.network.utils.NetworkUtil.getFlowState import `in`.iot.lab.kritique.domain.models.faculty.RemoteFaculty import `in`.iot.lab.kritique.data.remote.FacultyApiService import `in`.iot.lab.kritique.domain.models.review.RemoteFacultyReview import `in`.iot.lab.kritique.domain.repository.FacultyRepo import `in`.iot.lab.kritique.domain.repository.UserRepo import `in`.iot.lab.kritique.utils.Constants.PAGE_LIMIT import `in`.iot.lab.kritique.utils.Constants.PAGE_SIZE import `in`.iot.lab.kritique.utils.Constants.PREFETCH_DISTANCE import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.flow.Flow import kotlinx.coroutines.withContext import javax.inject.Inject</ID>
+    <ID>ImportOrdering:FacultyViewModel.kt$import androidx.lifecycle.ViewModel import androidx.lifecycle.viewModelScope import androidx.paging.PagingData import androidx.paging.cachedIn import dagger.hilt.android.lifecycle.HiltViewModel import `in`.iot.lab.network.state.UiState import `in`.iot.lab.network.utils.NetworkUtil.toUiState import `in`.iot.lab.review.view.events.FacultyEvent import `in`.iot.lab.kritique.domain.models.faculty.RemoteFaculty import `in`.iot.lab.kritique.domain.models.review.PostReviewBody import `in`.iot.lab.kritique.domain.models.review.RemoteFacultyReview import `in`.iot.lab.kritique.domain.models.review.RemoteReviewHistoryResponse import `in`.iot.lab.kritique.domain.repository.FacultyRepo import `in`.iot.lab.kritique.domain.repository.UserRepo import `in`.iot.lab.network.state.ResponseState import kotlinx.coroutines.flow.MutableStateFlow import kotlinx.coroutines.flow.StateFlow import kotlinx.coroutines.flow.asStateFlow import kotlinx.coroutines.flow.collectLatest import kotlinx.coroutines.launch import javax.inject.Inject</ID>
+    <ID>ImportOrdering:HistoryScreen.kt$import androidx.compose.foundation.layout.Arrangement import androidx.compose.foundation.layout.fillMaxSize import androidx.compose.foundation.layout.padding import androidx.compose.foundation.lazy.LazyColumn import androidx.compose.runtime.Composable import androidx.compose.runtime.LaunchedEffect import androidx.compose.runtime.getValue import androidx.compose.runtime.mutableStateOf import androidx.compose.runtime.remember import androidx.compose.runtime.setValue import androidx.compose.ui.Modifier import androidx.compose.ui.unit.dp import androidx.paging.compose.LazyPagingItems import `in`.iot.lab.design.animations.DeleteAnimation import `in`.iot.lab.design.components.AppScreen import `in`.iot.lab.design.components.ReviewDataUI import `in`.iot.lab.design.state.HandlePagingData import `in`.iot.lab.design.state.HandleUiState import `in`.iot.lab.history.view.component.CustomDeleteDialog import `in`.iot.lab.history.view.event.HistoryEvent import `in`.iot.lab.network.state.UiState import `in`.iot.lab.kritique.domain.models.review.RemoteReviewHistoryResponse</ID>
+    <ID>ImportOrdering:HistoryViewModel.kt$import androidx.lifecycle.ViewModel import androidx.lifecycle.viewModelScope import androidx.paging.PagingData import androidx.paging.cachedIn import androidx.paging.filter import dagger.hilt.android.lifecycle.HiltViewModel import `in`.iot.lab.history.view.event.HistoryEvent import `in`.iot.lab.network.state.UiState import `in`.iot.lab.network.utils.NetworkUtil.toUiState import `in`.iot.lab.kritique.domain.models.review.RemoteReviewHistoryResponse import `in`.iot.lab.kritique.domain.repository.UserRepo import kotlinx.coroutines.flow.MutableStateFlow import kotlinx.coroutines.flow.asStateFlow import kotlinx.coroutines.launch import javax.inject.Inject</ID>
+    <ID>ImportOrdering:ProfileScreen.kt$import android.content.res.Configuration import android.os.Build import androidx.annotation.RequiresApi import androidx.compose.foundation.background import androidx.compose.foundation.layout.Arrangement import androidx.compose.foundation.layout.Box import androidx.compose.foundation.layout.Column import androidx.compose.foundation.layout.fillMaxSize import androidx.compose.foundation.layout.fillMaxWidth import androidx.compose.foundation.layout.height import androidx.compose.foundation.layout.navigationBarsPadding import androidx.compose.foundation.layout.padding import androidx.compose.foundation.layout.size import androidx.compose.foundation.rememberScrollState import androidx.compose.foundation.shape.CircleShape import androidx.compose.foundation.shape.RoundedCornerShape import androidx.compose.foundation.verticalScroll import androidx.compose.material.icons.Icons import androidx.compose.material.icons.filled.Email import androidx.compose.material.icons.filled.Numbers import androidx.compose.material.icons.filled.School import androidx.compose.material3.MaterialTheme import androidx.compose.material3.Text import androidx.compose.runtime.Composable import androidx.compose.runtime.LaunchedEffect import androidx.compose.runtime.getValue import androidx.compose.runtime.mutableStateOf import androidx.compose.runtime.remember import androidx.compose.runtime.setValue import androidx.compose.ui.Alignment import androidx.compose.ui.Modifier import androidx.compose.ui.draw.clip import androidx.compose.ui.res.painterResource import androidx.compose.ui.text.style.TextAlign import androidx.compose.ui.tooling.preview.Preview import androidx.compose.ui.unit.dp import `in`.iot.lab.design.R import `in`.iot.lab.design.components.AppNetworkImage import `in`.iot.lab.design.components.AppScreen import `in`.iot.lab.design.components.LetterAvatar import `in`.iot.lab.design.components.PrimaryButton import `in`.iot.lab.design.components.TertiaryButton import `in`.iot.lab.design.state.HandleUiState import `in`.iot.lab.design.theme.CustomAppTheme import `in`.iot.lab.network.state.UiState import `in`.iot.lab.profile.view.components.CustomDeleteDialog import `in`.iot.lab.profile.view.components.ProfileItemUI import `in`.iot.lab.profile.view.event.ProfileEvents import `in`.iot.lab.profile.view.util.findSemester import `in`.iot.lab.kritique.domain.models.user.RemoteUser</ID>
+    <ID>ImportOrdering:ProfileViewModel.kt$import androidx.lifecycle.ViewModel import androidx.lifecycle.viewModelScope import dagger.hilt.android.lifecycle.HiltViewModel import `in`.iot.lab.network.state.UiState import `in`.iot.lab.network.utils.NetworkUtil.toUiState import `in`.iot.lab.profile.view.event.ProfileEvents import `in`.iot.lab.kritique.domain.models.user.RemoteUser import `in`.iot.lab.kritique.domain.repository.UserRepo import kotlinx.coroutines.flow.MutableStateFlow import kotlinx.coroutines.flow.asStateFlow import kotlinx.coroutines.launch import javax.inject.Inject</ID>
+    <ID>ImportOrdering:Shimmer.kt$import androidx.compose.animation.core.* import androidx.compose.runtime.getValue import androidx.compose.ui.Modifier import androidx.compose.ui.composed import androidx.compose.ui.geometry.Offset import androidx.compose.ui.graphics.Brush import androidx.compose.ui.graphics.Color import androidx.compose.foundation.background import androidx.compose.ui.graphics.TileMode</ID>
+    <ID>ImportOrdering:UserApiService.kt$import `in`.iot.lab.network.data.CustomResponse import `in`.iot.lab.kritique.domain.models.common.AccessTokenBody import `in`.iot.lab.kritique.domain.models.review.PostReviewBody import `in`.iot.lab.kritique.domain.models.review.RemoteReviewHistoryResponse import `in`.iot.lab.kritique.utils.Constants import `in`.iot.lab.kritique.domain.models.user.RemoteUser import retrofit2.http.Body import retrofit2.http.DELETE import retrofit2.http.GET import retrofit2.http.Header import retrofit2.http.POST import retrofit2.http.Path import retrofit2.http.Query</ID>
+    <ID>ImportOrdering:UserModule.kt$import com.google.firebase.auth.FirebaseAuth import dagger.Module import dagger.Provides import dagger.hilt.InstallIn import dagger.hilt.components.SingletonComponent import `in`.iot.lab.kritique.data.remote.UserApiService import `in`.iot.lab.kritique.domain.repository.UserRepo import `in`.iot.lab.kritique.data.repository.UserRepoImpl import retrofit2.Retrofit import javax.inject.Singleton</ID>
+    <ID>ImportOrdering:UserRepo.kt$import androidx.paging.PagingData import com.google.firebase.auth.AuthCredential import `in`.iot.lab.network.state.ResponseState import `in`.iot.lab.kritique.domain.models.review.PostReviewBody import `in`.iot.lab.kritique.domain.models.review.RemoteReviewHistoryResponse import `in`.iot.lab.kritique.domain.models.user.RemoteUser import kotlinx.coroutines.flow.Flow</ID>
+    <ID>ImportOrdering:UserRepoImpl.kt$import androidx.paging.Pager import androidx.paging.PagingConfig import androidx.paging.PagingData import com.google.firebase.auth.AuthCredential import com.google.firebase.auth.FirebaseAuth import `in`.iot.lab.network.paging.AppPagingSource import `in`.iot.lab.network.state.ResponseState import `in`.iot.lab.network.utils.NetworkUtil.getFlowState import `in`.iot.lab.network.utils.NetworkUtil.getUnitFlowState import `in`.iot.lab.kritique.data.remote.UserApiService import `in`.iot.lab.kritique.domain.models.common.AccessTokenBody import `in`.iot.lab.kritique.domain.models.review.PostReviewBody import `in`.iot.lab.kritique.domain.models.review.RemoteReviewHistoryResponse import `in`.iot.lab.kritique.domain.models.user.RemoteUser import `in`.iot.lab.kritique.domain.repository.UserRepo import `in`.iot.lab.kritique.utils.Constants import `in`.iot.lab.kritique.utils.Constants.PAGE_LIMIT import `in`.iot.lab.kritique.utils.Constants.PAGE_SIZE import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.flow.Flow import kotlinx.coroutines.tasks.await import kotlinx.coroutines.withContext import javax.inject.Inject</ID>
+    <ID>ImportOrdering:facultyreviewdataui.kt$import androidx.compose.animation.AnimatedVisibility import androidx.compose.animation.core.* import androidx.compose.animation.expandVertically import androidx.compose.animation.fadeIn import androidx.compose.animation.fadeOut import androidx.compose.animation.shrinkVertically import androidx.compose.foundation.background import androidx.compose.foundation.border import androidx.compose.foundation.clickable import androidx.compose.foundation.interaction.MutableInteractionSource import androidx.compose.foundation.layout.* import androidx.compose.foundation.shape.CircleShape import androidx.compose.foundation.shape.RoundedCornerShape import androidx.compose.material.icons.Icons import androidx.compose.material.icons.filled.Bookmark import androidx.compose.material.icons.filled.KeyboardArrowDown import androidx.compose.material.icons.outlined.BookmarkBorder // ✅ correct import import androidx.compose.material3.* import androidx.compose.runtime.* import androidx.compose.ui.Alignment import androidx.compose.ui.Modifier import androidx.compose.ui.draw.clip import androidx.compose.ui.draw.rotate import androidx.compose.ui.graphics.Color import androidx.compose.ui.layout.ContentScale import androidx.compose.ui.res.painterResource import androidx.compose.ui.text.font.FontWeight import androidx.compose.ui.unit.dp import androidx.compose.ui.unit.sp import dev.chrisbanes.haze.HazeState import dev.chrisbanes.haze.HazeStyle import dev.chrisbanes.haze.HazeTint import dev.chrisbanes.haze.hazeEffect import `in`.iot.lab.design.R import `in`.iot.lab.design.components.AppNetworkImage import `in`.iot.lab.design.components.CyberpunkCard import `in`.iot.lab.design.components.CyberBlue import `in`.iot.lab.design.components.CyberPurple import `in`.iot.lab.design.components.StarUI import `in`.iot.lab.design.theme.GlassBorder import java.text.DecimalFormat</ID>
+    <ID>Indentation:AppPagingSource.kt$AppPagingSource$ </ID>
+    <ID>Indentation:AppScreen.kt$ </ID>
+    <ID>Indentation:AuthOnBoarding.kt$ </ID>
+    <ID>Indentation:BottomNavBar.kt$ </ID>
+    <ID>Indentation:CustomDeleteDialog.kt$ </ID>
+    <ID>Indentation:Cyberpunktransitions.kt$CyberpunkTransitions$ </ID>
+    <ID>Indentation:HandlePagingData.kt$ </ID>
+    <ID>Indentation:NetworkUtil.kt$NetworkUtil$ </ID>
+    <ID>InvalidPackageDeclaration:Cyberpunktransitions.kt$package `in`.iot.lab.design.transitions</ID>
+    <ID>InvalidPackageDeclaration:facultyreviewdataui.kt$package `in`.iot.lab.review.view.components</ID>
+    <ID>LongMethod:FacultyNavGraph.kt$fun NavGraphBuilder.facultyNavGraph( navController: NavHostController, bookmarkedIds: StateFlow&lt;Set&lt;String&gt;&gt; = MutableStateFlow(emptySet()), onBookmarkClick: (RemoteFaculty) -&gt; Unit = {} )</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0.20f</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0.35f</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0.40f</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0.65f</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0.70f</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0xFF00C985</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0xFF00E5A0</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0xFFD44070</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0xFFE09000</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0xFFFF6B8A</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$0xFFFFB740</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$2.5</ID>
+    <ID>MagicNumber:FacultyDataUI.kt$3.5</ID>
+    <ID>MagicNumber:NetworkModule.kt$NetworkModule$60</ID>
+    <ID>MagicNumber:Shimmer.kt$0xFF2A2A2A</ID>
+    <ID>MagicNumber:Shimmer.kt$0xFF3D3D3D</ID>
+    <ID>MagicNumber:Shimmer.kt$0xFF505050</ID>
+    <ID>MagicNumber:Shimmer.kt$1000f</ID>
+    <ID>MagicNumber:ShimmerAnimation.kt$1000</ID>
+    <ID>MagicNumber:findSemester.kt$12</ID>
+    <ID>MagicNumber:findSemester.kt$3</ID>
+    <ID>MagicNumber:findSemester.kt$4</ID>
+    <ID>MagicNumber:findSemester.kt$7</ID>
+    <ID>MatchingDeclarationName:Cyberpunktransitions.kt$CyberpunkTransitions</ID>
+    <ID>MemberNameEqualsClassName:BottomNavOptions.kt$BottomNavOptions.Companion$val bottomNavOptions = listOf( FacultyOption, HistoryOption, BookmarkOption, ProfileOption )</ID>
+    <ID>MultiLineIfElse:AppPagingSource.kt$AppPagingSource$LoadResult.Error(Throwable("${response.status} - ${response.message}"))</ID>
+    <ID>MultiLineIfElse:AppPagingSource.kt$AppPagingSource$LoadResult.Page( data = emptyList(), prevKey = null, nextKey = null )</ID>
+    <ID>MultiLineIfElse:Cyberpunkcardeffect.kt$Modifier</ID>
+    <ID>MultiLineIfElse:FacultyListScreen.kt$setEvent(FacultyEvent.FetchFacultyByName(it))</ID>
+    <ID>MultiLineIfElse:GoogleLoginButton.kt$onExceptionFound(Exception("Activity Cancelled by the User"))</ID>
+    <ID>MultiLineIfElse:HandlePagingData.kt$message</ID>
+    <ID>MultiLineIfElse:HandlePagingData.kt$message.substring(spaceIndex + 1)</ID>
+    <ID>MultiLineIfElse:HistoryViewModel.kt$HistoryViewModel$_history.value = _history.value.filter { review -&gt; review.id != reviewId }</ID>
+    <ID>MultiLineIfElse:PostReviewScreen.kt$Toast.makeText(context, "Please enter your feedback", Toast.LENGTH_SHORT).show()</ID>
+    <ID>MultiLineIfElse:PostReviewScreen.kt$onSubmitClick()</ID>
+    <ID>MultiLineIfElse:ProfileScreen.kt$null</ID>
+    <ID>MultiLineIfElse:ProfileScreen.kt$user.email!!.substringBefore("@")</ID>
+    <ID>MultiLineIfElse:ShimmerAnimation.kt$composed { // Size of the Composable var size by remember { mutableStateOf(IntSize.Zero) } // Transition Key points val transition = rememberInfiniteTransition(label = "") if (size.width &gt; size.height) { val startOffsetX by transition.animateFloat( label = "", initialValue = -2 * size.width.toFloat(), targetValue = 2 * size.width.toFloat(), animationSpec = infiniteRepeatable( animation = tween( 1000 ) ) ) // This is the Background which would be the actual shimmer Effect background( // Linear Gradient with its Colors brush = Brush.linearGradient( colors = listOf( MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), MaterialTheme.colorScheme.onSurfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f) ), start = Offset(x = startOffsetX, y = 0f), end = Offset( x = startOffsetX + size.width.toFloat(), y = size.height.toFloat() ) ), ).onGloballyPositioned { size = it.size } } else { val startOffsetY by transition.animateFloat( label = "", initialValue = -2 * size.height.toFloat(), targetValue = 2 * size.height.toFloat(), animationSpec = infiniteRepeatable( animation = tween( 1000 ) ) ) // This is the Background which would be the actual shimmer Effect background( // Linear Gradient with its Colors brush = Brush.linearGradient( colors = listOf( MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), MaterialTheme.colorScheme.onSurfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f) ), start = Offset(x = 0f, y = startOffsetY), end = Offset( x = size.width.toFloat(), y = startOffsetY + size.height.toFloat() ) ), ).onGloballyPositioned { size = it.size } } }</ID>
+    <ID>MultiLineIfElse:ShimmerAnimation.kt$this</ID>
+    <ID>MultiLineIfElse:StarUI.kt$Text( modifier = Modifier.padding(start = 4.dp), text = DecimalFormat("#.##").format(rating), style = MaterialTheme.typography.labelLarge )</ID>
+    <ID>MultiLineIfElse:UserRepoImpl.kt$UserRepoImpl$throw Exception("Failed to log out user from Firebase")</ID>
+    <ID>MultiLineIfElse:facultyreviewdataui.kt$Color.Transparent</ID>
+    <ID>MultiLineIfElse:facultyreviewdataui.kt$CyberPurple</ID>
+    <ID>MultiLineIfElse:facultyreviewdataui.kt$CyberPurple.copy(alpha = 0.20f)</ID>
+    <ID>MultiLineIfElse:facultyreviewdataui.kt$CyberPurple.copy(alpha = 0.5f)</ID>
+    <ID>MultiLineIfElse:facultyreviewdataui.kt$GlassBorder.copy(alpha = 0.3f)</ID>
+    <ID>MultiLineIfElse:facultyreviewdataui.kt$Icons.Filled.Bookmark</ID>
+    <ID>MultiLineIfElse:facultyreviewdataui.kt$Icons.Outlined.BookmarkBorder</ID>
+    <ID>MultiLineIfElse:facultyreviewdataui.kt$MaterialTheme.colorScheme.onSurfaceVariant</ID>
+    <ID>MultiLineIfElse:findSemester.kt$return null</ID>
+    <ID>NewLineAtEndOfFile:AccessTokenBody.kt$in.iot.lab.kritique.domain.models.common.AccessTokenBody.kt</ID>
+    <ID>NewLineAtEndOfFile:AmongUsAnimation.kt$in.iot.lab.design.animations.AmongUsAnimation.kt</ID>
+    <ID>NewLineAtEndOfFile:AnimationDialog.kt$in.iot.lab.design.animations.AnimationDialog.kt</ID>
+    <ID>NewLineAtEndOfFile:App.kt$in.iot.lab.kritique.App.kt</ID>
+    <ID>NewLineAtEndOfFile:AppFailureScreen.kt$in.iot.lab.design.components.AppFailureScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AppNetworkImage.kt$in.iot.lab.design.components.AppNetworkImage.kt</ID>
+    <ID>NewLineAtEndOfFile:AppPagingSource.kt$in.iot.lab.network.paging.AppPagingSource.kt</ID>
+    <ID>NewLineAtEndOfFile:AppRatingBar.kt$in.iot.lab.review.view.components.AppRatingBar.kt</ID>
+    <ID>NewLineAtEndOfFile:AppScaffold.kt$in.iot.lab.design.components.AppScaffold.kt</ID>
+    <ID>NewLineAtEndOfFile:AppScreen.kt$in.iot.lab.design.components.AppScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthEvent.kt$in.iot.lab.auth.view.events.AuthEvent.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthNavGraph.kt$in.iot.lab.auth.view.navigation.AuthNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthOnBoarding.kt$in.iot.lab.auth.view.components.AuthOnBoarding.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthScreen.kt$in.iot.lab.auth.view.screens.AuthScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthViewModel.kt$in.iot.lab.auth.vm.AuthViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:BookmarkNavGraph.kt$in.iot.lab.kritique.view.navigation.BookmarkNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:BookmarkScreen.kt$in.iot.lab.kritique.view.screens.BookmarkScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:BottomNavBar.kt$in.iot.lab.kritique.view.components.BottomNavBar.kt</ID>
+    <ID>NewLineAtEndOfFile:BottomNavOptions.kt$in.iot.lab.kritique.view.navigation.BottomNavOptions.kt</ID>
+    <ID>NewLineAtEndOfFile:Buttons.kt$in.iot.lab.design.components.Buttons.kt</ID>
+    <ID>NewLineAtEndOfFile:Constants.kt$in.iot.lab.kritique.utils.Constants.kt</ID>
+    <ID>NewLineAtEndOfFile:CustomDeleteDialog.kt$in.iot.lab.history.view.component.CustomDeleteDialog.kt</ID>
+    <ID>NewLineAtEndOfFile:CustomDeleteDialog.kt$in.iot.lab.profile.view.components.CustomDeleteDialog.kt</ID>
+    <ID>NewLineAtEndOfFile:CustomResponse.kt$in.iot.lab.network.data.CustomResponse.kt</ID>
+    <ID>NewLineAtEndOfFile:Cyberpunkcardeffect.kt$in.iot.lab.design.components.Cyberpunkcardeffect.kt</ID>
+    <ID>NewLineAtEndOfFile:Cyberpunktransitions.kt$in.iot.lab.design.transitions.Cyberpunktransitions.kt</ID>
+    <ID>NewLineAtEndOfFile:DeleteAnimation.kt$in.iot.lab.design.animations.DeleteAnimation.kt</ID>
+    <ID>NewLineAtEndOfFile:EmptyListAnimation.kt$in.iot.lab.design.animations.EmptyListAnimation.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleInstrumentedTest.kt$in.iot.lab.auth.ExampleInstrumentedTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleInstrumentedTest.kt$in.iot.lab.design.ExampleInstrumentedTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleInstrumentedTest.kt$in.iot.lab.history.ExampleInstrumentedTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleInstrumentedTest.kt$in.iot.lab.kritique.ExampleInstrumentedTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleInstrumentedTest.kt$in.iot.lab.network.ExampleInstrumentedTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleInstrumentedTest.kt$in.iot.lab.profile.ExampleInstrumentedTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleInstrumentedTest.kt$in.iot.lab.review.ExampleInstrumentedTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$in.iot.lab.auth.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$in.iot.lab.design.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$in.iot.lab.history.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$in.iot.lab.kritique.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$in.iot.lab.network.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$in.iot.lab.profile.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$in.iot.lab.review.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:FacultyApiService.kt$in.iot.lab.kritique.data.remote.FacultyApiService.kt</ID>
+    <ID>NewLineAtEndOfFile:FacultyDataUI.kt$in.iot.lab.review.view.components.FacultyDataUI.kt</ID>
+    <ID>NewLineAtEndOfFile:FacultyEvent.kt$in.iot.lab.review.view.events.FacultyEvent.kt</ID>
+    <ID>NewLineAtEndOfFile:FacultyModule.kt$in.iot.lab.kritique.di.FacultyModule.kt</ID>
+    <ID>NewLineAtEndOfFile:FacultyNavGraph.kt$in.iot.lab.review.view.navigation.FacultyNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:FacultyRepo.kt$in.iot.lab.kritique.domain.repository.FacultyRepo.kt</ID>
+    <ID>NewLineAtEndOfFile:FacultyRepoImpl.kt$in.iot.lab.kritique.data.repository.FacultyRepoImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:FacultyViewModel.kt$in.iot.lab.review.vm.FacultyViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:FeedbackTextField.kt$in.iot.lab.review.view.components.FeedbackTextField.kt</ID>
+    <ID>NewLineAtEndOfFile:GoogleLoginButton.kt$in.iot.lab.auth.view.components.GoogleLoginButton.kt</ID>
+    <ID>NewLineAtEndOfFile:HandlePagingData.kt$in.iot.lab.design.state.HandlePagingData.kt</ID>
+    <ID>NewLineAtEndOfFile:HandleUiState.kt$in.iot.lab.design.state.HandleUiState.kt</ID>
+    <ID>NewLineAtEndOfFile:HistoryEvent.kt$in.iot.lab.history.view.event.HistoryEvent.kt</ID>
+    <ID>NewLineAtEndOfFile:HistoryNavGraph.kt$in.iot.lab.history.view.navigation.HistoryNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:HistoryScreen.kt$in.iot.lab.history.view.screens.HistoryScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:HistoryViewModel.kt$in.iot.lab.history.vm.HistoryViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:HomeNavGraph.kt$in.iot.lab.kritique.view.navigation.HomeNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:IsScrollingUp.kt$in.iot.lab.review.view.components.IsScrollingUp.kt</ID>
+    <ID>NewLineAtEndOfFile:LetterAvatar.kt$in.iot.lab.design.components.LetterAvatar.kt</ID>
+    <ID>NewLineAtEndOfFile:MainNavGraph.kt$in.iot.lab.kritique.view.navigation.MainNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:NetworkModule.kt$in.iot.lab.network.di.NetworkModule.kt</ID>
+    <ID>NewLineAtEndOfFile:NetworkStatusCodes.kt$in.iot.lab.network.utils.NetworkStatusCodes.kt</ID>
+    <ID>NewLineAtEndOfFile:NetworkUtil.kt$in.iot.lab.network.utils.NetworkUtil.kt</ID>
+    <ID>NewLineAtEndOfFile:OnBoardingAnimation.kt$in.iot.lab.design.animations.OnBoardingAnimation.kt</ID>
+    <ID>NewLineAtEndOfFile:PostAnimation.kt$in.iot.lab.design.animations.PostAnimation.kt</ID>
+    <ID>NewLineAtEndOfFile:PostReviewBody.kt$in.iot.lab.kritique.domain.models.review.PostReviewBody.kt</ID>
+    <ID>NewLineAtEndOfFile:PostReviewScreen.kt$in.iot.lab.review.view.screens.PostReviewScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileEvents.kt$in.iot.lab.profile.view.event.ProfileEvents.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileItemUI.kt$in.iot.lab.profile.view.components.ProfileItemUI.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileNavGraph.kt$in.iot.lab.profile.view.navigation.ProfileNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileScreen.kt$in.iot.lab.profile.view.screens.ProfileScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileViewModel.kt$in.iot.lab.profile.vm.ProfileViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:PullToRefresh.kt$in.iot.lab.design.components.PullToRefresh.kt</ID>
+    <ID>NewLineAtEndOfFile:RemoteFaculty.kt$in.iot.lab.kritique.domain.models.faculty.RemoteFaculty.kt</ID>
+    <ID>NewLineAtEndOfFile:RemoteFacultyReview.kt$in.iot.lab.kritique.domain.models.review.RemoteFacultyReview.kt</ID>
+    <ID>NewLineAtEndOfFile:RemoteUser.kt$in.iot.lab.kritique.domain.models.user.RemoteUser.kt</ID>
+    <ID>NewLineAtEndOfFile:ResponseState.kt$in.iot.lab.network.state.ResponseState.kt</ID>
+    <ID>NewLineAtEndOfFile:ReviewDataUI.kt$in.iot.lab.design.components.ReviewDataUI.kt</ID>
+    <ID>NewLineAtEndOfFile:ReviewDetailScreen.kt$in.iot.lab.review.view.screens.ReviewDetailScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ReviewSkeleton.kt$in.iot.lab.design.animations.ReviewSkeleton.kt</ID>
+    <ID>NewLineAtEndOfFile:SearchBar.kt$in.iot.lab.design.components.SearchBar.kt</ID>
+    <ID>NewLineAtEndOfFile:Shape.kt$in.iot.lab.design.theme.Shape.kt</ID>
+    <ID>NewLineAtEndOfFile:Shimmer.kt$in.iot.lab.design.animations.Shimmer.kt</ID>
+    <ID>NewLineAtEndOfFile:ShimmerAnimation.kt$in.iot.lab.design.modifier.ShimmerAnimation.kt</ID>
+    <ID>NewLineAtEndOfFile:StarUI.kt$in.iot.lab.design.components.StarUI.kt</ID>
+    <ID>NewLineAtEndOfFile:Theme.kt$in.iot.lab.design.theme.Theme.kt</ID>
+    <ID>NewLineAtEndOfFile:Type.kt$in.iot.lab.design.theme.Type.kt</ID>
+    <ID>NewLineAtEndOfFile:UiState.kt$in.iot.lab.network.state.UiState.kt</ID>
+    <ID>NewLineAtEndOfFile:UserApiService.kt$in.iot.lab.kritique.data.remote.UserApiService.kt</ID>
+    <ID>NewLineAtEndOfFile:UserRepo.kt$in.iot.lab.kritique.domain.repository.UserRepo.kt</ID>
+    <ID>NewLineAtEndOfFile:UserRepoImpl.kt$in.iot.lab.kritique.data.repository.UserRepoImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:cyberpunkbg.kt$in.iot.lab.design.components.cyberpunkbg.kt</ID>
+    <ID>NewLineAtEndOfFile:facultyreviewdataui.kt$in.iot.lab.review.view.components.facultyreviewdataui.kt</ID>
+    <ID>NewLineAtEndOfFile:findSemester.kt$in.iot.lab.profile.view.util.findSemester.kt</ID>
+    <ID>NoBlankLineBeforeRbrace:AppFailureScreen.kt$ </ID>
+    <ID>NoBlankLineBeforeRbrace:FacultyViewModel.kt$FacultyViewModel$ </ID>
+    <ID>NoBlankLineBeforeRbrace:ProfileScreen.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AmongUsAnimation.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AnimationDialog.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AppFailureScreen.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AppNetworkImage.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AppPagingSource.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AppRatingBar.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AuthNavGraph.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AuthOnBoarding.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AuthScreen.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AuthViewModel.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:AuthViewModel.kt$AuthViewModel$ </ID>
+    <ID>NoConsecutiveBlankLines:BottomNavOptions.kt$BottomNavOptions$ </ID>
+    <ID>NoConsecutiveBlankLines:Buttons.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:Color.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:CustomDeleteDialog.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:DeleteAnimation.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:EmptyListAnimation.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyApiService.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyApiService.kt$FacultyApiService$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyEvent.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyModule.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyModule.kt$FacultyModule$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyRepoImpl.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyReviewUI.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyViewModel.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:FacultyViewModel.kt$FacultyViewModel$ </ID>
+    <ID>NoConsecutiveBlankLines:GoogleLoginButton.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:HandlePagingData.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:HandleUiState.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:HistoryNavGraph.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:HistoryScreen.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:HistoryViewModel.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:HistoryViewModel.kt$HistoryViewModel$ </ID>
+    <ID>NoConsecutiveBlankLines:InternetErrorAnimation.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:IsScrollingUp.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:MainNavGraph.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:NetworkUtil.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:NetworkUtil.kt$NetworkUtil$ </ID>
+    <ID>NoConsecutiveBlankLines:OnBoardingAnimation.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:PostAnimation.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:PostReviewBody.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ProfileNavGraph.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ProfileScreen.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ProfileViewModel.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ProfileViewModel.kt$ProfileViewModel$ </ID>
+    <ID>NoConsecutiveBlankLines:RemoteFaculty.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:RemoteFacultyReview.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:RemoteReviewHistoryResponse.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:RemoteUser.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ResponseState.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:SearchBar.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ServerErrorAnimation.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:Shape.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:ShimmerAnimation.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:StarUI.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:Type.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:UiState.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:UserApiService.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:UserApiService.kt$UserApiService$ </ID>
+    <ID>NoConsecutiveBlankLines:UserModule.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:UserModule.kt$UserModule$ </ID>
+    <ID>NoConsecutiveBlankLines:UserRepo.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:UserRepoImpl.kt$ </ID>
+    <ID>NoConsecutiveBlankLines:UserRepoImpl.kt$UserRepoImpl$ </ID>
+    <ID>NoConsecutiveBlankLines:findSemester.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:AmongUsAnimation.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:AnimationDialog.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:AppFailureScreen.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:AppNetworkImage.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:AppPagingSource.kt$AppPagingSource$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:AuthNavGraph.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:AuthOnBoarding.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:AuthScreen.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:Buttons.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:CustomDeleteDialog.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:DeleteAnimation.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:EmptyListAnimation.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:FacultyNavGraph.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:FacultyViewModel.kt$FacultyViewModel$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:GoogleLoginButton.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:HandlePagingData.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:HistoryNavGraph.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:HistoryScreen.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:HomeNavGraph.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:InternetErrorAnimation.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:MainNavGraph.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:NetworkModule.kt$NetworkModule$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:NetworkUtil.kt$NetworkUtil$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:OnBoardingAnimation.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:PostAnimation.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:ProfileNavGraph.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:ProfileScreen.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:ProfileViewModel.kt$ProfileViewModel$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:SearchBar.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:ServerErrorAnimation.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:ShimmerAnimation.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:StarUI.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:UserRepoImpl.kt$UserRepoImpl$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:cyberpunkbg.kt$ </ID>
+    <ID>NoEmptyFirstLineInMethodBlock:findSemester.kt$ </ID>
+    <ID>NoMultipleSpaces:BottomNavBar.kt$ </ID>
+    <ID>NoMultipleSpaces:Color.kt$ </ID>
+    <ID>NoMultipleSpaces:Cyberpunktransitions.kt$CyberpunkTransitions$ </ID>
+    <ID>NoMultipleSpaces:FacultyDataUI.kt$ </ID>
+    <ID>NoMultipleSpaces:FacultyNavGraph.kt$ </ID>
+    <ID>NoMultipleSpaces:FeedbackTextField.kt$ </ID>
+    <ID>NoMultipleSpaces:HomeNavGraph.kt$ </ID>
+    <ID>NoMultipleSpaces:LetterAvatar.kt$ </ID>
+    <ID>NoMultipleSpaces:MainActivity.kt$MainActivity$ </ID>
+    <ID>NoMultipleSpaces:NetworkModule.kt$NetworkModule$ </ID>
+    <ID>NoMultipleSpaces:PostReviewScreen.kt$ </ID>
+    <ID>NoMultipleSpaces:ProfileItemUI.kt$ </ID>
+    <ID>NoMultipleSpaces:ReviewDetailScreen.kt$ </ID>
+    <ID>NoMultipleSpaces:Shimmer.kt$ </ID>
+    <ID>NoMultipleSpaces:Theme.kt$ </ID>
+    <ID>NoMultipleSpaces:cyberpunkbg.kt$ </ID>
+    <ID>NoMultipleSpaces:facultyreviewdataui.kt$ </ID>
+    <ID>NoUnusedImports:AppRatingBar.kt$in.iot.lab.review.view.components.AppRatingBar.kt</ID>
+    <ID>NoUnusedImports:BookmarkNavGraph.kt$in.iot.lab.kritique.view.navigation.BookmarkNavGraph.kt</ID>
+    <ID>NoUnusedImports:HandlePagingData.kt$in.iot.lab.design.state.HandlePagingData.kt</ID>
+    <ID>NoUnusedImports:HistoryNavGraph.kt$in.iot.lab.history.view.navigation.HistoryNavGraph.kt</ID>
+    <ID>NoUnusedImports:ProfileItemUI.kt$in.iot.lab.profile.view.components.ProfileItemUI.kt</ID>
+    <ID>NoUnusedImports:ProfileScreen.kt$in.iot.lab.profile.view.screens.ProfileScreen.kt</ID>
+    <ID>NoUnusedImports:PullToRefresh.kt$in.iot.lab.design.components.PullToRefresh.kt</ID>
+    <ID>NoUnusedImports:ReviewDataUI.kt$in.iot.lab.design.components.ReviewDataUI.kt</ID>
+    <ID>NoUnusedImports:ReviewSkeleton.kt$in.iot.lab.design.animations.ReviewSkeleton.kt</ID>
+    <ID>NoWildcardImports:AppScaffold.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:BookmarkScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:BookmarkScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>NoWildcardImports:BookmarkScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>NoWildcardImports:Cyberpunkcardeffect.kt$import androidx.compose.animation.core.*</ID>
+    <ID>NoWildcardImports:Cyberpunktransitions.kt$import androidx.compose.animation.*</ID>
+    <ID>NoWildcardImports:ExampleInstrumentedTest.kt$import org.junit.Assert.*</ID>
+    <ID>NoWildcardImports:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+    <ID>NoWildcardImports:FacultyDataUI.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:FacultyDataUI.kt$import androidx.compose.material3.*</ID>
+    <ID>NoWildcardImports:FacultyDataUI.kt$import androidx.compose.runtime.*</ID>
+    <ID>NoWildcardImports:FacultyDataUI.kt$import androidx.compose.ui.graphics.*</ID>
+    <ID>NoWildcardImports:FacultyListScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:FeedbackTextField.kt$import `in`.iot.lab.design.theme.*</ID>
+    <ID>NoWildcardImports:PostReviewScreen.kt$import `in`.iot.lab.design.theme.*</ID>
+    <ID>NoWildcardImports:PostReviewScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:PostReviewScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>NoWildcardImports:PostReviewScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>NoWildcardImports:ProfileItemUI.kt$import `in`.iot.lab.design.theme.*</ID>
+    <ID>NoWildcardImports:ProfileItemUI.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:ReviewDataUI.kt$import `in`.iot.lab.design.theme.*</ID>
+    <ID>NoWildcardImports:ReviewDataUI.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:ReviewDataUI.kt$import androidx.compose.material3.*</ID>
+    <ID>NoWildcardImports:ReviewDataUI.kt$import androidx.compose.runtime.*</ID>
+    <ID>NoWildcardImports:ReviewDetailScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:ReviewDetailScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>NoWildcardImports:ReviewDetailScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>NoWildcardImports:ReviewSkeleton.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:Shimmer.kt$import androidx.compose.animation.core.*</ID>
+    <ID>NoWildcardImports:cyberpunkbg.kt$import androidx.compose.animation.core.*</ID>
+    <ID>NoWildcardImports:facultyreviewdataui.kt$import androidx.compose.animation.core.*</ID>
+    <ID>NoWildcardImports:facultyreviewdataui.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>NoWildcardImports:facultyreviewdataui.kt$import androidx.compose.material3.*</ID>
+    <ID>NoWildcardImports:facultyreviewdataui.kt$import androidx.compose.runtime.*</ID>
+    <ID>ParameterListWrapping:PostReviewScreen.kt$( ratingT: Double, ratingB: Double, ratingM: Double, feedback: String, isEditing: Boolean, onTeachingRatingChange: (Double) -&gt; Unit, onBehaviourRatingChange: (Double) -&gt; Unit, onMarksRatingChange: (Double) -&gt; Unit, onFeedbackChange: (String) -&gt; Unit, onSubmitClick: () -&gt; Unit, onDiscardClick: () -&gt; Unit, hazeState: HazeState? )</ID>
+    <ID>SerialVersionUIDInSerializableClass:RemoteFaculty.kt$RemoteFaculty : Serializable</ID>
+    <ID>SerialVersionUIDInSerializableClass:RemoteReviewHistoryResponse.kt$RemoteReviewHistoryResponse : Serializable</ID>
+    <ID>SpacingAroundColon:AuthViewModel.kt$AuthViewModel$:</ID>
+    <ID>SpacingAroundColon:RemoteFaculty.kt$RemoteFaculty$:</ID>
+    <ID>SpacingAroundColon:RemoteReviewHistoryResponse.kt$RemoteReviewHistoryResponse$:</ID>
+    <ID>SpacingAroundCurly:AuthScreen.kt${</ID>
+    <ID>SpacingAroundOperators:Shape.kt$=</ID>
+    <ID>SwallowedException:AppPagingSource.kt$AppPagingSource$exception: IOException</ID>
+    <ID>SwallowedException:BookmarkRepository.kt$BookmarkRepository$e: Exception</ID>
+    <ID>SwallowedException:HandlePagingData.kt$e: Exception</ID>
+    <ID>SwallowedException:NetworkModule.kt$NetworkModule$e: Exception</ID>
+    <ID>SwallowedException:NetworkUtil.kt$NetworkUtil$e: FirebaseNetworkException</ID>
+    <ID>SwallowedException:NetworkUtil.kt$NetworkUtil$e: TimeoutException</ID>
+    <ID>SwallowedException:NetworkUtil.kt$NetworkUtil$exception: IOException</ID>
+    <ID>SwallowedException:UserRepoImpl.kt$UserRepoImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AppPagingSource.kt$AppPagingSource$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BookmarkRepository.kt$BookmarkRepository$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GoogleLoginButton.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HandlePagingData.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NetworkModule.kt$NetworkModule$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NetworkUtil.kt$NetworkUtil$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:UserRepoImpl.kt$UserRepoImpl$e: Exception</ID>
+    <ID>TooGenericExceptionThrown:UserRepoImpl.kt$UserRepoImpl$throw Exception("Failed to log out user from Firebase")</ID>
+    <ID>UnusedParameter:BottomNavOptions.kt$hazeState: HazeState</ID>
+    <ID>Wrapping:AppPagingSource.kt$AppPagingSource$-&gt;</ID>
+    <ID>Wrapping:BookmarkScreen.kt$(</ID>
+    <ID>Wrapping:Cyberpunkcardeffect.kt$( initialValue = 0f, targetValue = 1f, animationSpec = infiniteRepeatable( animation = tween(4000, easing = LinearEasing), repeatMode = RepeatMode.Restart ), label = "scanLine" )</ID>
+    <ID>Wrapping:Cyberpunkcardeffect.kt$( initialValue = glowAlphaMin, targetValue = glowAlphaMax, animationSpec = infiniteRepeatable( animation = tween(2200, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse ), label = "borderAlpha" )</ID>
+    <ID>Wrapping:NetworkUtil.kt$NetworkUtil$(</ID>
+    <ID>Wrapping:PostReviewScreen.kt$;</ID>
+    <ID>Wrapping:ReviewDataUI.kt$;</ID>
+    <ID>Wrapping:cyberpunkbg.kt$( initialValue = -100f, targetValue = 400f, animationSpec = infiniteRepeatable( animation = tween(19000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o4y" )</ID>
+    <ID>Wrapping:cyberpunkbg.kt$( initialValue = -200f, targetValue = 300f, animationSpec = infiniteRepeatable( animation = tween(18000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o1x" )</ID>
+    <ID>Wrapping:cyberpunkbg.kt$( initialValue = -300f, targetValue = 200f, animationSpec = infiniteRepeatable( animation = tween(22000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o1y" )</ID>
+    <ID>Wrapping:cyberpunkbg.kt$( initialValue = 2000f, targetValue = 1400f, animationSpec = infiniteRepeatable( animation = tween(25000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o2y" )</ID>
+    <ID>Wrapping:cyberpunkbg.kt$( initialValue = 600f, targetValue = 1200f, animationSpec = infiniteRepeatable( animation = tween(27000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o3y" )</ID>
+    <ID>Wrapping:cyberpunkbg.kt$( initialValue = 700f, targetValue = 200f, animationSpec = infiniteRepeatable( animation = tween(30000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o3x" )</ID>
+    <ID>Wrapping:cyberpunkbg.kt$( initialValue = 800f, targetValue = 400f, animationSpec = infiniteRepeatable( animation = tween(15000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o4x" )</ID>
+    <ID>Wrapping:cyberpunkbg.kt$( initialValue = 900f, targetValue = 500f, animationSpec = infiniteRepeatable( animation = tween(20000, easing = SinusoidalEasing), repeatMode = RepeatMode.Reverse ), label = "o2x" )</ID>
+  </CurrentIssues>
+</SmellBaseline>

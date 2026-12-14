@@ -10,4 +10,21 @@ plugins {
 
     // Google Services
     alias(libs.plugins.googleServices) apply false
+
+    // Static analysis (CI gate): `./gradlew detekt`
+    alias(libs.plugins.detekt)
+}
+
+// One detekt run over every module's sources. Existing findings live in the baseline;
+// regenerate it only when deliberately accepting debt: `./gradlew detektBaseline`.
+detekt {
+    source.setFrom(subprojects.map { it.file("src") })
+    buildUponDefaultConfig = true
+    config.setFrom(file("config/detekt/detekt.yml"))
+    baseline = file("config/detekt/baseline.xml")
+    parallel = true
+}
+
+dependencies {
+    detektPlugins(libs.detekt.formatting)
 }

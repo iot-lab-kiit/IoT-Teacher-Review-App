@@ -1,0 +1,37 @@
+name: setup-android
+description: JDK 21, Gradle cache, and the two build-time config files (real secrets when present, CI dummies otherwise).
+
+inputs:
+  base-url:
+    description: BASE_URL secret. Empty on fork PRs.
+    required: false
+    default: ""
+  google-services-json:
+    description: base64 of app/google-services.json. Empty on fork PRs.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: "21"
+
+    # Writes the build cache only from master; PRs read it.
+    - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+    - name: Write local.properties and google-services.json
+      shell: bash
+      env:
+        BASE_URL: ${{ inputs.base-url }}
+        GOOGLE_SERVICES_JSON: ${{ inputs.google-services-json }}
+      run: |
+        # Fork PRs get no secrets: build against a placeholder URL and a dummy Firebase config.
+        echo "BASE_URL=\"${BASE_URL:-https://ci.invalid/}\"" > local.properties
+        if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+          echo "$GOOGLE_SERVICES_JSON" | base64 --decode > app/google-services.json
+        else
+          cp ci/google-services.json app/google-services.json
+        fi

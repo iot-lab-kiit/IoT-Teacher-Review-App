@@ -1,0 +1,106 @@
+name: pr-hygiene
+
+# Required check: `hygiene-ok`. Runs on PR metadata changes too (title, body, labels), so it
+# lives apart from `ci` and never re-runs the Gradle jobs.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hygiene-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: conventional PR title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      # Squash merges use the PR title as the commit message, so the title is what gets linted.
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            test
+            chore
+            refactor
+            perf
+            ci
+            build
+          subjectPattern: ^[a-z].*[^.]$
+          subjectPatternError: "Start the subject in lowercase and drop the trailing period."
+
+  pr-links:
+    name: branch name + linked issue
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          BRANCH: ${{ github.head_ref }}
+          BODY: ${{ github.event.pull_request.body }}
+          NO_ISSUE: ${{ contains(github.event.pull_request.labels.*.name, 'no-issue') }}
+        run: |
+          ok=1
+          if ! printf '%s' "$BRANCH" | grep -Eq '^(feat|fix|docs|test|chore|refactor|perf|ci|build)/[0-9]+-[a-z0-9-]+$'; then
+            if [ "$NO_ISSUE" = "true" ] && printf '%s' "$BRANCH" | grep -Eq '^(feat|fix|docs|test|chore|refactor|perf|ci|build)/[a-z0-9-]+$'; then :
+            else echo "::error::Branch '$BRANCH' must look like 'feat/123-short-slug' (type/<issue#>-slug)."; ok=0; fi
+          fi
+          if [ "$NO_ISSUE" != "true" ] && ! printf '%s' "$BODY" | grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?) ([a-z0-9_.-]+/[a-z0-9_.-]+)?#[0-9]+'; then
+            echo "::error::PR description must link its issue, e.g. 'Closes #123' (or a maintainer adds the 'no-issue' label)."; ok=0
+          fi
+          [ "$ok" = 1 ]
+
+  no-ai-coauthor:
+    name: no AI co-author trailers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Scan commit messages and PR body
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          pattern='co-authored-by:.*(claude|anthropic|copilot|openai|chatgpt|gpt|gemini|codex|cursor|devin)|generated with|🤖'
+          if [ "$EVENT" = "pull_request" ]; then range="$PR_BASE..$PR_HEAD"
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then range="$BEFORE..$AFTER"
+          else range="$AFTER~1..$AFTER"; fi
+          echo "range: $range"
+          bad=$(git log --format='%h %B' "$range" | grep -Ei "$pattern" || true)
+          if [ -n "$bad" ]; then echo "::error::AI attribution in commit messages:"; echo "$bad"; exit 1; fi
+          if printf '%s' "$BODY" | grep -Eiq "$pattern"; then echo "::error::AI attribution in the PR description."; exit 1; fi
+
+  hygiene-ok:
+    name: hygiene-ok
+    if: always()
+    needs: [pr-title, pr-links, no-ai-coauthor]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "*|*" cancelled "*) echo "::error::A hygiene gate failed."; exit 1 ;;
+          esac
