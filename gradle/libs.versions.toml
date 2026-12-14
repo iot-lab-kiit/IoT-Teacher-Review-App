@@ -25,6 +25,7 @@ retrofit = "2.9.0"
 paging3 = "3.2.1"
 composeRatingbar = "2.1.1"
 appUpdate = "2.1.0"
+detekt = "1.23.8"
 
 
 [libraries]
@@ -64,6 +65,7 @@ paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "pag
 paging-compose = { module = "androidx.paging:paging-compose", version.ref = "paging3" }
 compose-ratingbar = { module = "com.github.SmartToolFactory:Compose-RatingBar", version.ref = "composeRatingbar" }
 app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "appUpdate" }
+detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
 
 
 [plugins]
@@ -74,3 +76,4 @@ androidLibrary = { id = "com.android.library", version.ref = "agp" }
 androidHilt = { id = "com.google.dagger.hilt.android", version.ref = "hiltCompiler" }
 devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "devtoolsKspVersion" }
 googleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }

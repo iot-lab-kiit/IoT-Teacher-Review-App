@@ -57,6 +57,14 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    // CI gate: `./gradlew :app:lintDebug` lints this module and every module it depends on.
+    // Existing issues live in the baseline; new errors fail the build.
+    lint {
+        checkDependencies = true
+        abortOnError = true
+        baseline = file("lint-baseline.xml")
+    }
 }
 
 dependencies {

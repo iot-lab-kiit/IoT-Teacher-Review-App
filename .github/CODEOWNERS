@@ -1,0 +1,10 @@
+# Review routing. The last matching line wins.
+# Add area owners as people claim areas (see CONTRIBUTING.md, "Areas").
+# CODEOWNERS ignores people without write access to the repo.
+
+*            @harshkumarsingh12
+
+# CI, gates and repo policy
+/.github/    @harshkumarsingh12
+/config/     @harshkumarsingh12
+/ci/         @harshkumarsingh12

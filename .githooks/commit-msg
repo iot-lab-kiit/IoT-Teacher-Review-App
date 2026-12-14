@@ -1,0 +1,8 @@
+#!/bin/sh
+# Enable once per clone: git config core.hooksPath .githooks
+# Mirrors the `no-ai-coauthor` CI gate so it fails before you push.
+pattern='co-authored-by:.*(claude|anthropic|copilot|openai|chatgpt|gpt|gemini|codex|cursor|devin)|generated with|🤖'
+if grep -v '^#' "$1" | grep -Eiq "$pattern"; then
+  echo "commit-msg: AI attribution is not allowed in commit messages." >&2
+  exit 1
+fi
