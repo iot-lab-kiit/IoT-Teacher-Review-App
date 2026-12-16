@@ -1,7 +1,7 @@
 ---
 id: "0010"
 title: Shared SQLDelight foundation
-status: In Review
+status: Approved
 owners: []
 issues: ["#232", "#211", "#147"]
 requirements: ["REQ-NFR-008", "REQ-REV-008", "REQ-FAC-008", "REQ-AUTH-005"]
