@@ -1,0 +1,42 @@
+name: verify iOS foundation
+
+on:
+  push:
+    branches: [ci/139-verify-ios-foundation]
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-android
+      - name: Check runner toolchain
+        run: |
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          xcrun simctl list devices available
+      - name: Run foundation tests
+        run: ./gradlew :shared:allTests --continue
+      - name: Confirm iOS simulator smoke test ran
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          reports = Path('shared/build/test-results/iosSimulatorArm64Test')
+          for report in reports.glob('TEST-*.xml'):
+              for case in ElementTree.parse(report).iter('testcase'):
+                  if case.get('classname', '').endswith('.SharedSmokeTest'):
+                      assert not any(case.find(tag) is not None for tag in ('failure', 'error', 'skipped'))
+                      print(f"Passed on iOS simulator: {case.get('name')}")
+                      raise SystemExit(0)
+          raise SystemExit('Expected a passing SharedSmokeTest result from the iOS simulator')
+          PY
