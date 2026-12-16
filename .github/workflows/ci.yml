@@ -29,6 +29,7 @@ jobs:
       pull-requests: read
     outputs:
       android: ${{ steps.filter.outputs.android }}
+      ios: ${{ steps.filter.outputs.ios }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -49,6 +50,18 @@ jobs:
               - '.editorconfig'
               - '.github/workflows/ci.yml'
               - '.github/actions/**'
+            ios:
+              - 'shared/**'
+              - 'iosApp/**'
+              - 'build-logic/**'
+              - 'build.gradle.kts'
+              - 'settings.gradle.kts'
+              - 'gradle.properties'
+              - 'gradle/**'
+              - 'gradlew*'
+              - 'ci/google-services.json'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/setup-android/**'
 
   wrapper:
     name: gradle wrapper validation
@@ -104,6 +117,29 @@ jobs:
           name: test-reports
           path: '**/build/reports/tests/'
           if-no-files-found: ignore
+
+  ios-test:
+    name: iOS simulator tests
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-android
+      - name: Run shared tests on the iOS simulator
+        run: ./gradlew :shared:iosSimulatorArm64Test
+      - name: Upload simulator test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-simulator-test-results
+          path: 'shared/build/test-results/iosSimulatorArm64Test/TEST-*.xml'
+          if-no-files-found: error
 
   build:
     name: build debug + release (R8)
@@ -219,7 +255,7 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [changes, wrapper, static, test, build, secrets, dependency-submission, dependency-review]
+    needs: [changes, wrapper, static, test, ios-test, build, secrets, dependency-submission, dependency-review]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
