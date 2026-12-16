@@ -1,0 +1,37 @@
+CREATE TABLE faculty_cache (
+    faculty_id TEXT NOT NULL PRIMARY KEY,
+    display_name TEXT NOT NULL
+);
+
+CREATE TABLE bookmark (
+    faculty_id TEXT NOT NULL PRIMARY KEY
+);
+
+CREATE TABLE review_draft (
+    draft_id TEXT NOT NULL PRIMARY KEY,
+    faculty_id TEXT NOT NULL,
+    feedback TEXT NOT NULL
+);
+
+putFaculty:
+INSERT OR REPLACE INTO faculty_cache(faculty_id, display_name)
+VALUES (?, ?);
+
+findFaculty:
+SELECT * FROM faculty_cache WHERE faculty_id = ?;
+
+deleteFaculty:
+DELETE FROM faculty_cache WHERE faculty_id = ?;
+
+putBookmark:
+INSERT OR IGNORE INTO bookmark(faculty_id) VALUES (?);
+
+findBookmark:
+SELECT faculty_id FROM bookmark WHERE faculty_id = ?;
+
+putDraft:
+INSERT OR REPLACE INTO review_draft(draft_id, faculty_id, feedback)
+VALUES (?, ?, ?);
+
+findDraft:
+SELECT * FROM review_draft WHERE draft_id = ?;
