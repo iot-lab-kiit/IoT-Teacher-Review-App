@@ -1,7 +1,7 @@
 ---
 id: "0011"
 title: Shared v2 HTTP transport
-status: In Review
+status: Approved
 owners: []
 issues: ["#234", "#141", "#204", "#205", "#221", "Kritique-Backend#26"]
 requirements: ["REQ-AUTH-004", "REQ-NFR-007"]
@@ -34,13 +34,14 @@ The [sign-in spec](0001-sign-in.md) describes the Android session flow. The tran
 - Set `X-App-Version`, `X-Platform` and `Accept-Language` from platform-supplied values per the API contract. An optional client-generated `X-Request-Id` is opaque and stable across attempts of one logical request. `X-Firebase-AppCheck` injection remains in #176. The backend returns `403 APP_CHECK_FAILED` for rejected attestation, which maps to `Forbidden` without bearer refresh or session invalidation.
 - Use kotlinx.serialization with `ignoreUnknownKeys = true` and `explicitNulls = false`. DTOs consume the published OpenAPI shapes, preserve opaque IDs and tolerate new enum values. Decode a successful resource only when the operation declares a body. A 204 response succeeds without JSON decoding.
 - Map errors in one place using the [HTTP-to-AppError table](../architecture/api-contract.md#http--apperror-single-mapping-in-the-shared-api-client). Use the actual HTTP status to select the category and the contract's machine fields to refine it. Use `Unknown` with a sanitized cause for malformed success bodies and unrecognized statuses. For malformed error bodies, retain the mapped status where possible, use empty validation fields or a nullable request ID where applicable, and use `Unknown` when a required machine code is missing. Never expose raw bodies, server prose or exception text to the UI or logs.
-- Proposed timeout policy for review: a configurable 10-second deadline per HTTP attempt and a 30-second end-to-end deadline for one logical request, including credentials, delays and all replays. Expiry of either transport deadline maps to `Offline`. External coroutine cancellation propagates immediately and cannot trigger a retry, sign-out or error report. Tests control time rather than relying on elapsed wall clock.
+- Default to a configurable 10-second deadline per HTTP attempt and a 30-second deadline for the logical request. The logical deadline starts before credential lookup and includes backoff and replays. Either timeout maps to `Offline`. An attempt timeout may enter the transport retry policy while time remains. The logical deadline ends the operation and prevents any further send. External coroutine cancellation propagates immediately and cannot trigger a retry, sign-out or error report. Tests control time rather than relying on elapsed wall clock.
 
 ## 4. Authentication and recovery (#205)
 
 - Choose bearer requirements from OpenAPI operation security. Public operations do not call `TokenProvider` or attach bearer auth. Before each ordinary send of a protected operation, call the injected `TokenProvider.idToken(forceRefresh = false)`. Attach the token only to that request; never cache it in shared credentials or set it as a global header. The provider owns active-account selection and refresh when token validity is below the target architecture's five-minute threshold.
 - A signed-out result ends the request before a network send. Return `Unauthorized` for an absent or rejected session. A transient refresh or lookup failure maps to `Offline` when it is a network failure and otherwise to the applicable sanitized error. A transient error does not sign the user out. The caller's session owner handles terminal authentication invalidation for the affected session; shared transport does not call Firebase, own navigation or trigger sign-out on public responses.
 - On a protected GET, PUT or DELETE that returns `401 UNAUTHORIZED`, force-refresh once and replay at most once with the result of `idToken(forceRefresh = true)`. A further 401 ends the request with `Unauthorized` and signals terminal session rejection to its owner. The OpenAPI provides no POST or PATCH replay guarantee after 401. Surface the original 401 for those methods without replay or treating the session as terminal based on that response alone. If the caller initiates another request, the normal token lookup applies.
+- A request can return `AppError.Unauthorized` without ending the session. Send terminal session rejection through a separate, injected notification for the session that supplied credentials. The session owner clears that session only if it is still active. The transport emits this notification once when an authenticated replay returns a second 401. A public or unreplayed 401, a transient provider failure, and an App Check error do not emit it.
 - Use the API contract's transport retry policy for GET, PUT and DELETE. Retry `Offline` and 5xx at most twice after the initial attempt, waiting 0.5 seconds then 1.5 seconds. Honor the same total deadline for all attempts. Keep the transport retry counter and the single auth replay counter for the logical request so neither resets the other. This allows at most four sends across both policies. Other HTTP responses and parsing failures do not enter the transport retry policy. Engine or client defaults must not add hidden retries beyond the chosen limits.
 - Map 429 to `RateLimited`. Read a nonnegative integer `Retry-After` in seconds, as published in OpenAPI. Treat a missing, malformed or out-of-range header as an unknown delay. The caller uses the delay to re-enable the action. The transport does not resend on 429.
 
@@ -61,9 +62,9 @@ Use the [reviewed OpenAPI and examples](https://github.com/iot-lab-kiit/Kritique
 | Criterion | Issue | Evidence |
 | --- | --- | --- |
 | AC-0011-1 | #204 | With `MockEngine`, decode a backend-authored success fixture with an extra field, tolerate an unknown enum value where applicable and accept a 204 with no body. Verify v2 URL scoping and contract metadata. Compile both real engine bindings. |
-| AC-0011-2 | #204 | Table-driven `MockEngine` tests exercise the contract's status mappings and safe fallbacks for missing or malformed fields, plus `Offline` on a simulated deadline and propagation of caller cancellation. Verify the contract example through Prism when available. |
+| AC-0011-2 | #204 | Table-driven `MockEngine` tests exercise the contract's status mappings and safe fallbacks for missing or malformed fields, plus `Offline` on attempt and logical deadlines and propagation of caller cancellation. Verify the contract example through Prism. |
 | AC-0011-3 | #205 | With a recording fake token provider, verify public requests skip bearer lookup, protected requests acquire a fresh token on each ordinary send, and a signed-out caller cannot send a protected request. |
-| AC-0011-4 | #205 | Verify sequence, delay and call counts for refresh success, repeated 401, failed refresh, transient errors, exhausted retry budget, 429 and cancellation during backoff. Verify a POST/PATCH 401 sends once, a `403 APP_CHECK_FAILED` triggers no refresh, and combining retry and refresh never expands either budget. |
+| AC-0011-4 | #205 | Verify sequence, delay and call counts for refresh success, repeated 401, failed refresh, transient errors, exhausted retry budget, 429 and cancellation during backoff. Verify a POST/PATCH 401 sends once without a terminal notification, a `403 APP_CHECK_FAILED` triggers no refresh, a second 401 after replay signals terminal rejection once, and combined attempts stay within four sends and the logical deadline. |
 | AC-0011-5 | #205 | Debug logs contain only method, safe route template and status. Release emits no HTTP log. Sentinel credentials, identifiers, queries, bodies, server messages and exception text appear in neither mode. |
 
 ## 8. Data and state
@@ -73,7 +74,3 @@ The shared layer adds transport configuration, transient request policy state an
 ## 9. Rollout and implementation
 
 Build and validate against fixtures and Prism first. Register Android and iOS platform bindings as their tracked integration slices land. The legacy Android client remains active until the corresponding feature cutovers. Implementation PR links are pending.
-
-## 10. Decisions required before approval
-
-- [ ] Review the timeout defaults and end-to-end budget against backend latency and mobile behavior. Confirm the proposed four-send cap and how the caller receives a non-terminal 401 separately from terminal session rejection.
