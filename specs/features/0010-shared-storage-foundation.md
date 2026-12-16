@@ -1,7 +1,7 @@
 ---
 id: "0010"
 title: Shared SQLDelight foundation
-status: Draft
+status: In Review
 owners: []
 issues: ["#232", "#211", "#147"]
 requirements: ["REQ-NFR-008", "REQ-REV-008", "REQ-FAC-008", "REQ-AUTH-005"]
@@ -29,9 +29,10 @@ Create the shared database schema and Android and iOS driver factories for facul
 ## 3. Schema and driver contract
 
 - SQLDelight MUST generate one typed database from `shared/src/commonMain/sqldelight/`. Both platform factories MUST open that same schema and preserve supported data when reopening a database. Android uses the Android SQLite driver and iOS uses the native SQLite driver for both arm64 targets.
+- The schema and generated queries MUST use SQL supported by Android's platform SQLite at the app's minimum API level, currently API 26, and by the supported iOS driver. Host JVM test results verify the shared queries, while platform compatibility remains a requirement on the statements used by those queries.
 - The first schema MUST support a faculty record keyed by an opaque faculty ID, with a local display name, and one bookmark membership row per faculty ID. A bookmark MUST be representable before its faculty record is cached, and deleting a faculty cache entry MUST preserve the bookmark.
 - The first schema MUST support a draft record keyed by an opaque local draft key, with its faculty ID and feedback text. Blank feedback is valid in a local draft. This storage key leaves the creation and editing policy to #218. The remaining form fields will be specified with that feature.
-- Generated queries MUST support writing and reading a record by key for each table. Repeated faculty and draft writes update the row for that key. Repeated bookmarks preserve one membership row per faculty ID. Test data uses synthetic identifiers and values. These rows are local models and contain no raw API response, reviewer identity or credentials.
+- Generated queries MUST support writing and reading a record by key for each table and deleting a faculty cache record by faculty ID. Repeated faculty and draft writes update the row for that key. Repeated bookmarks preserve one membership row per faculty ID. Test data uses synthetic identifiers and values. These rows are local models and contain no raw API response, reviewer identity or credentials.
 - This is the first SQLDelight schema for the app. It MUST create a fresh database at version 1. The existing Android bookmark preferences are a separate store covered by #213. Future changes to a shipped schema MUST provide versioned `.sqm` migrations and test the supported upgrade paths, following ADR-0005.
 
 ## 4. Data and privacy
