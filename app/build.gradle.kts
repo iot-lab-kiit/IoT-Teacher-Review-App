@@ -110,6 +110,8 @@ dependencies {
     // Dependency of the data module
     implementation(project(":data"))
 
+    implementation(project(":shared"))
+
     // Dependency of the auth module
     implementation(project(":auth"))
 
