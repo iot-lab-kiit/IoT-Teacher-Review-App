@@ -11,10 +11,10 @@ There are two required checks. Each one is an aggregator job, so gates can be ad
 
 | Job | What it checks |
 |---|---|
-| `changes` | Path filter. Docs-only PRs skip the Gradle jobs. |
+| `changes` | Path filter for Android work. Docs-only PRs still run the shared unit tests. |
 | `wrapper` | `gradle-wrapper.jar` is an official Gradle release. |
 | `static` | `./gradlew detekt :app:lintDebug`. detekt (with ktlint formatting) and Android Lint each run against a committed baseline (`config/detekt/baseline.xml`, `app/lint-baseline.xml`). Only new findings fail. |
-| `test` | `./gradlew testDebugUnitTest` for all modules. |
+| `test` | Runs `testDebugUnitTest` for all modules on Android changes. Other PRs run `:shared:testDebugUnitTest`, which includes `commonTest`. All unit tests use the CI fixtures. |
 | `build` | `assembleDebug` + `assembleRelease` (R8). Fails if the release APK is over the `APK_BUDGET_MB` budget (10 MB, about 2x the current 4.6 MB). The size is printed in the job summary. |
 | `secrets` | gitleaks (pinned, SHA-256 verified) over the commits the PR or push adds. |
 | `dependency-submission` | Sends the Gradle dependency graph of the release runtime classpaths (what ships in the APK) to GitHub. Skipped on fork PRs. Build tooling is covered by dependabot. |
@@ -37,8 +37,8 @@ On fork PRs, secrets aren't available. Jobs fall back to `ci/google-services.jso
 
 | Secret | Used by | Value |
 |---|---|---|
-| `BASE_URL` | all Gradle jobs | Backend base URL with a trailing slash |
-| `GOOGLE_SERVICES_JSON` | all Gradle jobs | `base64 -w0 app/google-services.json` |
+| `BASE_URL` | static analysis, builds, dependency submission | Backend base URL with a trailing slash |
+| `GOOGLE_SERVICES_JSON` | static analysis, builds, dependency submission | `base64 -w0 app/google-services.json` |
 | *(later, CD)* `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD` | release build | Play upload key |
 | *(later, CD)* `PLAY_SERVICE_ACCOUNT_JSON` | Play upload | Service account with release-manager access |
 
