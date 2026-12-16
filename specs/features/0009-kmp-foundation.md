@@ -1,7 +1,7 @@
 ---
 id: "0009"
 title: Kotlin Multiplatform foundation
-status: Draft
+status: Approved
 owners: []
 issues: ["#198", "#139", "#199", "#200", "#201", "#202"]
 requirements: []
