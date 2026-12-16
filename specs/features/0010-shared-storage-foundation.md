@@ -1,14 +1,14 @@
 ---
 id: "0010"
 title: Shared SQLDelight foundation
-status: Approved
+status: Implemented
 owners: []
 issues: ["#232", "#211", "#147"]
 requirements: ["REQ-NFR-008", "REQ-REV-008", "REQ-FAC-008", "REQ-AUTH-005"]
 platforms: [android, ios]
 supersedes: null
 superseded_by: null
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 0010 — Shared SQLDelight foundation
