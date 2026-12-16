@@ -14,6 +14,7 @@ supersedes them with a new spec.
 | [0006](0006-bookmarks.md) | Bookmarks | Implemented | REQ-FAC-008 | #128 |
 | [0007](0007-profile-and-account.md) | Profile, sign out, delete account | Implemented | REQ-PRO-001, 002, REQ-AUTH-005 | #157, #180 |
 | [0008](0008-review-votes.md) | Upvote / downvote reviews | Draft | REQ-COM-001, 002, REQ-MOD-005 | #163, BE#53 |
+| [0010](0010-shared-storage-foundation.md) | Shared SQLDelight foundation | In Review | REQ-NFR-008, REQ-REV-008, REQ-FAC-008, REQ-AUTH-005 | #232, #211 |
 
 ## Specs still to write (first issue of each writes it)
 
