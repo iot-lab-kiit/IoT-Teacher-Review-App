@@ -1,7 +1,7 @@
 ---
 id: "0009"
 title: Kotlin Multiplatform foundation
-status: Approved
+status: Implemented
 owners: []
 issues: ["#198", "#139", "#199", "#200", "#201", "#202"]
 requirements: []
@@ -46,3 +46,10 @@ Ktor, Firebase adapters, Koin, SQLDelight, shared ViewModels, SKIE, SwiftUI app 
 ## 6. Rollout
 
 This is a build-only change. No feature flag, API rollout or user data migration is required.
+
+## 7. Implementation
+
+- AC-0009-1, shared Android library and common smoke test. [PR #224](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/pull/224)
+- AC-0009-2, Arm64 iOS XCFramework and simulator test. [PR #227](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/pull/227) · [macOS test run](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/actions/runs/49836426186)
+- AC-0009-3, Android app dependency. [PR #225](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/pull/225)
+- AC-0009-4, Android and KMP build conventions. [PR #228](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/pull/228)
