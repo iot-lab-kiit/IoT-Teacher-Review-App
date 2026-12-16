@@ -75,7 +75,7 @@ New app code MUST target v2 shapes behind the shared API client. v1 is touched o
 |------|-----------|------------------|
 | no response / timeout | `Offline` | Show offline state; cached content if any |
 | 400, 422 | `Validation(fields)` | Inline field errors |
-| 401 | `Unauthorized` | Refresh token once and retry; then sign out |
+| 401 | `Unauthorized` | Protected GET, PUT and DELETE may refresh and replay once. A second 401 on that replay signals terminal session rejection. POST and PATCH surface 401 without automatic replay. See [transport spec 0011](../features/0011-shared-v2-http-transport.md). |
 | 403 | `Forbidden` | e.g. `UNIVERSITY_NOT_SUPPORTED`, `BANNED` — dedicated screen |
 | 404 | `NotFound` | "No longer available" state |
 | 409 | `Conflict(code)` | e.g. `ALREADY_REVIEWED` → open edit instead |
