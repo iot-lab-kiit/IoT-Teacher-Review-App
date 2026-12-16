@@ -85,16 +85,18 @@ jobs:
   test:
     name: unit tests
     needs: changes
-    if: needs.changes.outputs.android == 'true'
+    if: github.event_name == 'pull_request' || needs.changes.outputs.android == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-android
-        with:
-          base-url: ${{ secrets.BASE_URL }}
-          google-services-json: ${{ secrets.GOOGLE_SERVICES_JSON }}
-      - run: ./gradlew testDebugUnitTest --continue
+      - name: Run Android and shared unit tests
+        if: needs.changes.outputs.android == 'true'
+        run: ./gradlew testDebugUnitTest --continue
+      - name: Run shared unit tests
+        if: needs.changes.outputs.android != 'true'
+        run: ./gradlew :shared:testDebugUnitTest
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
