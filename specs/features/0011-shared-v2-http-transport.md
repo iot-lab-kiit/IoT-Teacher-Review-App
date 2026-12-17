@@ -57,6 +57,23 @@ Use the [reviewed OpenAPI and examples](https://github.com/iot-lab-kiit/Kritique
 
 #204 requires an approved spec, #202 and Backend #26. #205 follows #204. #221 then supplies the Android adapter and Swift injection boundary. No production feature or traffic cutover is part of these slices.
 
+### Native credentials (#221)
+
+Create one Android `AndroidFirebaseTokenProvider` from the app's `FirebaseAuth` instance and inject it through
+`V2Auth`. It resolves the current Firebase user for each lookup, refreshes tokens with under five minutes of
+validity and discards tokens acquired for a replaced sign-in. Firebase owns token storage.
+
+For #182, Swift supplies a native implementation of the exported `TokenProvider` protocol and a
+`SessionRejectionHandler` when the iOS app creates `V2Auth`. The generated Swift protocol exposes
+`idToken(forceRefresh:expectedSession:completionHandler:)`. The provider associates a new `TokenSession`
+with each sign-in, even when the same account signs in again. It checks `expectedSession` before refreshing
+and checks the active session again before returning the token. It completes lookup with
+`TokenLookupAvailable(session:token:)` or with the typed result for an absent session (`SignedOut`),
+a connectivity failure (`Offline`), or another transient failure (`Unavailable`).
+
+The native owner serializes rejection handling with its session transitions and clears only the active
+generation named in the notification. Android owners can call `rejectIfCurrent` on their provider instance.
+
 ## 7. Acceptance criteria and test plan
 
 | Criterion | Issue | Evidence |
@@ -66,6 +83,7 @@ Use the [reviewed OpenAPI and examples](https://github.com/iot-lab-kiit/Kritique
 | AC-0011-3 | #205 | With a recording fake token provider, verify public requests skip bearer lookup, protected requests acquire a fresh token on each ordinary send, and a signed-out caller cannot send a protected request. |
 | AC-0011-4 | #205 | Verify sequence, delay and call counts for refresh success, repeated 401, failed refresh, transient errors, exhausted retry budget, 429 and cancellation during backoff. Verify a POST/PATCH 401 sends once without a terminal notification, a `403 APP_CHECK_FAILED` triggers no refresh, a second 401 after replay signals terminal rejection once, and combined attempts stay within four sends and the logical deadline. |
 | AC-0011-5 | #205 | Debug logs contain only method, safe route template and status. Release emits no HTTP log. Sentinel credentials, identifiers, queries, bodies, server messages and exception text appear in neither mode. |
+| AC-0011-6 | #221 | Fake Android accounts cover signed-out lookup, expiry-based refresh and session replacement. Launch an Android debug build with the CI configuration and typecheck a Swift conformer against the built XCFramework. |
 
 ## 8. Data and state
 

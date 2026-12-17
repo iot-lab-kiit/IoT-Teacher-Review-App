@@ -67,6 +67,25 @@ class V2AuthTest {
     }
 
     @Test
+    fun mapsNativeFailureResultsWithoutSendingOrRejectingTheSession() = runTest {
+        for (lookup in listOf(TokenLookup.Offline, TokenLookup.Unavailable)) {
+            val provider = RecordingTokenProvider { _, _ -> lookup }
+            withMockV2Client(
+                auth = V2Auth(provider) { error("Unexpected rejection") },
+                handler = { error("Unexpected HTTP send") },
+            ) { client ->
+                val error = client.requestNoContent(HttpMethod.Get, mePath).failure()
+                if (lookup == TokenLookup.Offline) {
+                    assertEquals(AppError.Offline, error)
+                } else {
+                    assertEquals("Token acquisition failed", assertIs<AppError.Unknown>(error).cause.message)
+                }
+                assertEquals(listOf(false), provider.refreshFlags)
+            }
+        }
+    }
+
+    @Test
     fun ac0011_4_replaysOnlyWithTheRefreshedTokenAndRejectsOnlyTheOriginatingSession() = runTest {
         for (replayStatus in listOf(HttpStatusCode.NoContent, HttpStatusCode.Unauthorized)) {
             val provider = RecordingTokenProvider()

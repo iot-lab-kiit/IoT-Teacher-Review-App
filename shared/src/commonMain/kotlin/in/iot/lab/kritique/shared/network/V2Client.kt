@@ -123,7 +123,7 @@ internal class V2Client(
             val attempt = send(request, token, readSuccess)
             if (replayNext && attempt.result == V2Result.Failure(AppError.Unauthorized)) {
                 coroutineContext.ensureActive()
-                auth.onSessionRejected(checkNotNull(session))
+                auth.onSessionRejected.reject(checkNotNull(session))
             }
             if (canRefresh && attempt.refreshable401) {
                 canRefresh = false
@@ -146,17 +146,22 @@ internal class V2Client(
         coroutineContext.ensureActive()
         val current = auth.tokenProvider.idToken(forceRefresh, session)
         coroutineContext.ensureActive()
-        if (current is TokenLookup.Available && (session == null || current.session === session)) {
-            V2Result.Success(current)
-        } else {
-            V2Result.Failure(AppError.Unauthorized)
+        when (current) {
+            is TokenLookup.Available -> if (session == null || current.session === session) {
+                V2Result.Success(current)
+            } else {
+                V2Result.Failure(AppError.Unauthorized)
+            }
+            TokenLookup.SignedOut -> V2Result.Failure(AppError.Unauthorized)
+            TokenLookup.Offline -> V2Result.Failure(AppError.Offline)
+            TokenLookup.Unavailable -> tokenAcquisitionFailure()
         }
     } catch (error: CancellationException) {
         throw error
     } catch (_: IOException) {
         V2Result.Failure(AppError.Offline)
     } catch (_: Exception) {
-        V2Result.Failure(AppError.Unknown(IllegalStateException("Token acquisition failed")))
+        tokenAcquisitionFailure()
     }
 
     private suspend fun <T> send(
@@ -255,3 +260,6 @@ private class V2Attempt<T>(
 
 private fun V2Result<*>.isTransportFailure(): Boolean =
     this is V2Result.Failure && (error == AppError.Offline || error is AppError.Server)
+
+private fun tokenAcquisitionFailure(): V2Result.Failure =
+    V2Result.Failure(AppError.Unknown(IllegalStateException("Token acquisition failed")))
