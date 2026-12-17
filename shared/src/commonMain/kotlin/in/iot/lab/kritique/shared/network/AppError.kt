@@ -56,6 +56,9 @@ private const val LAST_SERVER_ERROR_STATUS = 599
 private val machineCodePattern = Regex("[A-Z][A-Z0-9_]*")
 private val retryAfterPattern = Regex("[0-9]+")
 
+internal fun isUnauthorizedEnvelope(body: String): Boolean =
+    parseError(body)?.get("code").nonBlankString() == "UNAUTHORIZED"
+
 private fun parseError(body: String?): JsonObject? = body?.let {
     try {
         val envelope = transportJson.parseToJsonElement(it) as? JsonObject

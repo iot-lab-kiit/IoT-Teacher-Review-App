@@ -5,6 +5,7 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngineConfig
 import io.ktor.client.engine.HttpClientEngineFactory
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.header
 import io.ktor.client.request.request
 import io.ktor.client.request.setBody
@@ -23,9 +24,12 @@ import io.ktor.http.encodedPath
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.io.IOException
 import kotlinx.serialization.json.JsonElement
+import kotlin.coroutines.coroutineContext
 
 internal data class V2ClientConfig(
     val baseUrl: String,
@@ -35,6 +39,7 @@ internal data class V2ClientConfig(
     val attemptTimeoutMillis: Long = 10_000,
     val requestTimeoutMillis: Long = 30_000,
     val allowInsecureLoopback: Boolean = false,
+    val debug: Boolean = false,
 )
 
 internal sealed interface V2Result<out T> {
@@ -45,6 +50,8 @@ internal sealed interface V2Result<out T> {
 internal fun <T : HttpClientEngineConfig> createV2Client(
     engineFactory: HttpClientEngineFactory<T>,
     config: V2ClientConfig,
+    auth: V2Auth = V2Auth(),
+    log: (String) -> Unit = {},
     configureEngine: T.() -> Unit = {},
 ): V2Client {
     val baseUrl = URLBuilder(config.baseUrl).apply {
@@ -62,13 +69,15 @@ internal fun <T : HttpClientEngineConfig> createV2Client(
             json(transportJson)
         }
     }
-    return V2Client(client, baseUrl, config)
+    return V2Client(client, baseUrl, config, auth, log)
 }
 
 internal class V2Client(
     private val client: HttpClient,
     private val baseUrl: Url,
     private val config: V2ClientConfig,
+    private val auth: V2Auth,
+    private val log: (String) -> Unit,
 ) {
     suspend inline fun <reified T : Any> requestResource(
         method: HttpMethod,
@@ -76,7 +85,7 @@ internal class V2Client(
         query: Map<String, String> = emptyMap(),
         requestId: String? = null,
         body: JsonElement? = null,
-    ): V2Result<T> = execute(method, buildUrl(pathSegments, query), requestId, body) { response ->
+    ): V2Result<T> = execute(request(method, pathSegments, query, requestId, body)) { response ->
         require(response.status != HttpStatusCode.NoContent)
         response.body<T>()
     }
@@ -87,52 +96,129 @@ internal class V2Client(
         query: Map<String, String> = emptyMap(),
         requestId: String? = null,
         body: JsonElement? = null,
-    ): V2Result<Unit> = execute(method, buildUrl(pathSegments, query), requestId, body) { }
+    ): V2Result<Unit> = execute(request(method, pathSegments, query, requestId, body)) { }
 
     private suspend fun <T> execute(
-        method: HttpMethod,
-        target: Url,
-        requestId: String?,
-        body: JsonElement?,
+        request: V2Request,
+        readSuccess: suspend (HttpResponse) -> T,
+    ): V2Result<T> = withTimeoutOrNull(config.requestTimeoutMillis) {
+        sendWithRecovery(request, readSuccess)
+    } ?: V2Result.Failure(AppError.Offline)
+
+    private suspend fun <T> sendWithRecovery(
+        request: V2Request,
         readSuccess: suspend (HttpResponse) -> T,
     ): V2Result<T> {
-        return withTimeoutOrNull(config.requestTimeoutMillis) {
-            withTimeoutOrNull(config.attemptTimeoutMillis) {
-                try {
-                    val response = client.request(target) {
-                        this.method = method
-                        header(HttpHeaders.Accept, ContentType.Application.Json)
-                        header("X-App-Version", config.appVersion)
-                        header("X-Platform", config.platform)
-                        header(HttpHeaders.AcceptLanguage, config.language)
-                        requestId?.let { header("X-Request-Id", it) }
-                        body?.let {
-                            contentType(ContentType.Application.Json)
-                            setBody(it)
-                        }
-                    }
-                    if (response.status.isSuccess()) {
-                        V2Result.Success(readSuccess(response))
-                    } else {
-                        V2Result.Failure(
-                            mapHttpError(
-                                response.status.value,
-                                response.bodyAsText(),
-                                response.headers["X-Request-Id"],
-                                response.headers[HttpHeaders.RetryAfter],
-                            ),
-                        )
-                    }
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (_: IOException) {
-                    V2Result.Failure(AppError.Offline)
-                } catch (_: Exception) {
-                    V2Result.Failure(AppError.Unknown(IllegalStateException("Invalid transport response")))
+        var session: TokenSession? = null
+        var replayNext = false
+        var retry = 0
+        val canRetry = request.method in replayableMethods
+        var canRefresh = canRetry && !request.isPublic
+        while (true) {
+            val lookup = if (request.isPublic) V2Result.Success(null) else credential(replayNext, session)
+            if (lookup is V2Result.Failure) return lookup
+
+            val token = (lookup as V2Result.Success).value
+            session = token?.session
+            val attempt = send(request, token, readSuccess)
+            if (replayNext && attempt.result == V2Result.Failure(AppError.Unauthorized)) {
+                coroutineContext.ensureActive()
+                auth.onSessionRejected(checkNotNull(session))
+            }
+            if (canRefresh && attempt.refreshable401) {
+                canRefresh = false
+                replayNext = true
+                continue
+            }
+
+            replayNext = false
+            if (!canRetry || !attempt.result.isTransportFailure() || retry == retryDelays.size) {
+                return attempt.result
+            }
+            delay(retryDelays[retry++])
+        }
+    }
+
+    private suspend fun credential(
+        forceRefresh: Boolean,
+        session: TokenSession?,
+    ): V2Result<TokenLookup.Available> = try {
+        coroutineContext.ensureActive()
+        val current = auth.tokenProvider.idToken(forceRefresh, session)
+        coroutineContext.ensureActive()
+        if (current is TokenLookup.Available && (session == null || current.session === session)) {
+            V2Result.Success(current)
+        } else {
+            V2Result.Failure(AppError.Unauthorized)
+        }
+    } catch (error: CancellationException) {
+        throw error
+    } catch (_: IOException) {
+        V2Result.Failure(AppError.Offline)
+    } catch (_: Exception) {
+        V2Result.Failure(AppError.Unknown(IllegalStateException("Token acquisition failed")))
+    }
+
+    private suspend fun <T> send(
+        request: V2Request,
+        credential: TokenLookup.Available?,
+        readSuccess: suspend (HttpResponse) -> T,
+    ): V2Attempt<T> = withTimeoutOrNull(config.attemptTimeoutMillis) {
+        try {
+            coroutineContext.ensureActive()
+            val response = client.request(request.target) {
+                method = request.method
+                header(HttpHeaders.Accept, ContentType.Application.Json)
+                header("X-App-Version", config.appVersion)
+                header("X-Platform", config.platform)
+                header(HttpHeaders.AcceptLanguage, config.language)
+                request.requestId?.let { header("X-Request-Id", it) }
+                credential?.let { bearerAuth(it.token) }
+                request.body?.let {
+                    contentType(ContentType.Application.Json)
+                    setBody(it)
                 }
             }
-        } ?: V2Result.Failure(AppError.Offline)
-    }
+            request.logRoute?.let { log("${safeV2Method(request.method)} $it ${response.status.value}") }
+            if (response.status.isSuccess()) {
+                V2Attempt(V2Result.Success(readSuccess(response)))
+            } else {
+                val body = response.bodyAsText()
+                V2Attempt(
+                    V2Result.Failure(
+                        mapHttpError(
+                            response.status.value,
+                            body,
+                            response.headers["X-Request-Id"],
+                            response.headers[HttpHeaders.RetryAfter],
+                        ),
+                    ),
+                    refreshable401 = response.status == HttpStatusCode.Unauthorized && isUnauthorizedEnvelope(body),
+                )
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: IOException) {
+            V2Attempt(V2Result.Failure(AppError.Offline))
+        } catch (_: Exception) {
+            V2Attempt(V2Result.Failure(AppError.Unknown(IllegalStateException("Invalid transport response"))))
+        }
+    } ?: V2Attempt(V2Result.Failure(AppError.Offline))
+
+    private fun request(
+        method: HttpMethod,
+        path: List<String>,
+        query: Map<String, String>,
+        requestId: String?,
+        body: JsonElement?,
+    ): V2Request = V2Request(
+        method,
+        buildUrl(path, query),
+        requestId,
+        body,
+        isPublicV2Operation(method, path),
+        if (config.debug) v2RouteTemplate(path) else null,
+    )
 
     private fun buildUrl(pathSegments: List<String>, query: Map<String, String>): Url {
         require(pathSegments.firstOrNull() == "v2" && pathSegments.size > 1 || pathSegments in rootProbes)
@@ -147,6 +233,25 @@ internal class V2Client(
     fun close() = client.close()
 
     private companion object {
+        val retryDelays = listOf(500L, 1_500L)
+        val replayableMethods = setOf(HttpMethod.Get, HttpMethod.Put, HttpMethod.Delete)
         val rootProbes = setOf(listOf("healthz"), listOf("readyz"))
     }
 }
+
+private class V2Request(
+    val method: HttpMethod,
+    val target: Url,
+    val requestId: String?,
+    val body: JsonElement?,
+    val isPublic: Boolean,
+    val logRoute: String?,
+)
+
+private class V2Attempt<T>(
+    val result: V2Result<T>,
+    val refreshable401: Boolean = false,
+)
+
+private fun V2Result<*>.isTransportFailure(): Boolean =
+    this is V2Result.Failure && (error == AppError.Offline || error is AppError.Server)

@@ -14,10 +14,12 @@ internal val mockV2Config = V2ClientConfig(
 
 internal suspend fun <T> TestScope.withMockV2Client(
     config: V2ClientConfig = mockV2Config,
+    auth: V2Auth = V2Auth(mockTokenProvider()),
+    log: (String) -> Unit = {},
     handler: MockRequestHandler,
     block: suspend (V2Client) -> T,
 ): T {
-    val client = createV2Client(MockEngine, config) {
+    val client = createV2Client(MockEngine, config, auth, log) {
         dispatcher = StandardTestDispatcher(testScheduler)
         addHandler(handler)
     }
@@ -26,6 +28,11 @@ internal suspend fun <T> TestScope.withMockV2Client(
     } finally {
         client.close()
     }
+}
+
+private fun mockTokenProvider(): TokenProvider {
+    val session = TokenSession()
+    return TokenProvider { _, _ -> TokenLookup.Available(session, "fixture-token") }
 }
 
 // Examples from Kritique-Backend openapi/v2.yaml: listUniversities, getMe, and components.responses.
