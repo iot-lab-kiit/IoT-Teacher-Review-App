@@ -58,6 +58,19 @@ class AndroidFirebaseTokenProviderTest {
     }
 
     @Test
+    fun newSignInGenerationIsRecognizedWhenTheSdkReusesTheAccountObject() = runTest {
+        val account = FakeAccount { FirebaseToken("token", Long.MAX_VALUE) }
+        val provider = AndroidFirebaseTokenProvider({ account })
+        val initial = provider.idToken(false, null) as TokenLookup.Available
+        account.identity = Any()
+
+        assertSame(TokenLookup.SignedOut, provider.idToken(true, initial.session))
+        assertEquals(listOf(false), account.refreshFlags)
+        val replacement = provider.idToken(false, null) as TokenLookup.Available
+        assertNotSame(initial.session, replacement.session)
+    }
+
+    @Test
     fun accountSwitchDuringLookupDiscardsTokenWithoutRefreshing() = runTest {
         val previousResult = CompletableDeferred<FirebaseToken>()
         val started = CompletableDeferred<Unit>()
@@ -112,7 +125,7 @@ class AndroidFirebaseTokenProviderTest {
     private class FakeAccount(
         private val fetch: suspend (Boolean) -> FirebaseToken,
     ) : FirebaseTokenAccount {
-        override val identity = Any()
+        override var identity = Any()
         val refreshFlags = mutableListOf<Boolean>()
 
         override suspend fun idToken(forceRefresh: Boolean): FirebaseToken {

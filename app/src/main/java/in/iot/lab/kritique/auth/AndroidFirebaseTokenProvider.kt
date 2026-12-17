@@ -2,16 +2,12 @@ package `in`.iot.lab.kritique.auth
 
 import androidx.annotation.MainThread
 import com.google.firebase.FirebaseNetworkException
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
-import com.google.firebase.auth.FirebaseUser
 import `in`.iot.lab.kritique.shared.network.TokenLookup
 import `in`.iot.lab.kritique.shared.network.TokenProvider
 import `in`.iot.lab.kritique.shared.network.TokenSession
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.lang.ref.WeakReference
@@ -24,11 +20,6 @@ internal class AndroidFirebaseTokenProvider(
     private val nowEpochSeconds: () -> Long = { System.currentTimeMillis() / MILLIS_PER_SECOND },
     private val authContext: CoroutineContext = EmptyCoroutineContext,
 ) : TokenProvider {
-    constructor(auth: FirebaseAuth) : this(
-        currentAccount = { auth.currentUser?.let(::SdkTokenAccount) },
-        authContext = Dispatchers.Main.immediate,
-    )
-
     private val sessionLock = Any()
     private var accountIdentity: WeakReference<Any>? = null
     private var activeSession: TokenSession? = null
@@ -45,6 +36,8 @@ internal class AndroidFirebaseTokenProvider(
             if (token.isNullOrBlank()) TokenLookup.Unavailable else TokenLookup.Available(active.session, token)
         } catch (error: CancellationException) {
             throw error
+        } catch (_: FirebaseSessionChanged) {
+            TokenLookup.SignedOut
         } catch (_: FirebaseAuthInvalidUserException) {
             TokenLookup.SignedOut
         } catch (_: FirebaseNetworkException) {
@@ -60,10 +53,10 @@ internal class AndroidFirebaseTokenProvider(
 
     /** Invoke on the session owner's context, serialized with its sign-in and sign-out actions. */
     @MainThread
-    fun rejectIfCurrent(session: TokenSession, reject: () -> Unit) {
-        synchronized(sessionLock) {
-            if (snapshot()?.session === session) reject()
-        }
+    fun rejectIfCurrent(session: TokenSession, reject: () -> Unit): Boolean = synchronized(sessionLock) {
+        val active = snapshot()?.session === session
+        if (active) reject()
+        active
     }
 
     private suspend fun fetchToken(active: ActiveAccount, forceRefresh: Boolean): String? {
@@ -91,7 +84,7 @@ internal class AndroidFirebaseTokenProvider(
 }
 
 internal interface FirebaseTokenAccount {
-    /** The Firebase user instance for this sign-in, which can change even for the same UID. */
+    /** A distinct identity for this sign-in, including when the same UID signs in again. */
     val identity: Any
 
     suspend fun idToken(forceRefresh: Boolean): FirebaseToken
@@ -99,14 +92,7 @@ internal interface FirebaseTokenAccount {
 
 internal class FirebaseToken(val value: String?, val expirationEpochSeconds: Long)
 
-private class SdkTokenAccount(private val user: FirebaseUser) : FirebaseTokenAccount {
-    override val identity: Any get() = user
-
-    override suspend fun idToken(forceRefresh: Boolean): FirebaseToken {
-        val result = user.getIdToken(forceRefresh).await()
-        return FirebaseToken(result.token, result.expirationTimestamp)
-    }
-}
+internal class FirebaseSessionChanged : IllegalStateException()
 
 private const val REFRESH_WINDOW_SECONDS = 5 * 60
 private const val MILLIS_PER_SECOND = 1_000

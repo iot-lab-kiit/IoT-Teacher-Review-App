@@ -59,9 +59,16 @@ Use the [reviewed OpenAPI and examples](https://github.com/iot-lab-kiit/Kritique
 
 ### Native credentials (#221)
 
-Create one Android `AndroidFirebaseTokenProvider` from the app's `FirebaseAuth` instance and inject it through
-`V2Auth`. It resolves the current Firebase user for each lookup, refreshes tokens with under five minutes of
-validity and discards tokens acquired for a replaced sign-in. Firebase owns token storage.
+Create one `AndroidFirebaseSessionOwner` for the app's `FirebaseAuth` instance and inject its token provider
+through `V2Auth`. Route sign-in and reauthentication through `updateSignIn` and sign-out through `signOut`.
+A successful sign-in rotates the session identity even when Firebase reuses the same user object. The provider
+resolves the active user for each lookup and refreshes tokens with under five minutes of validity.
+
+On Android, an in-flight Firebase token task can have session side effects before it completes. The owner
+holds the session gate until the SDK task completes, even when a transport caller stops waiting. Session
+changes and terminal rejection share that gate. Before enabling this binding, route any remaining native
+Firebase token lookups for the same auth instance through the owner or retire those paths. Firebase owns
+token storage.
 
 For #182, Swift supplies a native implementation of the exported `TokenProvider` protocol and a
 `SessionRejectionHandler` when the iOS app creates `V2Auth`. The generated Swift protocol exposes
@@ -72,7 +79,8 @@ and checks the active session again before returning the token. It completes loo
 a connectivity failure (`Offline`), or another transient failure (`Unavailable`).
 
 The native owner serializes rejection handling with its session transitions and clears only the active
-generation named in the notification. Android owners can call `rejectIfCurrent` on their provider instance.
+generation named in the notification. Android callers use the owner's `rejectIfCurrent` so the active-session
+check and Firebase sign-out run together after any in-flight task.
 
 ## 7. Acceptance criteria and test plan
 
@@ -83,7 +91,7 @@ generation named in the notification. Android owners can call `rejectIfCurrent` 
 | AC-0011-3 | #205 | With a recording fake token provider, verify public requests skip bearer lookup, protected requests acquire a fresh token on each ordinary send, and a signed-out caller cannot send a protected request. |
 | AC-0011-4 | #205 | Verify sequence, delay and call counts for refresh success, repeated 401, failed refresh, transient errors, exhausted retry budget, 429 and cancellation during backoff. Verify a POST/PATCH 401 sends once without a terminal notification, a `403 APP_CHECK_FAILED` triggers no refresh, a second 401 after replay signals terminal rejection once, and combined attempts stay within four sends and the logical deadline. |
 | AC-0011-5 | #205 | Debug logs contain only method, safe route template and status. Release emits no HTTP log. Sentinel credentials, identifiers, queries, bodies, server messages and exception text appear in neither mode. |
-| AC-0011-6 | #221 | Fake Android accounts cover signed-out lookup, expiry-based refresh and session replacement. Launch an Android debug build with the CI configuration and typecheck a Swift conformer against the built XCFramework. |
+| AC-0011-6 | #221 | Fake Android accounts cover signed-out lookup, expiry-based refresh, session replacement and cancellation while an SDK task is still pending. Launch an Android debug build with the CI configuration and typecheck a Swift conformer against the built XCFramework. |
 
 ## 8. Data and state
 
