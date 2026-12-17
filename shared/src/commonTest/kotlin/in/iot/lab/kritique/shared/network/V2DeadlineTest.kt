@@ -54,7 +54,7 @@ class V2DeadlineTest {
             awaitCancellation()
         }) { client ->
             val start = testScheduler.currentTime
-            val result = client.requestNoContent(HttpMethod.Get, listOf("v2", "me"))
+            val result = client.requestNoContent(HttpMethod.Post, listOf("v2", "me"))
             assertEquals(AppError.Offline, assertIs<V2Result.Failure>(result).error)
             assertEquals(SHORT_DEADLINE, testScheduler.currentTime - start)
         }

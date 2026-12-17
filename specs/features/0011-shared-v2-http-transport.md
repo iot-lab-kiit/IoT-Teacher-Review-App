@@ -1,7 +1,7 @@
 ---
 id: "0011"
 title: Shared v2 HTTP transport
-status: In Progress
+status: Implemented
 owners: []
 issues: ["#234", "#141", "#204", "#205", "#221", "Kritique-Backend#26"]
 requirements: ["REQ-AUTH-004", "REQ-NFR-007"]
@@ -73,4 +73,4 @@ The shared layer adds transport configuration, transient request policy state an
 
 ## 9. Rollout and implementation
 
-Build and validate against fixtures and Prism first. Register Android and iOS platform bindings as their tracked integration slices land. The legacy Android client remains active until the corresponding feature cutovers. Implementation PR links are pending.
+Build and validate against fixtures and Prism first. Register Android and iOS platform bindings as their tracked integration slices land. The legacy Android client remains active until the corresponding feature cutovers. Transport setup shipped in [PR #241](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/pull/241). [#205](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/issues/205) tracks shared authentication, recovery and logging. [#221](https://github.com/iot-lab-kiit/IoT-Teacher-Review-App/issues/221) tracks the native credential bindings.
