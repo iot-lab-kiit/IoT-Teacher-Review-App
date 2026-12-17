@@ -1,7 +1,7 @@
 ---
 id: "0011"
 title: Shared v2 HTTP transport
-status: Approved
+status: In Progress
 owners: []
 issues: ["#234", "#141", "#204", "#205", "#221", "Kritique-Backend#26"]
 requirements: ["REQ-AUTH-004", "REQ-NFR-007"]
