@@ -1,6 +1,8 @@
 package `in`.iot.lab.kritique.shared.di
 
 import `in`.iot.lab.kritique.shared.data.account.AccountRepository
+import `in`.iot.lab.kritique.shared.data.bookmark.BookmarkSessionOpener
+import `in`.iot.lab.kritique.shared.data.bookmark.DeviceBookmarkMerger
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyDetailRepository
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyRepository
 import `in`.iot.lab.kritique.shared.data.review.ReviewRepository
@@ -11,12 +13,18 @@ import `in`.iot.lab.kritique.shared.network.V2Auth
 import `in`.iot.lab.kritique.shared.network.V2Client
 import `in`.iot.lab.kritique.shared.network.V2ClientConfig
 import `in`.iot.lab.kritique.shared.network.createV2Client
+import `in`.iot.lab.kritique.shared.presentation.bookmark.BookmarksViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyDetailViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyListViewModel
 import `in`.iot.lab.kritique.shared.storage.KritiqueDatabase
 import `in`.iot.lab.kritique.shared.storage.withTemporaryStorageDatabase
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respondOk
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 import org.koin.core.Koin
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
@@ -24,6 +32,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class SharedGraphTest {
     private val config = SharedConfig(
         baseUrl = "https://kritique.example/v2",
@@ -47,6 +56,15 @@ class SharedGraphTest {
         koin.get<AccountRepository>()
         koin.get<FacultyListViewModel>()
         koin.get<FacultyDetailViewModel>()
+        koin.get<DeviceBookmarkMerger>()
+        koin.get<BookmarkSessionOpener>()
+        // This ViewModel starts loading on creation; the test dispatcher never runs that work.
+        Dispatchers.setMain(StandardTestDispatcher())
+        try {
+            koin.get<BookmarksViewModel>()
+        } finally {
+            Dispatchers.resetMain()
+        }
     }
 
     // AC-0015-2: the native token provider and rejection handler are the only ones the transport sees.

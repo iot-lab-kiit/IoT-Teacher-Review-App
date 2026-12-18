@@ -31,7 +31,8 @@ Use the published [v2 bookmark operations](https://github.com/iot-lab-kiit/Kriti
 - Migrate schema 1 to schema 2, preserving every existing bookmark as ownerless membership. Ownerless
   rows stay independent from confirmed account rows, even for the same faculty ID. They are neither
   displayed by this repository nor uploaded by a background refresh. #213 preserves legacy input and
-  #217 must obtain explicit user confirmation and resolve the ID in v2 before associating it with an account.
+  #217 resolves each ID in v2 before associating it with the signed-in account, without a prompt
+  (decision recorded in spec 0020 §2).
 - Feature activation must discard the old repository and its state when the sign-in changes. A serialized
   clear operation revokes that repository and deletes its confirmed rows. Failed cleanup can be retried.
   A successful cleanup makes subsequent clears of that repository a no-op. The owner completes cleanup

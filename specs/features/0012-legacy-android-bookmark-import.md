@@ -51,7 +51,9 @@ Run JVM tests with synthetic legacy preferences and a real test SQLite database.
 
 `LegacyBookmarkImporter` (shared, commonMain) imports into device-scoped rows (`account_id = ''`), which no signed-in repository reads. `AndroidLegacyBookmarkSource` (androidMain) adapts the preferences. Nothing calls the importer yet, and no screen shows device-scoped rows, so the decisions below don't block this slice. They gate activation in #217.
 
-## 7. Decisions before activation (#217)
+## 7. Decisions for activation (#217)
 
-- [ ] Decide how a device-scoped bookmark list may be shown in v3 and whether a user action is required to associate it with an account. Confirm that the marker and source cleanup cannot leak or reimport data across sign-out, account deletion, or a second account on the same device.
-- [ ] Confirm how #208 and #217 handle legacy ordering, minimum offline display fields, and v1 IDs that do not resolve in v2. Confirm the conditions under which an imported bookmark may sync.
+Settled in [spec 0020](0020-bookmark-screen-on-shared-state.md) §2:
+
+- [x] Device-scoped bookmarks are merged into the first account that signs in, without a prompt. Each merged row leaves the device, so sign-out or a second account on the same device doesn't receive it. Account cleanup on sign-out and deletion is #216.
+- [x] Legacy order is kept (newest first). Display fields come from v2 or the stored faculty copy. A v1 ID that v2 doesn't know (404) stays on the device, unshown and not uploaded, until BE#71. An imported bookmark syncs only after its ID resolves in v2.

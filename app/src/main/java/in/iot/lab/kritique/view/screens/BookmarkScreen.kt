@@ -20,7 +20,6 @@ import `in`.iot.lab.design.components.LocalHazeState
 import `in`.iot.lab.kritique.view.vm.BookmarkViewModel
 import `in`.iot.lab.review.view.components.FacultyDataUI
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BookmarkScreen(
     onExploreClick: () -> Unit,
@@ -28,6 +27,33 @@ fun BookmarkScreen(
     viewModel: BookmarkViewModel = hiltViewModel()
 ) {
     val faculties by viewModel.bookmarkedFaculties.collectAsState()
+    BookmarkContent(
+        cards = faculties.map { faculty ->
+            BookmarkCard(
+                id = faculty.id,
+                name = faculty.name ?: "",
+                photoUrl = faculty.photoUrl ?: "",
+                experience = faculty.experience,
+                avgRating = faculty.avgRating ?: 0.0,
+                totalRating = faculty.totalRating ?: 0,
+            )
+        },
+        onExploreClick = onExploreClick,
+        onFacultyClick = onFacultyClick,
+        onRemove = viewModel::removeBookmark,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun BookmarkContent(
+    cards: List<BookmarkCard>,
+    onExploreClick: () -> Unit,
+    onFacultyClick: (String) -> Unit,
+    onRemove: (String) -> Unit,
+    isLoading: Boolean = false,
+    banner: @Composable (() -> Unit)? = null,
+) {
     val hazeState = LocalHazeState.current ?: remember { HazeState() }
 
     Scaffold(
@@ -41,36 +67,33 @@ fun BookmarkScreen(
             )
         }
     ) { paddingValues ->
-        if (faculties.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxSize().padding(paddingValues),
-                contentAlignment = Alignment.Center
-            ) {
-                EmptyBookmarksState(onExploreClick = onExploreClick)
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(paddingValues),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                items(faculties, key = { it.id ?: it.hashCode() }) { faculty ->
-                    FacultyDataUI(
-                        modifier = Modifier.clickable {
-                            // ✅ Pass faculty ID up — HomeNavGraph will set it on
-                            // FacultyViewModel before navigating to detail
-                            faculty.id?.let { onFacultyClick(it) }
-                        },
-                        name = faculty.name ?: "",
-                        photoUrl = faculty.photoUrl ?: "",
-                        experience = faculty.experience,
-                        avgRating = faculty.avgRating ?: 0.0,
-                        totalRating = faculty.totalRating ?: 0,
-                        hazeState = hazeState,
-                        onRemoveBookmark = {
-                            faculty.id?.let { viewModel.removeBookmark(it) }
-                        }
-                    )
+        Column(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
+            banner?.invoke()
+            when {
+                cards.isEmpty() && isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+                cards.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    EmptyBookmarksState(onExploreClick = onExploreClick)
+                }
+                else -> LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    items(cards, key = { it.id }) { card ->
+                        FacultyDataUI(
+                            // HomeNavGraph selects the faculty member before opening the detail screen.
+                            modifier = Modifier.clickable { onFacultyClick(card.id) },
+                            name = card.name,
+                            photoUrl = card.photoUrl,
+                            experience = card.experience,
+                            avgRating = card.avgRating,
+                            totalRating = card.totalRating,
+                            hazeState = hazeState,
+                            onRemoveBookmark = { onRemove(card.id) }
+                        )
+                    }
                 }
             }
         }
