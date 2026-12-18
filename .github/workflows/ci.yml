@@ -133,6 +133,8 @@ jobs:
       - uses: ./.github/actions/setup-android
       - name: Run shared tests on the iOS simulator
         run: ./gradlew :shared:iosSimulatorArm64Test
+      - name: Run the Swift interop smoke test
+        run: shared/swift-smoke/run.sh
       - name: Upload simulator test results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

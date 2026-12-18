@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlinSerialization) apply false
     alias(libs.plugins.androidLibrary) apply false
     alias(libs.plugins.sqldelight) apply false
+    alias(libs.plugins.skie) apply false
 
     // Hilt
     alias(libs.plugins.androidHilt) apply false

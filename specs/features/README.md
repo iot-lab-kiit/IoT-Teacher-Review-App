@@ -19,6 +19,7 @@ supersedes them with a new spec.
 | [0013](0013-shared-faculty-reads.md) | Shared faculty reads and cursor paging | Implemented | REQ-FAC-001, 002, 003 | #206 |
 | [0014](0014-shared-bookmark-repository.md) | Shared bookmark repository | Implemented | REQ-FAC-008, REQ-NFR-008, REQ-AUTH-005 | #208 |
 | [0015](0015-shared-koin-graph.md) | Shared Koin graph | In Progress | — | #209 |
+| [0016](0016-swift-interop-for-shared-state.md) | Swift interop for shared state | In Progress | — | #210 |
 
 ## Specs still to write (first issue of each writes it)
 
