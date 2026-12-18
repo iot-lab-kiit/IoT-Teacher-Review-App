@@ -18,6 +18,7 @@ supersedes them with a new spec.
 | [0011](0011-shared-v2-http-transport.md) | Shared v2 HTTP transport | Implemented | REQ-AUTH-004, REQ-NFR-007 | #234, #204, #205 |
 | [0013](0013-shared-faculty-reads.md) | Shared faculty reads and cursor paging | Implemented | REQ-FAC-001, 002, 003 | #206 |
 | [0014](0014-shared-bookmark-repository.md) | Shared bookmark repository | Implemented | REQ-FAC-008, REQ-NFR-008, REQ-AUTH-005 | #208 |
+| [0015](0015-shared-koin-graph.md) | Shared Koin graph | In Progress | — | #209 |
 
 ## Specs still to write (first issue of each writes it)
 
