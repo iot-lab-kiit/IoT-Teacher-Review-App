@@ -1,6 +1,16 @@
 CREATE TABLE faculty_cache (
     faculty_id TEXT NOT NULL PRIMARY KEY,
-    display_name TEXT NOT NULL
+    display_name TEXT NOT NULL,
+    department TEXT,
+    photo_url TEXT,
+    experience REAL,
+    avg_rating REAL,
+    total_ratings INTEGER,
+    has_criteria INTEGER NOT NULL DEFAULT 0,
+    teaching REAL,
+    grading REAL,
+    attendance REAL,
+    approachability REAL
 );
 
 CREATE TABLE bookmark (
@@ -25,6 +35,18 @@ SELECT * FROM faculty_cache WHERE faculty_id = ?;
 
 deleteFaculty:
 DELETE FROM faculty_cache WHERE faculty_id = ?;
+
+-- INSERT OR REPLACE because UPSERT needs SQLite 3.24, newer than Android API 26.
+putFacultyDetail:
+INSERT OR REPLACE INTO faculty_cache(
+    faculty_id, display_name, department, photo_url, experience, avg_rating, total_ratings,
+    has_criteria, teaching, grading, attendance, approachability
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+findFacultyDetail:
+SELECT * FROM faculty_cache
+WHERE faculty_id = ? AND avg_rating IS NOT NULL AND total_ratings IS NOT NULL;
 
 putBookmark:
 INSERT OR IGNORE INTO bookmark(faculty_id) VALUES (?);

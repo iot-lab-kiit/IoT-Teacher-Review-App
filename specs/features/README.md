@@ -21,6 +21,7 @@ supersedes them with a new spec.
 | [0015](0015-shared-koin-graph.md) | Shared Koin graph | In Progress | — | #209 |
 | [0016](0016-swift-interop-for-shared-state.md) | Swift interop for shared state | In Progress | — | #210 |
 | [0017](0017-shared-account-and-review-repositories.md) | Shared account and review repositories | In Progress | REQ-REV-001, 002, 005, 006, 007, REQ-PRO-001, 002 | #207 |
+| [0018](0018-offline-faculty-detail.md) | Offline faculty detail | In Progress | REQ-NFR-008, REQ-FAC-003 | #212 |
 
 ## Specs still to write (first issue of each writes it)
 

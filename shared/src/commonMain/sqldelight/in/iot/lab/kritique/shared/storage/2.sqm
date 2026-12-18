@@ -1,0 +1,12 @@
+-- Schema 3: faculty detail for offline reading (#212). Rows written before this version only have
+-- a display name and stay unreadable as detail until the next successful fetch.
+ALTER TABLE faculty_cache ADD COLUMN department TEXT;
+ALTER TABLE faculty_cache ADD COLUMN photo_url TEXT;
+ALTER TABLE faculty_cache ADD COLUMN experience REAL;
+ALTER TABLE faculty_cache ADD COLUMN avg_rating REAL;
+ALTER TABLE faculty_cache ADD COLUMN total_ratings INTEGER;
+ALTER TABLE faculty_cache ADD COLUMN has_criteria INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE faculty_cache ADD COLUMN teaching REAL;
+ALTER TABLE faculty_cache ADD COLUMN grading REAL;
+ALTER TABLE faculty_cache ADD COLUMN attendance REAL;
+ALTER TABLE faculty_cache ADD COLUMN approachability REAL;

@@ -20,7 +20,7 @@ class StorageTest {
             queries.putDraft("draft-1", "faculty-1", "")
 
             assertEquals(
-                Faculty_cache("faculty-1", "Example Faculty"),
+                nameOnly("faculty-1", "Example Faculty"),
                 queries.findFaculty("faculty-1").executeAsOne(),
             )
             assertEquals("faculty-1", queries.findBookmark("faculty-1").executeAsOne())
@@ -42,7 +42,7 @@ class StorageTest {
             queries.putDraft("draft-1", "faculty-1", "Initial feedback")
             queries.putDraft("draft-1", "faculty-1", "Updated feedback")
             assertEquals(
-                Faculty_cache("faculty-1", "Updated Name"),
+                nameOnly("faculty-1", "Updated Name"),
                 queries.findFaculty("faculty-1").executeAsOne(),
             )
             assertEquals(
@@ -58,20 +58,20 @@ class StorageTest {
 
     @Test
     fun ac0010_3_preservesSchemaVersionAndRowsWhenReopened() = withTemporaryStorageDatabase { openDriver ->
-        assertEquals(2L, KritiqueDatabase.Schema.version)
+        assertEquals(3L, KritiqueDatabase.Schema.version)
         withDriver(openDriver) { driver ->
             val queries = KritiqueDatabase(driver).storageQueries
             queries.putFaculty("faculty-1", "Example Faculty")
             queries.putBookmark("faculty-1")
             queries.putDraft("draft-1", "faculty-1", "Saved feedback")
-            assertEquals(2L, readUserVersion(driver))
+            assertEquals(3L, readUserVersion(driver))
         }
 
         withDriver(openDriver) { driver ->
             val queries = KritiqueDatabase(driver).storageQueries
-            assertEquals(2L, readUserVersion(driver))
+            assertEquals(3L, readUserVersion(driver))
             assertEquals(
-                Faculty_cache("faculty-1", "Example Faculty"),
+                nameOnly("faculty-1", "Example Faculty"),
                 queries.findFaculty("faculty-1").executeAsOne(),
             )
             assertEquals("faculty-1", queries.findBookmark("faculty-1").executeAsOne())
@@ -89,7 +89,14 @@ class StorageTest {
             queries.putFaculty("faculty-z", "Example Faculty")
             queries.putDraft("draft-1", "faculty-z", "Saved feedback")
 
-            // Recreate the original v1 bookmark table and set the database's persisted version.
+            // Recreate the original v1 tables and set the database's persisted version.
+            driver.execute(null, "DROP TABLE faculty_cache", 0)
+            driver.execute(
+                null,
+                "CREATE TABLE faculty_cache (faculty_id TEXT NOT NULL PRIMARY KEY, display_name TEXT NOT NULL)",
+                0,
+            )
+            driver.execute(null, "INSERT INTO faculty_cache VALUES ('faculty-z', 'Example Faculty')", 0)
             driver.execute(null, "DROP TABLE bookmark", 0)
             driver.execute(null, "CREATE TABLE bookmark (faculty_id TEXT NOT NULL PRIMARY KEY)", 0)
             driver.execute(null, "INSERT INTO bookmark VALUES ('faculty-z'), ('faculty-a')", 0)
@@ -99,13 +106,13 @@ class StorageTest {
 
         withDriver(openDriver) { driver ->
             val queries = KritiqueDatabase(driver).storageQueries
-            assertEquals(2L, readUserVersion(driver))
+            assertEquals(3L, readUserVersion(driver))
             assertEquals("faculty-z", queries.findBookmark("faculty-z").executeAsOne())
             assertEquals("faculty-a", queries.findBookmark("faculty-a").executeAsOne())
             assertEquals(listOf("faculty-z", "faculty-a"), queries.listAccountBookmarks("").executeAsList())
             assertTrue(queries.listAccountBookmarks("account-a").executeAsList().isEmpty())
             assertEquals(
-                Faculty_cache("faculty-z", "Example Faculty"),
+                nameOnly("faculty-z", "Example Faculty"),
                 queries.findFaculty("faculty-z").executeAsOne(),
             )
             assertEquals(
@@ -138,6 +145,52 @@ class StorageTest {
             assertEquals(listOf("faculty-z"), queries.listAccountBookmarks("").executeAsList())
         }
     }
+
+    @Test
+    fun ac0018_6_migratesVersionTwoFacultyRowsWithoutDetail() = withTemporaryStorageDatabase { openDriver ->
+        withDriver(openDriver) { driver ->
+            val queries = KritiqueDatabase(driver).storageQueries
+            queries.putAccountBookmark("account-a", "faculty-1", 0L)
+
+            // Recreate the version 2 faculty table and set the database's persisted version.
+            driver.execute(null, "DROP TABLE faculty_cache", 0)
+            driver.execute(
+                null,
+                "CREATE TABLE faculty_cache (faculty_id TEXT NOT NULL PRIMARY KEY, display_name TEXT NOT NULL)",
+                0,
+            )
+            driver.execute(null, "INSERT INTO faculty_cache VALUES ('faculty-1', 'Example Faculty')", 0)
+            driver.execute(null, "PRAGMA user_version = 2", 0)
+        }
+
+        withDriver(openDriver) { driver ->
+            val queries = KritiqueDatabase(driver).storageQueries
+            assertEquals(3L, readUserVersion(driver))
+            assertEquals(nameOnly("faculty-1", "Example Faculty"), queries.findFaculty("faculty-1").executeAsOne())
+            // A name-only row is not offline detail until a fetch stores the rating.
+            assertNull(queries.findFacultyDetail("faculty-1").executeAsOneOrNull())
+            assertEquals(listOf("faculty-1"), queries.listAccountBookmarks("account-a").executeAsList())
+
+            queries.putFacultyDetail(
+                faculty_id = "faculty-1",
+                display_name = "Example Faculty",
+                department = null,
+                photo_url = null,
+                experience = null,
+                avg_rating = 4.5,
+                total_ratings = 2L,
+                has_criteria = 0L,
+                teaching = null,
+                grading = null,
+                attendance = null,
+                approachability = null,
+            )
+            assertEquals(4.5, queries.findFacultyDetail("faculty-1").executeAsOne().avg_rating)
+        }
+    }
+
+    private fun nameOnly(id: String, name: String) =
+        Faculty_cache(id, name, null, null, null, null, null, 0L, null, null, null, null)
 
     private fun withDriver(openDriver: () -> SqlDriver, block: (SqlDriver) -> Unit) {
         val driver = openDriver()
