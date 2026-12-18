@@ -1,0 +1,6 @@
+-- Schema 4: durable markers for one-time imports of legacy on-device data (#213, spec 0012).
+-- A row means the import committed. cleaned_up records that the legacy source was removed.
+CREATE TABLE legacy_import (
+    source TEXT NOT NULL PRIMARY KEY,
+    cleaned_up INTEGER NOT NULL DEFAULT 0
+);

@@ -20,6 +20,11 @@ CREATE TABLE bookmark (
     PRIMARY KEY (account_id, faculty_id)
 );
 
+CREATE TABLE legacy_import (
+    source TEXT NOT NULL PRIMARY KEY,
+    cleaned_up INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE TABLE review_draft (
     draft_id TEXT NOT NULL PRIMARY KEY,
     faculty_id TEXT NOT NULL,
@@ -62,6 +67,22 @@ INSERT INTO bookmark(account_id, faculty_id, position) VALUES (?, ?, ?);
 
 deleteAccountBookmarks:
 DELETE FROM bookmark WHERE account_id = ?;
+
+-- Device-scoped rows (account_id '') imported from the legacy Android store. Existing rows win.
+importDeviceBookmark:
+INSERT OR IGNORE INTO bookmark(account_id, faculty_id, position) VALUES ('', ?, ?);
+
+nextDeviceBookmarkPosition:
+SELECT COALESCE(MAX(position) + 1, 0) FROM bookmark WHERE account_id = '';
+
+findLegacyImport:
+SELECT cleaned_up FROM legacy_import WHERE source = ?;
+
+putLegacyImport:
+INSERT INTO legacy_import(source) VALUES (?);
+
+markLegacyImportCleanedUp:
+UPDATE legacy_import SET cleaned_up = 1 WHERE source = ?;
 
 putDraft:
 INSERT OR REPLACE INTO review_draft(draft_id, faculty_id, feedback)
