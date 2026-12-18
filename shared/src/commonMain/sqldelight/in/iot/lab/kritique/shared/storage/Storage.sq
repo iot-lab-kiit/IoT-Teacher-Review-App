@@ -4,7 +4,10 @@ CREATE TABLE faculty_cache (
 );
 
 CREATE TABLE bookmark (
-    faculty_id TEXT NOT NULL PRIMARY KEY
+    faculty_id TEXT NOT NULL,
+    account_id TEXT NOT NULL DEFAULT '',
+    position INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (account_id, faculty_id)
 );
 
 CREATE TABLE review_draft (
@@ -27,7 +30,16 @@ putBookmark:
 INSERT OR IGNORE INTO bookmark(faculty_id) VALUES (?);
 
 findBookmark:
-SELECT faculty_id FROM bookmark WHERE faculty_id = ?;
+SELECT faculty_id FROM bookmark WHERE faculty_id = ? AND account_id = '';
+
+listAccountBookmarks:
+SELECT faculty_id FROM bookmark WHERE account_id = ? ORDER BY position, faculty_id;
+
+putAccountBookmark:
+INSERT INTO bookmark(account_id, faculty_id, position) VALUES (?, ?, ?);
+
+deleteAccountBookmarks:
+DELETE FROM bookmark WHERE account_id = ?;
 
 putDraft:
 INSERT OR REPLACE INTO review_draft(draft_id, faculty_id, feedback)
