@@ -13,6 +13,13 @@ internal class AccountRepository(private val client: V2Client) {
     /** Idempotent: creates the account on first sign-in (201) and returns it on repeat calls (200). */
     suspend fun ensureMe(): V2Result<Account> = readAccount(HttpMethod.Put)
 
+    /** [ensureMe] bound to [session]: Unauthorized without a send if another sign-in replaced it. */
+    suspend fun ensureMe(session: TokenSession): V2Result<Account> =
+        when (val result = client.forSession(session).requestResource<AccountDto>(HttpMethod.Put, mePath)) {
+            is V2Result.Success -> V2Result.Success(result.value.toDomain())
+            is V2Result.Failure -> result
+        }
+
     /**
      * Deletes the account of [session] only. If another sign-in has replaced it, the request is
      * not sent and the result is Unauthorized, so a stale confirmation can't delete a new account.

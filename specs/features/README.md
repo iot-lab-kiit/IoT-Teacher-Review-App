@@ -24,6 +24,7 @@ supersedes them with a new spec.
 | [0017](0017-shared-account-and-review-repositories.md) | Shared account and review repositories | In Progress | REQ-REV-001, 002, 005, 006, 007, REQ-PRO-001, 002 | #207 |
 | [0018](0018-offline-faculty-detail.md) | Offline faculty detail | In Progress | REQ-NFR-008, REQ-FAC-003 | #212 |
 | [0019](0019-faculty-screens-on-shared-state.md) | Faculty screens on shared state | In Progress | REQ-FAC-001, 002, 003, REQ-NFR-008 | #214 |
+| [0020](0020-bookmark-screen-on-shared-state.md) | Bookmark screen on shared state | In Progress | REQ-FAC-008, REQ-AUTH-005 | #217 |
 
 ## Specs still to write (first issue of each writes it)
 

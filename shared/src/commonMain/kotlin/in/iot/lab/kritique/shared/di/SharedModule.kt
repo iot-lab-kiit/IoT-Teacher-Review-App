@@ -1,6 +1,8 @@
 package `in`.iot.lab.kritique.shared.di
 
 import `in`.iot.lab.kritique.shared.data.account.AccountRepository
+import `in`.iot.lab.kritique.shared.data.bookmark.BookmarkSessionOpener
+import `in`.iot.lab.kritique.shared.data.bookmark.DeviceBookmarkMerger
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyDetailRepository
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyRepository
 import `in`.iot.lab.kritique.shared.data.review.ReviewRepository
@@ -8,6 +10,7 @@ import `in`.iot.lab.kritique.shared.network.SessionRejectionHandler
 import `in`.iot.lab.kritique.shared.network.TokenProvider
 import `in`.iot.lab.kritique.shared.network.V2Auth
 import `in`.iot.lab.kritique.shared.network.V2ClientConfig
+import `in`.iot.lab.kritique.shared.presentation.bookmark.BookmarksViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyDetailViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyListViewModel
 import `in`.iot.lab.kritique.shared.storage.KritiqueDatabase
@@ -36,9 +39,20 @@ internal fun commonModule(config: SharedConfig): Module = module {
     single { FacultyDetailRepository(faculty = get(), database = get()) }
     single { ReviewRepository(client = get()) }
     single { AccountRepository(client = get()) }
+    factory { DeviceBookmarkMerger(faculty = get(), database = get()) }
+    factory { BookmarkSessionOpener(tokenProvider = get(), client = get(), database = get(), accounts = get()) }
     // ViewModels are created per screen; the platform's ViewModel store owns their lifetime.
     factory { FacultyListViewModel(repository = get()) }
     factory { FacultyDetailViewModel(detail = get(), reviewRepository = get()) }
+    // Only Android has a v1 bookmark list to import, so the importer is optional.
+    factory {
+        BookmarksViewModel(
+            sessions = get(),
+            merger = get(),
+            detail = get(),
+            legacyImporter = getOrNull(),
+        )
+    }
 }
 
 /** Bindings the native app owns. They are the only way the graph reaches Firebase or any other SDK. */

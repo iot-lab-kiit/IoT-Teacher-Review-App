@@ -72,6 +72,9 @@ DELETE FROM bookmark WHERE account_id = ?;
 importDeviceBookmark:
 INSERT OR IGNORE INTO bookmark(account_id, faculty_id, position) VALUES ('', ?, ?);
 
+deleteDeviceBookmark:
+DELETE FROM bookmark WHERE account_id = '' AND faculty_id = ?;
+
 nextDeviceBookmarkPosition:
 SELECT COALESCE(MAX(position) + 1, 0) FROM bookmark WHERE account_id = '';
 
