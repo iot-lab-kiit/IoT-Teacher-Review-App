@@ -4,6 +4,7 @@ plugins {
     id("kritique.kmp.library")
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.sqldelight)
+    alias(libs.plugins.skie)
 }
 
 kotlin {
@@ -55,5 +56,13 @@ sqldelight {
         create("KritiqueDatabase") {
             packageName.set("in.iot.lab.kritique.shared.storage")
         }
+    }
+}
+
+skie {
+    analytics {
+        // Do not send build telemetry from developer machines or CI.
+        disableUpload.set(true)
+        enabled.set(false)
     }
 }
