@@ -20,6 +20,7 @@ supersedes them with a new spec.
 | [0014](0014-shared-bookmark-repository.md) | Shared bookmark repository | Implemented | REQ-FAC-008, REQ-NFR-008, REQ-AUTH-005 | #208 |
 | [0015](0015-shared-koin-graph.md) | Shared Koin graph | In Progress | — | #209 |
 | [0016](0016-swift-interop-for-shared-state.md) | Swift interop for shared state | In Progress | — | #210 |
+| [0017](0017-shared-account-and-review-repositories.md) | Shared account and review repositories | In Progress | REQ-REV-001, 002, 005, 006, 007, REQ-PRO-001, 002 | #207 |
 
 ## Specs still to write (first issue of each writes it)
 
