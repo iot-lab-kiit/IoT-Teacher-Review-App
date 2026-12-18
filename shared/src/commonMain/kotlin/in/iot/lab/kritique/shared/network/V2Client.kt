@@ -86,8 +86,7 @@ internal class V2Client(
         requestId: String? = null,
         body: JsonElement? = null,
     ): V2Result<T> = execute(request(method, pathSegments, query, requestId, body)) { response ->
-        require(response.status != HttpStatusCode.NoContent)
-        response.body<T>()
+        readResource<T>(response)
     }
 
     suspend fun requestNoContent(
@@ -98,18 +97,37 @@ internal class V2Client(
         body: JsonElement? = null,
     ): V2Result<Unit> = execute(request(method, pathSegments, query, requestId, body)) { }
 
+    fun forSession(expectedSession: TokenSession): SessionClient = SessionClient(this, expectedSession)
+
+    internal class SessionClient(private val transport: V2Client, private val session: TokenSession) {
+        suspend inline fun <reified T : Any> requestResource(
+            method: HttpMethod,
+            pathSegments: List<String>,
+            query: Map<String, String> = emptyMap(),
+        ): V2Result<T> = transport.execute(transport.request(method, pathSegments, query, null, null), session) {
+            readResource<T>(it)
+        }
+
+        suspend fun requestNoContent(method: HttpMethod, pathSegments: List<String>): V2Result<Unit> =
+            transport.execute(transport.request(method, pathSegments, emptyMap(), null, null), session) { response ->
+                require(response.status == HttpStatusCode.NoContent)
+            }
+    }
+
     private suspend fun <T> execute(
         request: V2Request,
+        expectedSession: TokenSession? = null,
         readSuccess: suspend (HttpResponse) -> T,
     ): V2Result<T> = withTimeoutOrNull(config.requestTimeoutMillis) {
-        sendWithRecovery(request, readSuccess)
+        sendWithRecovery(request, expectedSession, readSuccess)
     } ?: V2Result.Failure(AppError.Offline)
 
     private suspend fun <T> sendWithRecovery(
         request: V2Request,
+        expectedSession: TokenSession?,
         readSuccess: suspend (HttpResponse) -> T,
     ): V2Result<T> {
-        var session: TokenSession? = null
+        var session = expectedSession
         var replayNext = false
         var retry = 0
         val canRetry = request.method in replayableMethods
@@ -263,3 +281,8 @@ private fun V2Result<*>.isTransportFailure(): Boolean =
 
 private fun tokenAcquisitionFailure(): V2Result.Failure =
     V2Result.Failure(AppError.Unknown(IllegalStateException("Token acquisition failed")))
+
+private suspend inline fun <reified T : Any> readResource(response: HttpResponse): T {
+    require(response.status != HttpStatusCode.NoContent)
+    return response.body<T>()
+}

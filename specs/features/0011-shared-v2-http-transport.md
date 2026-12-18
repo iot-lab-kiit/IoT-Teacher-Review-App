@@ -8,7 +8,7 @@ requirements: ["REQ-AUTH-004", "REQ-NFR-007"]
 platforms: [android, ios]
 supersedes: null
 superseded_by: null
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 0011 — Shared v2 HTTP transport
@@ -38,7 +38,7 @@ The [sign-in spec](0001-sign-in.md) describes the Android session flow. The tran
 
 ## 4. Authentication and recovery (#205)
 
-- Choose bearer requirements from OpenAPI operation security. Public operations do not call `TokenProvider` or attach bearer auth. Before each ordinary send of a protected operation, call the injected `TokenProvider.idToken(forceRefresh = false)`. Attach the token only to that request; never cache it in shared credentials or set it as a global header. The provider owns active-account selection and refresh when token validity is below the target architecture's five-minute threshold.
+- Choose bearer requirements from OpenAPI operation security. Public operations do not call `TokenProvider` or attach bearer auth. Before each ordinary send of a protected operation, call the injected `TokenProvider.idToken(forceRefresh = false)`. Attach the token only to that request; never cache it in shared credentials or set it as a global header. The provider owns active-account selection and refresh when token validity is below the target architecture's five-minute threshold. A session-scoped repository may provide its expected session for the first protected send, and the same check applies to later attempts.
 - A signed-out result ends the request before a network send. Return `Unauthorized` for an absent or rejected session. A transient refresh or lookup failure maps to `Offline` when it is a network failure and otherwise to the applicable sanitized error. A transient error does not sign the user out. The caller's session owner handles terminal authentication invalidation for the affected session; shared transport does not call Firebase, own navigation or trigger sign-out on public responses.
 - On a protected GET, PUT or DELETE that returns `401 UNAUTHORIZED`, force-refresh once and replay at most once with the result of `idToken(forceRefresh = true)`. A further 401 ends the request with `Unauthorized` and signals terminal session rejection to its owner. The OpenAPI provides no POST or PATCH replay guarantee after 401. Surface the original 401 for those methods without replay or treating the session as terminal based on that response alone. If the caller initiates another request, the normal token lookup applies.
 - A request can return `AppError.Unauthorized` without ending the session. Send terminal session rejection through a separate, injected notification for the session that supplied credentials. The session owner clears that session only if it is still active. The transport emits this notification once when an authenticated replay returns a second 401. A public or unreplayed 401, a transient provider failure, and an App Check error do not emit it.
