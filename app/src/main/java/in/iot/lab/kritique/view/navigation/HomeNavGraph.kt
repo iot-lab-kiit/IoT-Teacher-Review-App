@@ -13,6 +13,7 @@ import `in`.iot.lab.design.components.AppScaffold
 import `in`.iot.lab.design.components.LocalHazeState
 import `in`.iot.lab.design.transitions.CyberpunkTransitions
 import `in`.iot.lab.history.view.navigation.historyNavGraph
+import `in`.iot.lab.kritique.BuildConfig
 import `in`.iot.lab.kritique.view.vm.BookmarkViewModel
 import `in`.iot.lab.profile.view.navigation.profileNavGraph
 import `in`.iot.lab.review.view.navigation.FACULTY_ROOT_ROUTE
@@ -49,6 +50,7 @@ fun HomeNavGraph(onLogOut: () -> Unit) {
         ) {
             facultyNavGraph(
                 navController   = navController,
+                useSharedV2     = BuildConfig.USE_SHARED_V2,
                 bookmarkedIds   = bookmarkViewModel.bookmarkedIds,
                 onBookmarkClick = { faculty -> bookmarkViewModel.toggleBookmark(faculty) }
             )

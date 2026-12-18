@@ -1,6 +1,9 @@
 package `in`.iot.lab.kritique.shared.di
 
+import `in`.iot.lab.kritique.shared.data.account.AccountRepository
+import `in`.iot.lab.kritique.shared.data.faculty.FacultyDetailRepository
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyRepository
+import `in`.iot.lab.kritique.shared.data.review.ReviewRepository
 import `in`.iot.lab.kritique.shared.network.SessionRejectionHandler
 import `in`.iot.lab.kritique.shared.network.TokenLookup
 import `in`.iot.lab.kritique.shared.network.TokenProvider
@@ -8,6 +11,8 @@ import `in`.iot.lab.kritique.shared.network.V2Auth
 import `in`.iot.lab.kritique.shared.network.V2Client
 import `in`.iot.lab.kritique.shared.network.V2ClientConfig
 import `in`.iot.lab.kritique.shared.network.createV2Client
+import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyDetailViewModel
+import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyListViewModel
 import `in`.iot.lab.kritique.shared.storage.KritiqueDatabase
 import `in`.iot.lab.kritique.shared.storage.withTemporaryStorageDatabase
 import io.ktor.client.engine.mock.MockEngine
@@ -37,6 +42,11 @@ class SharedGraphTest {
         koin.get<V2Client>()
         koin.get<KritiqueDatabase>()
         koin.get<FacultyRepository>()
+        koin.get<FacultyDetailRepository>()
+        koin.get<ReviewRepository>()
+        koin.get<AccountRepository>()
+        koin.get<FacultyListViewModel>()
+        koin.get<FacultyDetailViewModel>()
     }
 
     // AC-0015-2: the native token provider and rejection handler are the only ones the transport sees.

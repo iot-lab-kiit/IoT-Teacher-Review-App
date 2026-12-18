@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
@@ -10,6 +12,12 @@ plugins {
     alias(libs.plugins.googleServices)
     alias(libs.plugins.kotlinCompose)
 }
+
+// The shared v2 path is opt-in for local builds: set V2_BASE_URL in local.properties. Release builds
+// always stay on v1 until the backend cutover (Kritique-Backend#71).
+val v2BaseUrl: String = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}.getProperty("V2_BASE_URL", "").trim().removeSurrounding("\"")
 
 android {
     namespace = "in.iot.lab.kritique"
@@ -26,10 +34,14 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+        buildConfigField("boolean", "USE_SHARED_V2", v2BaseUrl.isNotEmpty().toString())
+        buildConfigField("String", "V2_BASE_URL", "\"$v2BaseUrl\"")
     }
 
     buildTypes {
         release {
+            buildConfigField("boolean", "USE_SHARED_V2", "false")
+            buildConfigField("String", "V2_BASE_URL", "\"\"")
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true

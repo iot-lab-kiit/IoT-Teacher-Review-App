@@ -21,6 +21,9 @@ import `in`.iot.lab.review.view.events.FacultyEvent
 import `in`.iot.lab.review.view.screens.FacultyListScreenControl
 import `in`.iot.lab.review.view.screens.PostReviewScreenControl
 import `in`.iot.lab.review.view.screens.ReviewDetailScreenControl
+import `in`.iot.lab.review.view.shared.FacultyDetailInputs
+import `in`.iot.lab.review.view.shared.SharedFacultyList
+import `in`.iot.lab.review.view.shared.sharedFacultyDetailInputs
 import `in`.iot.lab.review.vm.FacultyViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,8 +37,13 @@ fun NavController.navigateToFacultyDetail() {
     navigate(FACULTY_DETAIL_ROUTE) { launchSingleTop = true }
 }
 
+/**
+ * With [useSharedV2], the list and detail read v2 through the shared KMP ViewModels (spec 0019).
+ * Posting and editing reviews stay on v1 until #215.
+ */
 fun NavGraphBuilder.facultyNavGraph(
     navController: NavHostController,
+    useSharedV2: Boolean = false,
     bookmarkedIds: StateFlow<Set<String>> = MutableStateFlow(emptySet()),
     onBookmarkClick: (RemoteFaculty) -> Unit = {}
 ) {
@@ -43,7 +51,6 @@ fun NavGraphBuilder.facultyNavGraph(
         route = FACULTY_ROOT_ROUTE,
         startDestination = FACULTY_LIST_ROUTE
     ) {
-
         composable(
             route = FACULTY_LIST_ROUTE,
             enterTransition     = { CyberpunkTransitions.tabEnter },
@@ -51,13 +58,7 @@ fun NavGraphBuilder.facultyNavGraph(
             popEnterTransition  = { CyberpunkTransitions.tabEnter },
             popExitTransition   = { CyberpunkTransitions.tabExit }
         ) {
-            val viewModel   = it.getViewModel<FacultyViewModel>(navController)
-            val facultyList = viewModel.facultyList.collectAsLazyPagingItems()
-            FacultyListScreenControl(
-                facultyList = facultyList,
-                setEvent    = viewModel::uiListener,
-                navigator   = navController::navigate
-            )
+            FacultyListDestination(it, navController, useSharedV2)
         }
 
         composable(
@@ -67,37 +68,7 @@ fun NavGraphBuilder.facultyNavGraph(
             popEnterTransition  = { CyberpunkTransitions.facultyDetailPopEnter },
             popExitTransition   = { CyberpunkTransitions.facultyDetailPopExit }
         ) {
-            val viewModel   = it.getViewModel<FacultyViewModel>(navController)
-            val reviewList  = viewModel.reviewList.collectAsLazyPagingItems()
-            val facultyData = viewModel.facultyData.collectAsState().value
-
-            // ✅ Wrapped in remember — fixes "getBackStackEntry during composition" warning
-            val rootEntry = remember(it) {
-                navController.getBackStackEntry(FACULTY_ROOT_ROUTE)
-            }
-            val savedFacultyId = rootEntry.savedStateHandle.get<String>("selected_faculty_id")
-
-            LaunchedEffect(savedFacultyId) {
-                savedFacultyId?.let { id ->
-                    viewModel.uiListener(FacultyEvent.FacultySelected(id))
-                    rootEntry.savedStateHandle.remove<String>("selected_faculty_id")
-                }
-            }
-
-            // Collect bookmark state HERE, inside the destination's own composition,
-            // so the icon updates live on toggle. Passing a snapshot from the NavHost
-            // builder would capture a stale value that never changes.
-            val currentBookmarkedIds by bookmarkedIds.collectAsState()
-
-            ReviewDetailScreenControl(
-                facultyData     = facultyData,
-                reviewList      = reviewList,
-                onFabClick      = { navController.navigate(REVIEW_POST_ROUTE) },
-                onBackClick     = navController::popBackStack,
-                setEvent        = viewModel::uiListener,
-                bookmarkedIds   = currentBookmarkedIds,
-                onBookmarkClick = onBookmarkClick
-            )
+            FacultyDetailDestination(it, navController, useSharedV2, bookmarkedIds, onBookmarkClick)
         }
 
         composable(
@@ -107,29 +78,96 @@ fun NavGraphBuilder.facultyNavGraph(
             popEnterTransition  = { CyberpunkTransitions.facultyDetailPopEnter },
             popExitTransition   = { CyberpunkTransitions.sheetExit }
         ) {
-            val viewModel     = it.getViewModel<FacultyViewModel>(navController)
-            val submitState   = viewModel.reviewSubmitState.collectAsState().value
-            val editingReview = navController.previousBackStackEntry
-                ?.savedStateHandle
-                ?.get<RemoteReviewHistoryResponse>("editing_review")
-
-            LaunchedEffect(editingReview) {
-                editingReview?.let { review ->
-                    viewModel.startEditingReview(review)
-                    navController.previousBackStackEntry
-                        ?.savedStateHandle
-                        ?.remove<RemoteReviewHistoryResponse>("editing_review")
-                }
-            }
-
-            PostReviewScreenControl(
-                submitState = submitState,
-                setEvent    = viewModel::uiListener,
-                goBack      = navController::popBackStack,
-                viewModel   = viewModel
-            )
+            ReviewPostDestination(it, navController)
         }
     }
+}
+
+@Composable
+private fun FacultyListDestination(entry: NavBackStackEntry, navController: NavHostController, useSharedV2: Boolean) {
+    val viewModel = entry.getViewModel<FacultyViewModel>(navController)
+    if (useSharedV2) {
+        SharedFacultyList(entry, navController, legacySelection = viewModel::uiListener)
+    } else {
+        FacultyListScreenControl(
+            facultyList = viewModel.facultyList.collectAsLazyPagingItems(),
+            setEvent    = viewModel::uiListener,
+            navigator   = navController::navigate
+        )
+    }
+}
+
+@Composable
+private fun FacultyDetailDestination(
+    entry: NavBackStackEntry,
+    navController: NavHostController,
+    useSharedV2: Boolean,
+    bookmarkedIds: StateFlow<Set<String>>,
+    onBookmarkClick: (RemoteFaculty) -> Unit,
+) {
+    val viewModel = entry.getViewModel<FacultyViewModel>(navController)
+    val inputs = if (useSharedV2) {
+        sharedFacultyDetailInputs(entry, navController, legacySelection = viewModel::uiListener)
+    } else {
+        FacultyDetailInputs(
+            facultyData = viewModel.facultyData.collectAsState().value,
+            reviewList  = viewModel.reviewList.collectAsLazyPagingItems(),
+            setEvent    = viewModel::uiListener,
+        )
+    }
+
+    // ✅ Wrapped in remember — fixes "getBackStackEntry during composition" warning
+    val rootEntry = remember(entry) {
+        navController.getBackStackEntry(FACULTY_ROOT_ROUTE)
+    }
+    val savedFacultyId = rootEntry.savedStateHandle.get<String>("selected_faculty_id")
+
+    LaunchedEffect(savedFacultyId) {
+        savedFacultyId?.let { id ->
+            inputs.setEvent(FacultyEvent.FacultySelected(id))
+            rootEntry.savedStateHandle.remove<String>("selected_faculty_id")
+        }
+    }
+
+    // Collect bookmark state HERE, inside the destination's own composition,
+    // so the icon updates live on toggle. Passing a snapshot from the NavHost
+    // builder would capture a stale value that never changes.
+    val currentBookmarkedIds by bookmarkedIds.collectAsState()
+
+    ReviewDetailScreenControl(
+        facultyData     = inputs.facultyData,
+        reviewList      = inputs.reviewList,
+        onFabClick      = { navController.navigate(REVIEW_POST_ROUTE) },
+        onBackClick     = navController::popBackStack,
+        setEvent        = inputs.setEvent,
+        bookmarkedIds   = currentBookmarkedIds,
+        onBookmarkClick = onBookmarkClick
+    )
+}
+
+@Composable
+private fun ReviewPostDestination(entry: NavBackStackEntry, navController: NavHostController) {
+    val viewModel     = entry.getViewModel<FacultyViewModel>(navController)
+    val submitState   = viewModel.reviewSubmitState.collectAsState().value
+    val editingReview = navController.previousBackStackEntry
+        ?.savedStateHandle
+        ?.get<RemoteReviewHistoryResponse>("editing_review")
+
+    LaunchedEffect(editingReview) {
+        editingReview?.let { review ->
+            viewModel.startEditingReview(review)
+            navController.previousBackStackEntry
+                ?.savedStateHandle
+                ?.remove<RemoteReviewHistoryResponse>("editing_review")
+        }
+    }
+
+    PostReviewScreenControl(
+        submitState = submitState,
+        setEvent    = viewModel::uiListener,
+        goBack      = navController::popBackStack,
+        viewModel   = viewModel
+    )
 }
 
 @Composable
