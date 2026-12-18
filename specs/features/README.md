@@ -16,6 +16,7 @@ supersedes them with a new spec.
 | [0008](0008-review-votes.md) | Upvote / downvote reviews | Draft | REQ-COM-001, 002, REQ-MOD-005 | #163, BE#53 |
 | [0010](0010-shared-storage-foundation.md) | Shared SQLDelight foundation | Implemented | REQ-NFR-008, REQ-REV-008, REQ-FAC-008, REQ-AUTH-005 | #232, #211 |
 | [0011](0011-shared-v2-http-transport.md) | Shared v2 HTTP transport | Implemented | REQ-AUTH-004, REQ-NFR-007 | #234, #204, #205 |
+| [0012](0012-legacy-android-bookmark-import.md) | Legacy Android bookmark import | In Progress | REQ-FAC-008, REQ-AUTH-005 | #213, #217 |
 | [0013](0013-shared-faculty-reads.md) | Shared faculty reads and cursor paging | Implemented | REQ-FAC-001, 002, 003 | #206 |
 | [0014](0014-shared-bookmark-repository.md) | Shared bookmark repository | Implemented | REQ-FAC-008, REQ-NFR-008, REQ-AUTH-005 | #208 |
 | [0015](0015-shared-koin-graph.md) | Shared Koin graph | In Progress | — | #209 |

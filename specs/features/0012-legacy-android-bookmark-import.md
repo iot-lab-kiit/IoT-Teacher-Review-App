@@ -1,14 +1,14 @@
 ---
 id: "0012"
 title: Legacy Android bookmark import
-status: Draft
+status: In Progress
 owners: []
 issues: ["#238", "#213", "#217", "#147"]
 requirements: ["REQ-FAC-008", "REQ-AUTH-005"]
 platforms: [android]
 supersedes: null
 superseded_by: null
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 0012 — Legacy Android bookmark import
@@ -28,7 +28,7 @@ Move legacy Android bookmark membership into the shared SQLDelight store so user
 1. Run the handoff before the shared bookmark screen first reads or changes membership. Serialize import and cleanup attempts with bookmark writes, and stop legacy writers before reading the final preferences snapshot.
 2. Insert missing membership rows and a completion marker in a single SQLDelight transaction. Existing membership stays intact. A rollback leaves no imported rows or marker behind, so a later attempt can start again from the preserved source.
 3. After the transaction commits, remove only `bookmarked_faculties` and check that removal succeeded. If cleanup fails or the app stops after commit, the next attempt retries cleanup using the durable marker. It must not replay the import or restore a bookmark removed after the commit.
-4. Adding the persisted marker requires a versioned SQLite migration from schema 1. Keep bookmark membership and the marker within app-private storage. The cutover must exclude the database and remaining legacy input from backup, and prevent residual source data from repopulating a cleared account database. Follow the [storage privacy conventions](../conventions/security-privacy.md#storage-on-device).
+4. The persisted marker is added by a versioned SQLite migration (schema 3 to 4, `3.sqm`, table `legacy_import`). Keep bookmark membership and the marker within app-private storage. The cutover must exclude the database and remaining legacy input from backup, and prevent residual source data from repopulating a cleared account database. Follow the [storage privacy conventions](../conventions/security-privacy.md#storage-on-device).
 
 The importer operates offline. #208 owns the remote repository and its sync policy. #217 owns the first-launch presentation, which may need more display data than spec 0010 stores.
 
@@ -47,7 +47,11 @@ Run JVM tests with synthetic legacy preferences and a real test SQLite database.
 
 #213 follows #208 and #211. #217 follows #213 and #210. Backend [#71](https://github.com/iot-lab-kiit/Kritique-Backend/issues/71) tracks the v1-to-v2 ID cutover. The proposed importer preserves the source ID and leaves v2 identity reconciliation to the repository and cutover.
 
-## 6. Decisions before approval
+## 6. Implementation (#213)
+
+`LegacyBookmarkImporter` (shared, commonMain) imports into device-scoped rows (`account_id = ''`), which no signed-in repository reads. `AndroidLegacyBookmarkSource` (androidMain) adapts the preferences. Nothing calls the importer yet, and no screen shows device-scoped rows, so the decisions below don't block this slice. They gate activation in #217.
+
+## 7. Decisions before activation (#217)
 
 - [ ] Decide how a device-scoped bookmark list may be shown in v3 and whether a user action is required to associate it with an account. Confirm that the marker and source cleanup cannot leak or reimport data across sign-out, account deletion, or a second account on the same device.
 - [ ] Confirm how #208 and #217 handle legacy ordering, minimum offline display fields, and v1 IDs that do not resolve in v2. Confirm the conditions under which an imported bookmark may sync.
