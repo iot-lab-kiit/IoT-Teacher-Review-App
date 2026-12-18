@@ -12,4 +12,5 @@ class SharedConfig(
     val platform: String,
     val language: String,
     val debug: Boolean = false,
+    val allowInsecureLoopback: Boolean = false,
 )

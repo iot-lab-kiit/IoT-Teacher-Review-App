@@ -1,10 +1,15 @@
 package `in`.iot.lab.kritique.shared.di
 
+import `in`.iot.lab.kritique.shared.data.account.AccountRepository
+import `in`.iot.lab.kritique.shared.data.faculty.FacultyDetailRepository
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyRepository
+import `in`.iot.lab.kritique.shared.data.review.ReviewRepository
 import `in`.iot.lab.kritique.shared.network.SessionRejectionHandler
 import `in`.iot.lab.kritique.shared.network.TokenProvider
 import `in`.iot.lab.kritique.shared.network.V2Auth
 import `in`.iot.lab.kritique.shared.network.V2ClientConfig
+import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyDetailViewModel
+import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyListViewModel
 import `in`.iot.lab.kritique.shared.storage.KritiqueDatabase
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -22,11 +27,18 @@ internal fun commonModule(config: SharedConfig): Module = module {
             platform = config.platform,
             language = config.language,
             debug = config.debug,
+            allowInsecureLoopback = config.allowInsecureLoopback,
         )
     }
     single { V2Auth(tokenProvider = get<TokenProvider>(), onSessionRejected = get<SessionRejectionHandler>()) }
     single { KritiqueDatabase(driver = get()) }
     single { FacultyRepository(client = get()) }
+    single { FacultyDetailRepository(faculty = get(), database = get()) }
+    single { ReviewRepository(client = get()) }
+    single { AccountRepository(client = get()) }
+    // ViewModels are created per screen; the platform's ViewModel store owns their lifetime.
+    factory { FacultyListViewModel(repository = get()) }
+    factory { FacultyDetailViewModel(detail = get(), reviewRepository = get()) }
 }
 
 /** Bindings the native app owns. They are the only way the graph reaches Firebase or any other SDK. */

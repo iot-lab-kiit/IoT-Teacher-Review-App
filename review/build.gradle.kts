@@ -96,4 +96,7 @@ dependencies {
     // Dependency for Network Module
     implementation(project(":core:network"))
 
+    // Shared KMP state, used when the app is built with USE_SHARED_V2
+    implementation(project(":shared"))
+
 }
