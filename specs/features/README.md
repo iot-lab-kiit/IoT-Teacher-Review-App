@@ -16,6 +16,7 @@ supersedes them with a new spec.
 | [0008](0008-review-votes.md) | Upvote / downvote reviews | Draft | REQ-COM-001, 002, REQ-MOD-005 | #163, BE#53 |
 | [0010](0010-shared-storage-foundation.md) | Shared SQLDelight foundation | Implemented | REQ-NFR-008, REQ-REV-008, REQ-FAC-008, REQ-AUTH-005 | #232, #211 |
 | [0011](0011-shared-v2-http-transport.md) | Shared v2 HTTP transport | Implemented | REQ-AUTH-004, REQ-NFR-007 | #234, #204, #205 |
+| [0013](0013-shared-faculty-reads.md) | Shared faculty reads and cursor paging | Implemented | REQ-FAC-001, 002, 003 | #206 |
 
 ## Specs still to write (first issue of each writes it)
 
