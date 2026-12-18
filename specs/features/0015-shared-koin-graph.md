@@ -46,9 +46,11 @@ any other SDK, and the shared module never imports one.
 - Every binding is a singleton, so screens share one database and one HTTP client.
 - `SharedConfig` carries plain values. Resolving the graph needs no Firebase, Google or Microsoft
   credentials.
-- Repositories that need request parameters (for example `FacultyPagingSource`) are not bound. A
-  ViewModel creates them from the bound repository.
-- Later slices add their repositories to `commonModule` (bookmarks #208, account and reviews #207).
+- Objects that need request parameters or a sign-in are not bound. `FacultyPagingSource` takes a
+  query, and `BookmarkRepository` takes the account identity and `TokenSession` together (spec
+  [0014](0014-shared-bookmark-repository.md)). The native session owner creates the bookmark
+  repository for each sign-in and discards it on a session change, so a singleton would outlive it.
+- Later slices add their repositories to `commonModule` (account and reviews #207).
 
 ## 4. Acceptance criteria
 
