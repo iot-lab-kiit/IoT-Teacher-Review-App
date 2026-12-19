@@ -6,6 +6,7 @@ import `in`.iot.lab.kritique.shared.data.bookmark.withBookmarkDatabase
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyDetailRepository
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyRepository
 import `in`.iot.lab.kritique.shared.data.faculty.facultyJsonHeaders
+import `in`.iot.lab.kritique.shared.data.review.ReviewDraftStore
 import `in`.iot.lab.kritique.shared.data.review.ReviewRepository
 import `in`.iot.lab.kritique.shared.network.openApiErrorExample
 import `in`.iot.lab.kritique.shared.network.withMockV2Client
@@ -190,7 +191,7 @@ class ReviewViewModelsTest {
         }) { client ->
             withBookmarkDatabase(open) { database ->
                 val reviews = ReviewRepository(client)
-                val form = ReviewFormViewModel(reviews)
+                val form = ReviewFormViewModel(reviews, ReviewDraftStore(database))
                 val faculty = FacultyDetailRepository(FacultyRepository(client), database)
                 val history = ReviewHistoryViewModel(reviews, faculty)
                 block(form, history)

@@ -24,7 +24,7 @@ class StorageTest {
                 queries.findFaculty("faculty-1").executeAsOne(),
             )
             assertEquals("faculty-1", queries.findBookmark("faculty-1").executeAsOne())
-            assertEquals(Review_draft("draft-1", "faculty-1", ""), queries.findDraft("draft-1").executeAsOne())
+            assertEquals(Review_draft("draft-1", "faculty-1", "", null), queries.findDraft("draft-1").executeAsOne())
         }
     }
 
@@ -46,7 +46,7 @@ class StorageTest {
                 queries.findFaculty("faculty-1").executeAsOne(),
             )
             assertEquals(
-                Review_draft("draft-1", "faculty-1", "Updated feedback"),
+                Review_draft("draft-1", "faculty-1", "Updated feedback", null),
                 queries.findDraft("draft-1").executeAsOne(),
             )
 
@@ -58,25 +58,25 @@ class StorageTest {
 
     @Test
     fun ac0010_3_preservesSchemaVersionAndRowsWhenReopened() = withTemporaryStorageDatabase { openDriver ->
-        assertEquals(4L, KritiqueDatabase.Schema.version)
+        assertEquals(5L, KritiqueDatabase.Schema.version)
         withDriver(openDriver) { driver ->
             val queries = KritiqueDatabase(driver).storageQueries
             queries.putFaculty("faculty-1", "Example Faculty")
             queries.putBookmark("faculty-1")
             queries.putDraft("draft-1", "faculty-1", "Saved feedback")
-            assertEquals(4L, readUserVersion(driver))
+            assertEquals(5L, readUserVersion(driver))
         }
 
         withDriver(openDriver) { driver ->
             val queries = KritiqueDatabase(driver).storageQueries
-            assertEquals(4L, readUserVersion(driver))
+            assertEquals(5L, readUserVersion(driver))
             assertEquals(
                 nameOnly("faculty-1", "Example Faculty"),
                 queries.findFaculty("faculty-1").executeAsOne(),
             )
             assertEquals("faculty-1", queries.findBookmark("faculty-1").executeAsOne())
             assertEquals(
-                Review_draft("draft-1", "faculty-1", "Saved feedback"),
+                Review_draft("draft-1", "faculty-1", "Saved feedback", null),
                 queries.findDraft("draft-1").executeAsOne(),
             )
         }
@@ -101,13 +101,14 @@ class StorageTest {
             driver.execute(null, "CREATE TABLE bookmark (faculty_id TEXT NOT NULL PRIMARY KEY)", 0)
             driver.execute(null, "INSERT INTO bookmark VALUES ('faculty-z'), ('faculty-a')", 0)
             driver.execute(null, "DROP TABLE legacy_import", 0)
+            rewindDraftsToSchemaFour(driver)
             driver.execute(null, "PRAGMA user_version = 1", 0)
             assertEquals(1L, readUserVersion(driver))
         }
 
         withDriver(openDriver) { driver ->
             val queries = KritiqueDatabase(driver).storageQueries
-            assertEquals(4L, readUserVersion(driver))
+            assertEquals(5L, readUserVersion(driver))
             assertEquals("faculty-z", queries.findBookmark("faculty-z").executeAsOne())
             assertEquals("faculty-a", queries.findBookmark("faculty-a").executeAsOne())
             assertEquals(listOf("faculty-z", "faculty-a"), queries.listAccountBookmarks("").executeAsList())
@@ -117,7 +118,7 @@ class StorageTest {
                 queries.findFaculty("faculty-z").executeAsOne(),
             )
             assertEquals(
-                Review_draft("draft-1", "faculty-z", "Saved feedback"),
+                Review_draft("draft-1", "faculty-z", "Saved feedback", null),
                 queries.findDraft("draft-1").executeAsOne(),
             )
         }
@@ -162,12 +163,13 @@ class StorageTest {
             )
             driver.execute(null, "INSERT INTO faculty_cache VALUES ('faculty-1', 'Example Faculty')", 0)
             driver.execute(null, "DROP TABLE legacy_import", 0)
+            rewindDraftsToSchemaFour(driver)
             driver.execute(null, "PRAGMA user_version = 2", 0)
         }
 
         withDriver(openDriver) { driver ->
             val queries = KritiqueDatabase(driver).storageQueries
-            assertEquals(4L, readUserVersion(driver))
+            assertEquals(5L, readUserVersion(driver))
             assertEquals(nameOnly("faculty-1", "Example Faculty"), queries.findFaculty("faculty-1").executeAsOne())
             // A name-only row is not offline detail until a fetch stores the rating.
             assertNull(queries.findFacultyDetail("faculty-1").executeAsOneOrNull())
@@ -212,4 +214,21 @@ class StorageTest {
         },
         parameters = 0,
     ).value
+}
+
+/** Recreates the review_draft table without the schema 5 rating column, keeping its rows. */
+internal fun rewindDraftsToSchemaFour(driver: SqlDriver) {
+    driver.execute(null, "ALTER TABLE review_draft RENAME TO review_draft_v5", 0)
+    driver.execute(
+        null,
+        "CREATE TABLE review_draft (draft_id TEXT NOT NULL PRIMARY KEY, faculty_id TEXT NOT NULL, " +
+            "feedback TEXT NOT NULL)",
+        0,
+    )
+    driver.execute(
+        null,
+        "INSERT INTO review_draft SELECT draft_id, faculty_id, feedback FROM review_draft_v5",
+        0,
+    )
+    driver.execute(null, "DROP TABLE review_draft_v5", 0)
 }

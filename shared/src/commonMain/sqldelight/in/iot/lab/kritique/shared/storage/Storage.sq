@@ -28,7 +28,8 @@ CREATE TABLE legacy_import (
 CREATE TABLE review_draft (
     draft_id TEXT NOT NULL PRIMARY KEY,
     faculty_id TEXT NOT NULL,
-    feedback TEXT NOT NULL
+    feedback TEXT NOT NULL,
+    rating REAL
 );
 
 putFaculty:
@@ -93,3 +94,10 @@ VALUES (?, ?, ?);
 
 findDraft:
 SELECT * FROM review_draft WHERE draft_id = ?;
+
+saveDraft:
+INSERT OR REPLACE INTO review_draft(draft_id, faculty_id, feedback, rating)
+VALUES (?, ?, ?, ?);
+
+deleteDraft:
+DELETE FROM review_draft WHERE draft_id = ?;

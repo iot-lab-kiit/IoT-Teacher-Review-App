@@ -58,6 +58,11 @@ internal fun SharedReviewPost(entry: NavBackStackEntry, navController: NavContro
         },
         editingReview = state.editing?.let { EditingValues(it.rating, it.feedback) },
         onClearEditing = form::discard,
+        // Drafts survive process death and clear after a successful submit (spec 0022).
+        draft = state.draft?.let { EditingValues(it.rating ?: 1.0, it.feedback) },
+        onDraftChange = form::updateDraft,
+        // Giving up after an error keeps the draft; only the discard button drops it.
+        onCancelAfterError = {},
     )
 }
 

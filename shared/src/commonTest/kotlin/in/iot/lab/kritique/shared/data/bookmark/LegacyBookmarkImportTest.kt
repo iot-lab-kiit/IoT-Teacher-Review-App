@@ -2,6 +2,7 @@ package `in`.iot.lab.kritique.shared.data.bookmark
 
 import app.cash.sqldelight.db.SqlDriver
 import `in`.iot.lab.kritique.shared.storage.KritiqueDatabase
+import `in`.iot.lab.kritique.shared.storage.rewindDraftsToSchemaFour
 import `in`.iot.lab.kritique.shared.storage.withTemporaryStorageDatabase
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -125,6 +126,7 @@ class LegacyBookmarkImportTest {
                 database.storageQueries.putBookmark("faculty-a")
                 database.storageQueries.putAccountBookmark("account-a", "faculty-z", 0L)
                 driver.execute(null, "DROP TABLE legacy_import", 0)
+                rewindDraftsToSchemaFour(driver)
                 driver.execute(null, "PRAGMA user_version = 3", 0)
             }
 
