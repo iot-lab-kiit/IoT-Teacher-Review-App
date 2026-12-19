@@ -110,6 +110,40 @@ jobs:
       - name: Run shared unit tests
         if: needs.changes.outputs.android != 'true'
         run: ./gradlew :shared:testDebugUnitTest
+      # JVM coverage of the shared tests run above (Kover). Native tests run in the iOS job; this is
+      # reported, not gated.
+      - name: Shared coverage report
+        run: ./gradlew :shared:koverXmlReportDebug :shared:koverHtmlReportDebug
+      - name: Publish shared coverage summary
+        run: |
+          python3 - shared/build/reports/kover/reportDebug.xml >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+
+          def percent(node, kind):
+              for counter in node.findall("counter"):
+                  if counter.get("type") == kind:
+                      covered, missed = int(counter.get("covered")), int(counter.get("missed"))
+                      return f"{covered * 100 / (covered + missed):.1f}%" if covered + missed else "n/a"
+              return "n/a"
+
+          report = ET.parse(sys.argv[1]).getroot()
+          print("### Shared JVM coverage (Kover)")
+          print()
+          print(f"Lines {percent(report, 'LINE')} · branches {percent(report, 'BRANCH')}")
+          print()
+          print("| Package | Lines | Branches |")
+          print("|---|---|---|")
+          for package in sorted(report.findall("package"), key=lambda p: p.get("name")):
+              name = package.get("name").replace("in/iot/lab/kritique/shared/", "").replace("/", ".")
+              print(f"| {name} | {percent(package, 'LINE')} | {percent(package, 'BRANCH')} |")
+          PY
+      - name: Upload shared coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shared-coverage
+          path: shared/build/reports/kover/
+          if-no-files-found: error
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
