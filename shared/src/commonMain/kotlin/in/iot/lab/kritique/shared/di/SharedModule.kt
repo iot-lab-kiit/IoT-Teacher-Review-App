@@ -13,6 +13,8 @@ import `in`.iot.lab.kritique.shared.network.V2ClientConfig
 import `in`.iot.lab.kritique.shared.presentation.bookmark.BookmarksViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyDetailViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyListViewModel
+import `in`.iot.lab.kritique.shared.presentation.review.ReviewFormViewModel
+import `in`.iot.lab.kritique.shared.presentation.review.ReviewHistoryViewModel
 import `in`.iot.lab.kritique.shared.storage.KritiqueDatabase
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -44,6 +46,8 @@ internal fun commonModule(config: SharedConfig): Module = module {
     // ViewModels are created per screen; the platform's ViewModel store owns their lifetime.
     factory { FacultyListViewModel(repository = get()) }
     factory { FacultyDetailViewModel(detail = get(), reviewRepository = get()) }
+    factory { ReviewFormViewModel(repository = get()) }
+    factory { ReviewHistoryViewModel(repository = get(), faculty = get()) }
     // Only Android has a v1 bookmark list to import, so the importer is optional.
     factory {
         BookmarksViewModel(

@@ -16,6 +16,8 @@ import `in`.iot.lab.kritique.shared.network.createV2Client
 import `in`.iot.lab.kritique.shared.presentation.bookmark.BookmarksViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyDetailViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyListViewModel
+import `in`.iot.lab.kritique.shared.presentation.review.ReviewFormViewModel
+import `in`.iot.lab.kritique.shared.presentation.review.ReviewHistoryViewModel
 import `in`.iot.lab.kritique.shared.storage.KritiqueDatabase
 import `in`.iot.lab.kritique.shared.storage.withTemporaryStorageDatabase
 import io.ktor.client.engine.mock.MockEngine
@@ -56,6 +58,8 @@ class SharedGraphTest {
         koin.get<AccountRepository>()
         koin.get<FacultyListViewModel>()
         koin.get<FacultyDetailViewModel>()
+        koin.get<ReviewFormViewModel>()
+        koin.get<ReviewHistoryViewModel>()
         koin.get<DeviceBookmarkMerger>()
         koin.get<BookmarkSessionOpener>()
         // This ViewModel starts loading on creation; the test dispatcher never runs that work.
