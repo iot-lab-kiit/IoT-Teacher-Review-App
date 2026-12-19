@@ -101,3 +101,13 @@ VALUES (?, ?, ?, ?);
 
 deleteDraft:
 DELETE FROM review_draft WHERE draft_id = ?;
+
+-- Sign-out and account deletion (spec 0023). Device-scoped bookmarks (account_id '') stay.
+deleteSignedInBookmarks:
+DELETE FROM bookmark WHERE account_id != '';
+
+deleteAllDrafts:
+DELETE FROM review_draft;
+
+deleteAllFaculty:
+DELETE FROM faculty_cache;

@@ -14,6 +14,7 @@ import `in`.iot.lab.design.components.LocalHazeState
 import `in`.iot.lab.design.transitions.CyberpunkTransitions
 import `in`.iot.lab.history.view.navigation.historyNavGraph
 import `in`.iot.lab.kritique.BuildConfig
+import `in`.iot.lab.kritique.auth.FirebaseNativeAuth
 import `in`.iot.lab.kritique.domain.models.faculty.RemoteFaculty
 import `in`.iot.lab.kritique.shared.presentation.bookmark.BookmarksViewModel
 import `in`.iot.lab.kritique.view.screens.sharedBookmarksViewModel
@@ -93,7 +94,10 @@ fun HomeNavGraph(onLogOut: () -> Unit) {
                 }
             )
 
-            profileNavGraph(onSignOutClick = onLogOut)
+            profileNavGraph(
+                onSignOutClick = onLogOut,
+                nativeSignOut = if (BuildConfig.USE_SHARED_V2) FirebaseNativeAuth.signOut else null,
+            )
         }
     }
 }

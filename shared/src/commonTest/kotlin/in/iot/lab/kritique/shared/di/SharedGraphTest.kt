@@ -1,6 +1,7 @@
 package `in`.iot.lab.kritique.shared.di
 
 import `in`.iot.lab.kritique.shared.data.account.AccountRepository
+import `in`.iot.lab.kritique.shared.data.account.LocalAccountData
 import `in`.iot.lab.kritique.shared.data.bookmark.BookmarkSessionOpener
 import `in`.iot.lab.kritique.shared.data.bookmark.DeviceBookmarkMerger
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyDetailRepository
@@ -14,6 +15,8 @@ import `in`.iot.lab.kritique.shared.network.V2Auth
 import `in`.iot.lab.kritique.shared.network.V2Client
 import `in`.iot.lab.kritique.shared.network.V2ClientConfig
 import `in`.iot.lab.kritique.shared.network.createV2Client
+import `in`.iot.lab.kritique.shared.presentation.account.AccountViewModel
+import `in`.iot.lab.kritique.shared.presentation.account.SignInViewModel
 import `in`.iot.lab.kritique.shared.presentation.bookmark.BookmarksViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyDetailViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyListViewModel
@@ -64,10 +67,13 @@ class SharedGraphTest {
         koin.get<ReviewHistoryViewModel>()
         koin.get<DeviceBookmarkMerger>()
         koin.get<BookmarkSessionOpener>()
-        // This ViewModel starts loading on creation; the test dispatcher never runs that work.
+        koin.get<LocalAccountData>()
+        koin.get<SignInViewModel>()
+        // These ViewModels start loading on creation; the test dispatcher never runs that work.
         Dispatchers.setMain(StandardTestDispatcher())
         try {
             koin.get<BookmarksViewModel>()
+            koin.get<AccountViewModel>()
         } finally {
             Dispatchers.resetMain()
         }

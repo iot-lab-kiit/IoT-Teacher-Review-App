@@ -8,6 +8,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import `in`.iot.lab.auth.view.screens.AuthScreenControl
+import `in`.iot.lab.auth.view.shared.SharedAuth
+import `in`.iot.lab.auth.view.shared.SharedSignIn
 import `in`.iot.lab.auth.vm.AuthViewModel
 
 
@@ -20,11 +22,16 @@ fun NavController.navigateToAuth(navOptions: NavOptions? = null) {
 }
 
 
-fun NavGraphBuilder.authNavGraph(onSignedIn: () -> Unit) {
+/** With [sharedSignIn], sign-in creates the v2 account through the shared ViewModel (spec 0023). */
+fun NavGraphBuilder.authNavGraph(sharedSignIn: SharedSignIn? = null, onSignedIn: () -> Unit) {
 
 
     // Auth Screen
     composable(AUTH_ROUTE) {
+        if (sharedSignIn != null) {
+            SharedAuth(sharedSignIn, onSignedIn)
+            return@composable
+        }
 
         // Auth View Model Instance
         val authViewModel: AuthViewModel = hiltViewModel()

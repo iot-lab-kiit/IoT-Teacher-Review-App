@@ -70,6 +70,9 @@ dependencies {
     implementation(project(":data"))
     implementation(project(":core:network"))
 
+    // Shared KMP state, used when the app is built with USE_SHARED_V2
+    implementation(project(":shared"))
+
     // ViewModel
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

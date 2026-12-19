@@ -27,6 +27,7 @@ supersedes them with a new spec.
 | [0020](0020-bookmark-screen-on-shared-state.md) | Bookmark screen on shared state | In Progress | REQ-FAC-008, REQ-AUTH-005 | #217 |
 | [0021](0021-review-editing-and-history-on-shared-state.md) | Review editing and history on shared state | In Progress | REQ-REV-001, 002, 005, 006, 007 | #215 |
 | [0022](0022-review-drafts.md) | Review drafts | In Progress | REQ-REV-008 | #218 |
+| [0023](0023-sign-in-and-profile-on-shared-state.md) | Sign-in and profile on shared state | In Progress | REQ-AUTH-001, 005, REQ-PRO-001, 002 | #216 |
 
 ## Specs still to write (first issue of each writes it)
 
