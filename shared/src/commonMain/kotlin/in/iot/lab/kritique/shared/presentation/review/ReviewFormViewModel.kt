@@ -2,6 +2,8 @@ package `in`.iot.lab.kritique.shared.presentation.review
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import `in`.iot.lab.kritique.shared.data.review.ReviewDraft
+import `in`.iot.lab.kritique.shared.data.review.ReviewDraftStore
 import `in`.iot.lab.kritique.shared.data.review.ReviewRepository
 import `in`.iot.lab.kritique.shared.domain.review.NewReview
 import `in`.iot.lab.kritique.shared.domain.review.Review
@@ -17,21 +19,33 @@ import kotlinx.coroutines.launch
 /**
  * Write or edit one review (spec 0021). Edits use PATCH in place, so a failed edit leaves the
  * stored review as it was; the form keeps [ReviewFormState.editing] for a retry.
+ *
+ * The form's draft is stored as the user types ([updateDraft]) and restored by [startCreate] or
+ * [startEdit], so it survives process death. A successful submit or [discard] clears it (spec 0022).
  */
 class ReviewFormViewModel internal constructor(
     private val repository: ReviewRepository,
+    private val drafts: ReviewDraftStore,
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(ReviewFormState())
     val state: StateFlow<ReviewFormState> = mutableState.asStateFlow()
+    private var draftKey: String? = null
 
     fun startCreate(facultyId: String) {
         require(facultyId.isNotBlank())
-        mutableState.value = ReviewFormState(facultyId = facultyId)
+        start(ReviewDraftStore.newReviewKey(facultyId), ReviewFormState(facultyId = facultyId))
     }
 
     fun startEdit(review: EditingReview) {
         require(review.reviewId.isNotBlank() && review.facultyId.isNotBlank())
-        mutableState.value = ReviewFormState(facultyId = review.facultyId, editing = review)
+        start(ReviewDraftStore.editKey(review.reviewId), ReviewFormState(review.facultyId, editing = review))
+    }
+
+    /** Store what the form holds now. Call it on each user change; blank feedback is kept too. */
+    fun updateDraft(rating: Double?, feedback: String) {
+        val key = draftKey ?: return
+        val facultyId = mutableState.value.facultyId ?: return
+        drafts.save(key, facultyId, ReviewDraft(rating, feedback))
     }
 
     fun submit(rating: Double, feedback: String) {
@@ -43,8 +57,10 @@ class ReviewFormViewModel internal constructor(
             mutableState.update { it.copy(submit = ReviewSubmitState.Failed(ReviewSubmitError.Invalid)) }
         } else {
             mutableState.update { it.copy(submit = ReviewSubmitState.Submitting) }
+            val key = draftKey
             viewModelScope.launch {
                 val next = send(current.editing, facultyId, rating, text)
+                if (next is ReviewSubmitState.Done && key != null) drafts.delete(key)
                 mutableState.update { it.copy(submit = next) }
             }
         }
@@ -55,9 +71,17 @@ class ReviewFormViewModel internal constructor(
         mutableState.update { it.copy(submit = ReviewSubmitState.Idle) }
     }
 
-    /** Leave the form; nothing is sent. */
+    /** Leave the form and drop its draft; nothing is sent. */
     fun discard() {
+        draftKey?.let(drafts::delete)
+        draftKey = null
         mutableState.value = ReviewFormState()
+    }
+
+    private fun start(key: String, state: ReviewFormState) {
+        draftKey = key
+        val draft = drafts.read(key)?.let { DraftValues(it.rating, it.feedback) }
+        mutableState.value = state.copy(draft = draft)
     }
 
     private suspend fun send(editing: EditingReview?, facultyId: String, rating: Double, text: String) = when {

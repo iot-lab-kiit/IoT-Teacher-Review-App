@@ -5,6 +5,7 @@ import `in`.iot.lab.kritique.shared.data.bookmark.BookmarkSessionOpener
 import `in`.iot.lab.kritique.shared.data.bookmark.DeviceBookmarkMerger
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyDetailRepository
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyRepository
+import `in`.iot.lab.kritique.shared.data.review.ReviewDraftStore
 import `in`.iot.lab.kritique.shared.data.review.ReviewRepository
 import `in`.iot.lab.kritique.shared.network.SessionRejectionHandler
 import `in`.iot.lab.kritique.shared.network.TokenLookup
@@ -58,6 +59,7 @@ class SharedGraphTest {
         koin.get<AccountRepository>()
         koin.get<FacultyListViewModel>()
         koin.get<FacultyDetailViewModel>()
+        koin.get<ReviewDraftStore>()
         koin.get<ReviewFormViewModel>()
         koin.get<ReviewHistoryViewModel>()
         koin.get<DeviceBookmarkMerger>()

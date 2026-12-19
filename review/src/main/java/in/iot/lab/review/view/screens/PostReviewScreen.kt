@@ -39,19 +39,25 @@ fun PostReviewScreenControl(
     setEvent: (FacultyEvent) -> Unit,
     editingReview: EditingValues?,
     onClearEditing: () -> Unit,
+    draft: EditingValues? = null,
+    onDraftChange: (rating: Double, feedback: String) -> Unit = { _, _ -> },
+    onCancelAfterError: () -> Unit = onClearEditing,
 ) {
     var ratingT by remember { mutableDoubleStateOf(1.0) }
     var ratingB by remember { mutableDoubleStateOf(1.0) }
     var ratingM by remember { mutableDoubleStateOf(1.0) }
     var feedback by remember { mutableStateOf("") }
 
-    LaunchedEffect(editingReview) {
-        editingReview?.let {
+    // A stored draft wins over the review being edited.
+    LaunchedEffect(editingReview, draft) {
+        (draft ?: editingReview)?.let {
             ratingT = it.rating; ratingB = it.rating; ratingM = it.rating; feedback = it.feedback
         }
     }
 
     val averageRating = (ratingT + ratingB + ratingM) / 3
+    // Only user changes are saved, so the initial empty form never overwrites a stored draft.
+    val changed = { onDraftChange((ratingT + ratingB + ratingM) / 3, feedback) }
     var showDialog by remember { mutableStateOf(false) }
 
     // ✅ AppScreen creates HazeState internally and provides via LocalHazeState
@@ -66,17 +72,17 @@ fun PostReviewScreenControl(
                 PostReviewIdleScreen(
                     ratingT = ratingT, ratingB = ratingB, ratingM = ratingM,
                     feedback = feedback, isEditing = editingReview != null,
-                    onTeachingRatingChange  = { ratingT = it },
-                    onBehaviourRatingChange = { ratingB = it },
-                    onMarksRatingChange     = { ratingM = it },
-                    onFeedbackChange        = { feedback = it },
+                    onTeachingRatingChange  = { ratingT = it; changed() },
+                    onBehaviourRatingChange = { ratingB = it; changed() },
+                    onMarksRatingChange     = { ratingM = it; changed() },
+                    onFeedbackChange        = { feedback = it; changed() },
                     onSubmitClick  = { setEvent(FacultyEvent.SubmitReview(averageRating, feedback)) },
                     onDiscardClick = { onClearEditing(); goBack() },
                     hazeState = hazeState
                 )
             },
             onCancel = {
-                onClearEditing()
+                onCancelAfterError()
                 setEvent(FacultyEvent.ResetSubmitState)
                 goBack()
             }

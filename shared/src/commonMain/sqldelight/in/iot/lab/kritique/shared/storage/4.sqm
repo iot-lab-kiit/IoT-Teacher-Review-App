@@ -1,0 +1,2 @@
+-- Schema 5: review drafts keep the rating too, so a draft restores the whole form (#218, spec 0022).
+ALTER TABLE review_draft ADD COLUMN rating REAL;

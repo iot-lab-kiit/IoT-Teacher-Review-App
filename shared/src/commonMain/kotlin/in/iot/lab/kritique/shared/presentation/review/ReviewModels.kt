@@ -34,11 +34,16 @@ sealed interface ReviewSubmitState {
     data class Failed(val error: ReviewSubmitError) : ReviewSubmitState
 }
 
+/** A stored draft to restore into the form. [rating] is null if the user hadn't rated yet. */
+data class DraftValues(val rating: Double?, val feedback: String)
+
 data class ReviewFormState(
     val facultyId: String? = null,
     /** Set when editing an existing review. */
     val editing: EditingReview? = null,
     val submit: ReviewSubmitState = ReviewSubmitState.Idle,
+    /** The draft found when the form started. It takes precedence over [editing] for prefilling. */
+    val draft: DraftValues? = null,
 )
 
 /** One of the user's reviews, with the faculty member it's for. Faculty fields are null if unavailable. */
