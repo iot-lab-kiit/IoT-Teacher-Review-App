@@ -61,6 +61,13 @@ internal class FacultyDetailRepository(
         }
     }
 
+    /** The stored copy, or one fetch if nothing is stored. Null when neither is available. */
+    suspend fun storedOrFetched(facultyId: String): Faculty? {
+        require(facultyId.isNotBlank())
+        return queries.findFacultyDetail(facultyId).executeAsOneOrNull()?.toDomain()
+            ?: (faculty.getFaculty(facultyId) as? V2Result.Success)?.value?.also(::store)
+    }
+
     private fun store(detail: Faculty) {
         val criteria = detail.criteriaAverages
         queries.putFacultyDetail(

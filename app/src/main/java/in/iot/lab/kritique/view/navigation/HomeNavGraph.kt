@@ -23,6 +23,7 @@ import `in`.iot.lab.review.view.navigation.FACULTY_ROOT_ROUTE
 import `in`.iot.lab.review.view.navigation.REVIEW_POST_ROUTE
 import `in`.iot.lab.review.view.navigation.facultyNavGraph
 import `in`.iot.lab.review.view.navigation.navigateToFacultyDetail
+import `in`.iot.lab.review.view.shared.EDITING_REVIEW_KEY
 import kotlinx.coroutines.flow.StateFlow
 
 const val HOME_ROOT_ROUTE = "home-root-route"
@@ -60,10 +61,11 @@ fun HomeNavGraph(onLogOut: () -> Unit) {
             )
 
             historyNavGraph(
+                useSharedV2 = BuildConfig.USE_SHARED_V2,
                 onEditReview = { review ->
                     navController.currentBackStackEntry
                         ?.savedStateHandle
-                        ?.set("editing_review", review)
+                        ?.set(EDITING_REVIEW_KEY, review)
                     navController.navigate(REVIEW_POST_ROUTE)
                 }
             )

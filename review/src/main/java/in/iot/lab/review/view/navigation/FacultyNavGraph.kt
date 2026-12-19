@@ -18,11 +18,14 @@ import `in`.iot.lab.design.transitions.CyberpunkTransitions
 import `in`.iot.lab.kritique.domain.models.faculty.RemoteFaculty
 import `in`.iot.lab.kritique.domain.models.review.RemoteReviewHistoryResponse
 import `in`.iot.lab.review.view.events.FacultyEvent
+import `in`.iot.lab.review.view.screens.EditingValues
 import `in`.iot.lab.review.view.screens.FacultyListScreenControl
 import `in`.iot.lab.review.view.screens.PostReviewScreenControl
 import `in`.iot.lab.review.view.screens.ReviewDetailScreenControl
+import `in`.iot.lab.review.view.shared.EDITING_REVIEW_KEY
 import `in`.iot.lab.review.view.shared.FacultyDetailInputs
 import `in`.iot.lab.review.view.shared.SharedFacultyList
+import `in`.iot.lab.review.view.shared.SharedReviewPost
 import `in`.iot.lab.review.view.shared.sharedFacultyDetailInputs
 import `in`.iot.lab.review.vm.FacultyViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,7 +42,7 @@ fun NavController.navigateToFacultyDetail() {
 
 /**
  * With [useSharedV2], the list and detail read v2 through the shared KMP ViewModels (spec 0019).
- * Posting and editing reviews stay on v1 until #215.
+ * Posting and editing reviews use the shared form ViewModel (spec 0021).
  */
 fun NavGraphBuilder.facultyNavGraph(
     navController: NavHostController,
@@ -78,17 +81,17 @@ fun NavGraphBuilder.facultyNavGraph(
             popEnterTransition  = { CyberpunkTransitions.facultyDetailPopEnter },
             popExitTransition   = { CyberpunkTransitions.sheetExit }
         ) {
-            ReviewPostDestination(it, navController)
+            if (useSharedV2) SharedReviewPost(it, navController) else ReviewPostDestination(it, navController)
         }
     }
 }
 
 @Composable
 private fun FacultyListDestination(entry: NavBackStackEntry, navController: NavHostController, useSharedV2: Boolean) {
-    val viewModel = entry.getViewModel<FacultyViewModel>(navController)
     if (useSharedV2) {
-        SharedFacultyList(entry, navController, legacySelection = viewModel::uiListener)
+        SharedFacultyList(entry, navController)
     } else {
+        val viewModel = entry.getViewModel<FacultyViewModel>(navController)
         FacultyListScreenControl(
             facultyList = viewModel.facultyList.collectAsLazyPagingItems(),
             setEvent    = viewModel::uiListener,
@@ -105,10 +108,10 @@ private fun FacultyDetailDestination(
     bookmarkedIds: StateFlow<Set<String>>,
     onBookmarkClick: (RemoteFaculty) -> Unit,
 ) {
-    val viewModel = entry.getViewModel<FacultyViewModel>(navController)
     val inputs = if (useSharedV2) {
-        sharedFacultyDetailInputs(entry, navController, legacySelection = viewModel::uiListener)
+        sharedFacultyDetailInputs(entry, navController)
     } else {
+        val viewModel = entry.getViewModel<FacultyViewModel>(navController)
         FacultyDetailInputs(
             facultyData = viewModel.facultyData.collectAsState().value,
             reviewList  = viewModel.reviewList.collectAsLazyPagingItems(),
@@ -151,22 +154,24 @@ private fun ReviewPostDestination(entry: NavBackStackEntry, navController: NavHo
     val submitState   = viewModel.reviewSubmitState.collectAsState().value
     val editingReview = navController.previousBackStackEntry
         ?.savedStateHandle
-        ?.get<RemoteReviewHistoryResponse>("editing_review")
+        ?.get<RemoteReviewHistoryResponse>(EDITING_REVIEW_KEY)
 
     LaunchedEffect(editingReview) {
         editingReview?.let { review ->
             viewModel.startEditingReview(review)
             navController.previousBackStackEntry
                 ?.savedStateHandle
-                ?.remove<RemoteReviewHistoryResponse>("editing_review")
+                ?.remove<RemoteReviewHistoryResponse>(EDITING_REVIEW_KEY)
         }
     }
 
+    val editing by viewModel.editingReview.collectAsState()
     PostReviewScreenControl(
-        submitState = submitState,
-        setEvent    = viewModel::uiListener,
-        goBack      = navController::popBackStack,
-        viewModel   = viewModel
+        submitState    = submitState,
+        setEvent       = viewModel::uiListener,
+        goBack         = navController::popBackStack,
+        editingReview  = editing?.let { EditingValues(it.rating, it.feedback) },
+        onClearEditing = viewModel::clearEditingReview
     )
 }
 

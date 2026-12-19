@@ -31,16 +31,15 @@ import `in`.iot.lab.network.state.UiState
 import `in`.iot.lab.review.view.components.AppRatingBar
 import `in`.iot.lab.review.view.components.FeedbackTextField
 import `in`.iot.lab.review.view.events.FacultyEvent
-import `in`.iot.lab.review.vm.FacultyViewModel
 
 @Composable
 fun PostReviewScreenControl(
     submitState: UiState<Unit>,
     goBack: () -> Unit,
     setEvent: (FacultyEvent) -> Unit,
-    viewModel: FacultyViewModel
+    editingReview: EditingValues?,
+    onClearEditing: () -> Unit,
 ) {
-    val editingReview by viewModel.editingReview.collectAsState()
     var ratingT by remember { mutableDoubleStateOf(1.0) }
     var ratingB by remember { mutableDoubleStateOf(1.0) }
     var ratingM by remember { mutableDoubleStateOf(1.0) }
@@ -72,12 +71,12 @@ fun PostReviewScreenControl(
                     onMarksRatingChange     = { ratingM = it },
                     onFeedbackChange        = { feedback = it },
                     onSubmitClick  = { setEvent(FacultyEvent.SubmitReview(averageRating, feedback)) },
-                    onDiscardClick = { viewModel.clearEditingReview(); goBack() },
+                    onDiscardClick = { onClearEditing(); goBack() },
                     hazeState = hazeState
                 )
             },
             onCancel = {
-                viewModel.clearEditingReview()
+                onClearEditing()
                 setEvent(FacultyEvent.ResetSubmitState)
                 goBack()
             }

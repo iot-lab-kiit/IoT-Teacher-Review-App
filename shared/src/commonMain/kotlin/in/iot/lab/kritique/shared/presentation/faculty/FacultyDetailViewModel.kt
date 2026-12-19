@@ -43,9 +43,9 @@ class FacultyDetailViewModel internal constructor(
     @OptIn(ExperimentalCoroutinesApi::class)
     val reviews: Flow<PagingData<ReviewUi>> = selection
         .filterNotNull()
-        .map { it.facultyId }
+        // A retry, for example after the user posts or edits a review, reloads the reviews too.
         .distinctUntilChanged()
-        .flatMapLatest { facultyId ->
+        .flatMapLatest { (facultyId) ->
             Pager(
                 config = PagingConfig(pageSize = DEFAULT_PAGE_SIZE, enablePlaceholders = false),
                 pagingSourceFactory = {

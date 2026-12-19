@@ -47,16 +47,9 @@ internal class FacultyDetailInputs(
     val setEvent: (FacultyEvent) -> Unit,
 )
 
-/**
- * The faculty list on shared state. [legacySelection] still receives the selection, because the v1
- * post screen needs it until #215.
- */
+/** The faculty list on shared state. */
 @Composable
-internal fun SharedFacultyList(
-    entry: NavBackStackEntry,
-    navController: NavController,
-    legacySelection: (FacultyEvent) -> Unit,
-) {
+internal fun SharedFacultyList(entry: NavBackStackEntry, navController: NavController) {
     val listViewModel = entry.sharedGraphViewModel<FacultyListViewModel>(navController)
     val detailViewModel = entry.sharedGraphViewModel<FacultyDetailViewModel>(navController)
     val facultyList = remember(listViewModel) { listViewModel.faculty.asRemoteFaculty() }.collectAsLazyPagingItems()
@@ -66,11 +59,8 @@ internal fun SharedFacultyList(
             when (event) {
                 FacultyEvent.FetchFacultyList -> listViewModel.onQueryChange("")
                 is FacultyEvent.FetchFacultyByName -> listViewModel.onQueryChange(event.name)
-                is FacultyEvent.FacultySelected -> {
-                    detailViewModel.select(event.facultyId)
-                    legacySelection(event)
-                }
-                else -> legacySelection(event)
+                is FacultyEvent.FacultySelected -> detailViewModel.select(event.facultyId)
+                else -> Unit
             }
         },
         navigator = navController::navigate,
@@ -78,11 +68,7 @@ internal fun SharedFacultyList(
 }
 
 @Composable
-internal fun sharedFacultyDetailInputs(
-    entry: NavBackStackEntry,
-    navController: NavController,
-    legacySelection: (FacultyEvent) -> Unit,
-): FacultyDetailInputs {
+internal fun sharedFacultyDetailInputs(entry: NavBackStackEntry, navController: NavController): FacultyDetailInputs {
     val detailViewModel = entry.sharedGraphViewModel<FacultyDetailViewModel>(navController)
     return FacultyDetailInputs(
         facultyData = detailViewModel.state.collectAsState().value.toUiState(),
@@ -90,11 +76,8 @@ internal fun sharedFacultyDetailInputs(
         setEvent = { event ->
             when (event) {
                 FacultyEvent.GetFacultyDetails -> detailViewModel.retry()
-                is FacultyEvent.FacultySelected -> {
-                    detailViewModel.select(event.facultyId)
-                    legacySelection(event)
-                }
-                else -> legacySelection(event)
+                is FacultyEvent.FacultySelected -> detailViewModel.select(event.facultyId)
+                else -> Unit
             }
         },
     )
