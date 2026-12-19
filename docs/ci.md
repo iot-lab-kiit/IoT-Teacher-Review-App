@@ -14,7 +14,7 @@ There are two required checks. Each one is an aggregator job, so gates can be ad
 | `changes` | Separate path filters for Android and iOS. Docs-only PRs still run the shared Android unit tests. |
 | `wrapper` | `gradle-wrapper.jar` is an official Gradle release. |
 | `static` | `./gradlew detekt :app:lintDebug`. detekt (with ktlint formatting) and Android Lint each run against a committed baseline (`config/detekt/baseline.xml`, `app/lint-baseline.xml`). Only new findings fail. |
-| `test` | Runs `testDebugUnitTest` for all modules on Android changes. Other PRs run `:shared:testDebugUnitTest`, which includes `commonTest`. All unit tests use the CI fixtures. |
+| `test` | Runs `testDebugUnitTest` for all modules on Android changes. Other PRs run `:shared:testDebugUnitTest`, which includes `commonTest`. All unit tests use the CI fixtures. It then publishes Kover JVM coverage for `shared` to the job summary and the `shared-coverage` artifact (HTML and XML). Coverage is reported, not gated. Native tests run separately in `ios-test`. |
 | `ios-test` | Runs `:shared:iosSimulatorArm64Test` with the CI fixtures on an Arm64 macOS runner for changes to `shared/`, `iosApp/`, or build inputs used by the simulator job. Skips Android-only changes and publishes JUnit reports when it runs. |
 | `build` | `assembleDebug` + `assembleRelease` (R8). Fails if the release APK is over the `APK_BUDGET_MB` budget (10 MB, about 2x the current 4.6 MB). The size is printed in the job summary. |
 | `secrets` | gitleaks (pinned, SHA-256 verified) over the commits the PR or push adds. |
