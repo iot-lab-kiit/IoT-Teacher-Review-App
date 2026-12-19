@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.koin.core.context.startKoin
+import org.koin.dsl.module
 import java.util.Locale
 
 @HiltAndroidApp
@@ -43,6 +44,8 @@ class App : Application() {
                         scope.launch { sessionOwner.rejectIfCurrent(session) }
                     },
                 ),
+                // Sign-in and sign-out go through the same owner as token lookups (spec 0023).
+                module { single { sessionOwner } },
             )
         }
     }

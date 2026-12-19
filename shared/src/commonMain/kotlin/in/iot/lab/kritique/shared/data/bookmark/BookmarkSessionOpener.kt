@@ -1,10 +1,8 @@
 package `in`.iot.lab.kritique.shared.data.bookmark
 
 import `in`.iot.lab.kritique.shared.data.account.AccountRepository
-import `in`.iot.lab.kritique.shared.network.AppError
-import `in`.iot.lab.kritique.shared.network.TokenLookup
+import `in`.iot.lab.kritique.shared.data.account.currentSession
 import `in`.iot.lab.kritique.shared.network.TokenProvider
-import `in`.iot.lab.kritique.shared.network.TokenSession
 import `in`.iot.lab.kritique.shared.network.V2Client
 import `in`.iot.lab.kritique.shared.network.V2Result
 import `in`.iot.lab.kritique.shared.storage.KritiqueDatabase
@@ -19,7 +17,7 @@ internal class BookmarkSessionOpener(
     private val database: KritiqueDatabase,
     private val accounts: AccountRepository,
 ) {
-    suspend fun open(): V2Result<BookmarkRepository> = when (val session = currentSession()) {
+    suspend fun open(): V2Result<BookmarkRepository> = when (val session = tokenProvider.currentSession()) {
         is V2Result.Failure -> session
         is V2Result.Success -> when (val account = accounts.ensureMe(session.value)) {
             is V2Result.Failure -> account
@@ -27,13 +25,4 @@ internal class BookmarkSessionOpener(
                 V2Result.Success(BookmarkRepository(client, database, account.value.id, session.value))
         }
     }
-
-    private suspend fun currentSession(): V2Result<TokenSession> =
-        when (val lookup = tokenProvider.idToken(forceRefresh = false, expectedSession = null)) {
-            is TokenLookup.Available -> V2Result.Success(lookup.session)
-            TokenLookup.SignedOut -> V2Result.Failure(AppError.Unauthorized)
-            TokenLookup.Offline -> V2Result.Failure(AppError.Offline)
-            TokenLookup.Unavailable ->
-                V2Result.Failure(AppError.Unknown(IllegalStateException("Sign-in token unavailable")))
-        }
 }

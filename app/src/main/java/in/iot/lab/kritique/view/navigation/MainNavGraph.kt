@@ -9,6 +9,8 @@ import androidx.navigation.navOptions
 import `in`.iot.lab.auth.view.navigation.AUTH_ROUTE
 import `in`.iot.lab.auth.view.navigation.authNavGraph
 import `in`.iot.lab.auth.view.navigation.navigateToAuth
+import `in`.iot.lab.kritique.BuildConfig
+import `in`.iot.lab.kritique.auth.FirebaseNativeAuth
 
 
 @Composable
@@ -29,7 +31,7 @@ fun MainNavGraph(
         startDestination = initialRoute,
     ) {
 
-        authNavGraph {
+        authNavGraph(sharedSignIn = if (BuildConfig.USE_SHARED_V2) FirebaseNativeAuth.sharedSignIn() else null) {
             navHostController.navigateToHome(
                 navOptions = navOptions {
                     popUpTo(HOME_ROOT_ROUTE) {

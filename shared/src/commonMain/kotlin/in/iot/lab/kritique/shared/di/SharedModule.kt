@@ -1,6 +1,7 @@
 package `in`.iot.lab.kritique.shared.di
 
 import `in`.iot.lab.kritique.shared.data.account.AccountRepository
+import `in`.iot.lab.kritique.shared.data.account.LocalAccountData
 import `in`.iot.lab.kritique.shared.data.bookmark.BookmarkSessionOpener
 import `in`.iot.lab.kritique.shared.data.bookmark.DeviceBookmarkMerger
 import `in`.iot.lab.kritique.shared.data.faculty.FacultyDetailRepository
@@ -11,6 +12,8 @@ import `in`.iot.lab.kritique.shared.network.SessionRejectionHandler
 import `in`.iot.lab.kritique.shared.network.TokenProvider
 import `in`.iot.lab.kritique.shared.network.V2Auth
 import `in`.iot.lab.kritique.shared.network.V2ClientConfig
+import `in`.iot.lab.kritique.shared.presentation.account.AccountViewModel
+import `in`.iot.lab.kritique.shared.presentation.account.SignInViewModel
 import `in`.iot.lab.kritique.shared.presentation.bookmark.BookmarksViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyDetailViewModel
 import `in`.iot.lab.kritique.shared.presentation.faculty.FacultyListViewModel
@@ -42,6 +45,7 @@ internal fun commonModule(config: SharedConfig): Module = module {
     single { FacultyDetailRepository(faculty = get(), database = get()) }
     single { ReviewRepository(client = get()) }
     single { AccountRepository(client = get()) }
+    single { LocalAccountData(database = get()) }
     factory { DeviceBookmarkMerger(faculty = get(), database = get()) }
     factory { BookmarkSessionOpener(tokenProvider = get(), client = get(), database = get(), accounts = get()) }
     // ViewModels are created per screen; the platform's ViewModel store owns their lifetime.
@@ -50,6 +54,8 @@ internal fun commonModule(config: SharedConfig): Module = module {
     single { ReviewDraftStore(database = get()) }
     factory { ReviewFormViewModel(repository = get(), drafts = get()) }
     factory { ReviewHistoryViewModel(repository = get(), faculty = get()) }
+    factory { SignInViewModel(tokenProvider = get(), accounts = get()) }
+    factory { AccountViewModel(tokenProvider = get(), accounts = get(), localData = get()) }
     // Only Android has a v1 bookmark list to import, so the importer is optional.
     factory {
         BookmarksViewModel(
