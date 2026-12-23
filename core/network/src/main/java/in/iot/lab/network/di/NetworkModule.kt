@@ -1,6 +1,7 @@
 package `in`.iot.lab.network.di
 
 import android.content.Context
+import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.gson.FieldNamingPolicy
 import com.google.gson.Gson
@@ -12,11 +13,28 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import `in`.iot.lab.network.BuildConfig
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
+
+/**
+ * Debug builds log method, path and status only; release builds log nothing. Headers, query strings
+ * and bodies carry tokens, search queries and review text, so they are never logged.
+ */
+internal fun OkHttpClient.Builder.addDebugLogging(
+    isDebug: Boolean,
+    log: (String) -> Unit
+): OkHttpClient.Builder {
+    if (!isDebug) return this
+
+    return addInterceptor { chain ->
+        val request = chain.request()
+        val response = chain.proceed(request)
+        log("${request.method} ${request.url.encodedPath} ${response.code}")
+        response
+    }
+}
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -36,16 +54,13 @@ object NetworkModule {
             "Version Not Found"
         }
 
-        val httpLoggingInterceptor = HttpLoggingInterceptor()
-            .apply { level = HttpLoggingInterceptor.Level.BODY }
-
         return OkHttpClient.Builder()
             // Generous timeouts so the first request can survive a Render free-tier
             // cold start (the server can take 30-60s to wake from idle).
             .connectTimeout(60, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .writeTimeout(60, TimeUnit.SECONDS)
-            .addInterceptor(httpLoggingInterceptor)
+            .addDebugLogging(BuildConfig.DEBUG) { Log.d("Http", it) }
             .addInterceptor { chain ->
                 val request = chain.request().newBuilder()
                     .addHeader("version", versionName)
