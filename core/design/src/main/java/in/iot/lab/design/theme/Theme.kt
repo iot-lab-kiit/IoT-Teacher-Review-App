@@ -1,8 +1,10 @@
 package `in`.iot.lab.design.theme
 
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 
 private val GlassColorScheme = darkColorScheme(
     primary                = primaryColor,
@@ -34,7 +36,9 @@ fun CustomAppTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = GlassColorScheme,
         shapes      = Shapes,
-        typography  = Typography,
-        content     = content
-    )
+        typography  = Typography
+    ) {
+        // Screens draw on transparent containers, where Material would fall back to black text.
+        CompositionLocalProvider(LocalContentColor provides onBackgroundColor, content = content)
+    }
 }
