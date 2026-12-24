@@ -22,6 +22,7 @@ import `in`.iot.lab.network.utils.NetworkStatusCodes.SERVER_UNDER_MAINTENANCE_NG
 fun <T : Any> LazyPagingItems<T>.HandlePagingData(
     loadingBlock: @Composable () -> Unit = { AmongUsAnimation() },
     onCancel: (() -> Unit)? = null,
+    emptyBlock: @Composable () -> Unit = { EmptyListAnimation(onTryAgainClick = this::refresh) },
     successBlock: @Composable (LazyPagingItems<T>) -> Unit
 ) {
 
@@ -82,7 +83,7 @@ fun <T : Any> LazyPagingItems<T>.HandlePagingData(
         }
 
         itemCount == 0 -> {
-            EmptyListAnimation(onTryAgainClick = this::refresh)
+            emptyBlock()
         }
 
         else -> {

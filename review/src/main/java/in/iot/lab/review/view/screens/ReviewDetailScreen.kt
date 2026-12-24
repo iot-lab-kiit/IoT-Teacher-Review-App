@@ -61,7 +61,7 @@ fun ReviewDetailScreenControl(
                 onCancel   = onBackClick,
                 onTryAgain = { setEvent(FacultyEvent.GetFacultyDetails) }
             ) { faculty ->
-                reviewList.HandlePagingData {
+                val detail: @Composable () -> Unit = {
                     ReviewDetailSuccessScreen(
                         faculty         = faculty,
                         reviewList      = reviewList,
@@ -76,6 +76,8 @@ fun ReviewDetailScreenControl(
                         }
                     )
                 }
+                // With no reviews the header and bookmark button still show.
+                reviewList.HandlePagingData(emptyBlock = detail) { detail() }
             }
         }
     }
@@ -124,6 +126,16 @@ fun ReviewDetailSuccessScreen(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
+            }
+        }
+
+        if (reviewList.itemCount == 0) {
+            item {
+                Text(
+                    text  = "No reviews yet",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
 
