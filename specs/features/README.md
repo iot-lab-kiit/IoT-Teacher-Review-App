@@ -13,7 +13,7 @@ supersedes them with a new spec.
 | [0005](0005-review-history.md) | Review history | Implemented | REQ-REV-006, 007 | #157 |
 | [0006](0006-bookmarks.md) | Bookmarks | Implemented | REQ-FAC-008 | #128 |
 | [0007](0007-profile-and-account.md) | Profile, sign out, delete account | Implemented | REQ-PRO-001, 002, REQ-AUTH-005 | #157, #180 |
-| [0008](0008-review-votes.md) | Upvote / downvote reviews | Draft | REQ-COM-001, 002, REQ-MOD-005 | #163, BE#53 |
+| [0008](0008-review-votes.md) | Upvote / downvote reviews | Approved | REQ-COM-001, 002, REQ-MOD-005 | #163, BE#53 |
 | [0010](0010-shared-storage-foundation.md) | Shared SQLDelight foundation | Implemented | REQ-NFR-008, REQ-REV-008, REQ-FAC-008, REQ-AUTH-005 | #232, #211 |
 | [0011](0011-shared-v2-http-transport.md) | Shared v2 HTTP transport | Implemented | REQ-AUTH-004, REQ-NFR-007 | #234, #204, #205 |
 | [0012](0012-legacy-android-bookmark-import.md) | Legacy Android bookmark import | In Progress | REQ-FAC-008, REQ-AUTH-005 | #213, #217 |
