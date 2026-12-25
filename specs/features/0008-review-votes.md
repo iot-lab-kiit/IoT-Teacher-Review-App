@@ -1,19 +1,19 @@
 ---
 id: 0008
 title: Upvote / downvote reviews
-status: Draft
+status: Approved
 owners: ["@harshkumarsingh12"]
 issues: ["#163", "Kritique-Backend#53"]
 requirements: ["REQ-COM-001", "REQ-COM-002", "REQ-MOD-005"]
 platforms: [android, ios]
 supersedes: null
 superseded_by: null
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 # 0008 — Upvote / downvote reviews
 
-> Worked example of a complete v3 spec. Needs review by an app dev and a backend dev before `Approved`.
+> Also the worked example of a complete v3 spec.
 
 ## 1. Summary
 
@@ -204,7 +204,7 @@ other users — only aggregate counts and the caller's own `myVote`. Deleted wit
 
 ## 13. Rollout
 
-- Remote Config flag `feature_review_votes` (default `false`) until BE#53 is live in production.
+- No feature flag: BE#53 is already live on the v2 production server. The vote control shows only in builds that use v2.
 - Older app versions ignore the new fields (`ignoreUnknownKeys`).
 - Requires v2 API; not built for v1.
 
